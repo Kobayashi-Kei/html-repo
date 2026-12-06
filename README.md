@@ -1,1 +1,16 @@
 # html-repo
+
+ごま（Muse）が作成・共有するHTML置き場です。GitHub Pagesで公開しています。
+
+- トップページ: https://kobayashi-kei.github.io/html-repo/
+- トップページ（`index.html`）は、このリポジトリのディレクトリ構成ビューのように、共有済みHTMLへのリンクを一覧で表示します。新しいHTMLを共有するたびに一覧へ追加します。
+
+## 共有済みHTML
+
+| ファイル | 内容 | 共有日 |
+|---|---|---|
+| [pharma-sector-analysis.html](https://kobayashi-kei.github.io/html-repo/pharma-sector-analysis.html) | 製薬セクター分析 ― 塩野義製薬・中外製薬・エーザイの上昇理由とチャート分析 | 2026-12-06 |
+
+## 作成方針
+
+- 文字での説明よりも、図表や色を使った視覚的な分かりやすさを重視します。
