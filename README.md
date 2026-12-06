@@ -10,6 +10,7 @@
 | ファイル | 内容 | 共有日 |
 |---|---|---|
 | [nomura-system-3940-analysis.html](https://kobayashi-kei.github.io/html-repo/nomura-system-3940-analysis.html) | ノムラシステム（3940）分析 ― 決算書×SAP 2027年問題とシナリオ試算 | 2026-12-06 |
+| [watchlist-overview-2026-12-06.html](https://kobayashi-kei.github.io/html-repo/watchlist-overview-2026-12-06.html) | 小林ファンド ウォッチリスト全30銘柄の状況 ― チャートとアラーム履歴 | 2026-12-06 |
 | [pharma-sector-analysis.html](https://kobayashi-kei.github.io/html-repo/pharma-sector-analysis.html) | 製薬セクター分析 ― 塩野義製薬・中外製薬・エーザイの上昇理由とチャート分析 | 2026-12-06 |
 | [smartphone-atm-bank-comparison.html](https://kobayashi-kei.github.io/html-repo/smartphone-atm-bank-comparison.html) | スマホATM手数料が無料の銀行 比較表 | 2026-12-06 |
 | [us-cybersecurity-analysis.html](https://kobayashi-kei.github.io/html-repo/us-cybersecurity-analysis.html) | 米国サイバーセキュリティ銘柄分析 ― CRWD・PANW・ZS・NET・AKAM | 2026-12-06 |
