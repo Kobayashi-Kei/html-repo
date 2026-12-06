@@ -7,53 +7,53 @@ P = json.load(open('/tmp/sec_prices.json'))
 WATCH = {'CRWD', 'PANW', 'ZS', 'NET', 'AKAM', '4704.T', '3692.T', '4493.T', '4498.T'}
 
 def fmt_price(t, v):
-if t.endswith('.T'):
-return f"¥{v:,.0f}"
-return f"${v:,.2f}"
+    if t.endswith('.T'):
+        return f"¥{v:,.0f}"
+    return f"${v:,.2f}"
 
 def ret_html(v):
-if v is None: return '<span class="na">―</span>'
-cls = 'up' if v >= 0 else 'down'
-arrow = '▲' if v >= 0 else '▼'
-return f'<span class="{cls}">{arrow} {abs(v):.1f}%</span>'
+	if v is None: return '<span class="na">―</span>'
+	cls = 'up' if v >= 0 else 'down'
+	arrow = '▲' if v >= 0 else '▼'
+	return f'<span class="{cls}">{arrow} {abs(v):.1f}%</span>'
 
 def heat(v):
-if v is None: return ''
-if v >= 60: return 'background:#dcfce7;'
-if v >= 30: return 'background:#f0fdf4;'
-if v >= 0: return 'background:#f9fafb;'
-return 'background:#fef2f2;'
+	if v is None: return ''
+	if v >= 60: return 'background:#dcfce7;'
+	if v >= 30: return 'background:#f0fdf4;'
+	if v >= 0: return 'background:#f9fafb;'
+	return 'background:#fef2f2;'
 
 def card(name, ticker, market, point, note=None):
-d = P.get(ticker)
-badge = ''
-if ticker in WATCH:
-badge = '<span class="badge bg-blue">ファンド監視中</span>'
-if ticker == '4493.T':
-badge += ' <span class="badge bg-green">買いライン設定済み</span>'
-if d:
-price = fmt_price(ticker, d['close'])
-r1, r3 = ret_html(d['r1m']), ret_html(d['r3m'])
-style = heat(d['r3m'])
-else:
-price, r1, r3 = '―', '―', '―'
-style = ''
-n = f'<div class="cnote">{note}</div>' if note else ''
-return f'''<div class="company" style="{style}">
-<div class="chead"><span class="cname">{name}</span><span class="tick">{ticker.replace('.T','')}</span><span class="mkt">{market}</span>{badge}</div>
-<div class="cpoint">{point}</div>
-<div class="cprice">株価 {price} ／ 1か月 {r1} ／ 3か月 {r3}</div>{n}
-</div>'''
+	d = P.get(ticker)
+	badge = ''
+	if ticker in WATCH:
+		badge = '<span class="badge bg-blue">ファンド監視中</span>'
+	if ticker == '4493.T':
+		badge += ' <span class="badge bg-green">買いライン設定済み</span>'
+	if d:
+		price = fmt_price(ticker, d['close'])
+		r1, r3 = ret_html(d['r1m']), ret_html(d['r3m'])
+		style = heat(d['r3m'])
+	else:
+		price, r1, r3 = '―', '―', '―'
+		style = ''
+	n = f'<div class="cnote">{note}</div>' if note else ''
+	return f'''<div class="company" style="{style}">
+	<div class="chead"><span class="cname">{name}</span><span class="tick">{ticker.replace('.T','')}</span><span class="mkt">{market}</span>{badge}</div>
+	<div class="cpoint">{point}</div>
+	<div class="cprice">株価 {price} ／ 1か月 {r1} ／ 3か月 {r3}</div>{n}
+	</div>'''
 
 def cat(num, title, tailwind, us_cards, jp_cards, extra=''):
-us = ''.join(us_cards) if us_cards else '<div class="none">米国は該当なし／未掲載</div>'
-jp = ''.join(jp_cards) if jp_cards else '<div class="none">日本は該当なし（空白地帯）</div>'
-return f'''<div class="card">
-<h2>{num} {title}</h2>
-<div class="tailwind">追い風：{tailwind}</div>
-<div class="cols"><div class="col"><h3>🇺🇸 米国</h3>{us}</div><div class="col"><h3>🇯🇵 日本</h3>{jp}</div></div>
-{extra}
-</div>'''
+	us = ''.join(us_cards) if us_cards else '<div class="none">米国は該当なし／未掲載</div>'
+	jp = ''.join(jp_cards) if jp_cards else '<div class="none">日本は該当なし（空白地帯）</div>'
+	return f'''<div class="card">
+	<h2>{num} {title}</h2>
+	<div class="tailwind">追い風：{tailwind}</div>
+	<div class="cols"><div class="col"><h3>🇺🇸 米国</h3>{us}</div><div class="col"><h3>🇯🇵 日本</h3>{jp}</div></div>
+	{extra}
+	</div>'''
 
 cats = []
 
