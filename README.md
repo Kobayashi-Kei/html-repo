@@ -9,6 +9,7 @@
 
 | ファイル | 内容 | 共有日 |
 |---|---|---|
+| [quantum-computing-landscape-2026-12-06.html](https://kobayashi-kei.github.io/html-repo/quantum-computing-landscape-2026-12-06.html) | 量子コンピュータ日米ランドスケープ ― 方式×カテゴリ×銘柄別 乖離・押し目ライン | 2026-12-06 |
 | [cybersecurity-landscape-2026-12-06.html](https://kobayashi-kei.github.io/html-repo/cybersecurity-landscape-2026-12-06.html) | サイバーセキュリティ日米ランドスケープ ― 追い風×カテゴリ×代表銘柄マップ | 2026-12-06 |
 | [restaurant-sector-analysis.html](https://kobayashi-kei.github.io/html-repo/restaurant-sector-analysis.html) | 外食4銘柄 比較分析 ― 物語・山岡家・すかいらーく・ゼンショー | 2026-12-06 |
 | [ryohin-keikaku-7453-analysis.html](https://kobayashi-kei.github.io/html-repo/ryohin-keikaku-7453-analysis.html) | 良品計画（7453）銘柄分析 ― 過去最高決算と情報流出、押し目の条件 | 2026-12-06 |

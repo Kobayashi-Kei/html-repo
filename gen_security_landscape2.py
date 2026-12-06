@@ -15,6 +15,12 @@ def fp(t, v):
     return f"${v:,.2f}"
 
 
+def kabutan(t):
+    if t.endswith('.T'):
+        code = t.replace('.T', '')
+        return f'<a class="kbtn" href="https://kabutan.jp/stock/?code={code}" target="_blank" rel="noopener">株探 ↗</a>'
+    return f'<a class="kbtn" href="https://us.kabutan.jp/stocks/{t}" target="_blank" rel="noopener">株探（米国版）↗</a>'
+
 def pct_from(close, target):
     return round((target / close - 1) * 100, 1)
 
@@ -123,7 +129,7 @@ def card(name, ticker, market, point):
     z1, z2 = dip_lines(ticker, d)
     chips = dev_chip('25日線', d['dev25']) + dev_chip('75日線', d['dev75']) + dev_chip('200日線', d['dev200'])
     return f'''<div class="company">
-  <div class="chead"><span class="cname">{name}</span><span class="tick">{ticker.replace('.T', '')}</span><span class="mkt">{market}</span>{badge}</div>
+  <div class="chead"><span class="cname">{name}</span><span class="tick">{ticker.replace('.T', '')}</span><span class="mkt">{market}</span>{badge}{kabutan(ticker)}</div>
   <div class="cpoint">{point}</div>
   {spark_svg(d)}
   <div class="cprice">株価 {fp(ticker, d['close'])} ／ 1か月 {ret_html(r.get('r1m'))} ／ 3か月 {ret_html(r.get('r3m'))}</div>
@@ -268,6 +274,7 @@ html = f'''<!DOCTYPE html>
   .none {{ font-size: 13px; color: #9ca3af; border: 1px dashed #d1d5db; border-radius: 12px; padding: 12px; }}
   .up {{ color: #16a34a; font-weight: 700; }}
   .down {{ color: #dc2626; font-weight: 700; }}
+  .kbtn {{ font-size: 11.5px; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 1px 7px; text-decoration: none; }}
   .badge {{ display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }}
   .bg-blue {{ background: #2563eb; }} .bg-green {{ background: #16a34a; }}
   table {{ border-collapse: collapse; width: 100%; font-size: 12.8px; margin: 8px 0; }}
@@ -285,13 +292,11 @@ html = f'''<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-<img class="hero" src="./images/hero-cyber.webp" alt="サイバーセキュリティのイメージイラスト（盾とネットワーク、米国と日本）">
 <h1>🛡️ サイバーセキュリティ 日米ランドスケープ<br>― 追い風 × カテゴリ × 銘柄別の乖離・押し目ライン</h1>
-<div class="sub">2026年12月6日作成（v2：生成イラスト＋銘柄別チャート・移動平均線乖離・割安度・推奨押し目ラインを追加）／ 分類と各社のポイントはユーザー調査リストに基づく。株価・移動平均線は2026年12月4日終値までのYahoo Finance日次データ（1年分）から算出。<b>バリュエーション（PER等）は未検証</b>。ここでの「割安度」はファンダメンタルズではなく、移動平均線からの乖離で測ったテクニカルな位置づけ。<span class="badge bg-blue">ファンド監視中</span> は小林ファンドのウォッチリスト登録済み。</div>
+<div class="sub">2026年12月6日作成（v2：銘柄別チャート・移動平均線乖離・割安度・推奨押し目ライン・株探リンクを追加）／ 分類と各社のポイントはユーザー調査リストに基づく。株価・移動平均線は2026年12月4日終値までのYahoo Finance日次データ（1年分）から算出。<b>バリュエーション（PER等）は未検証</b>。ここでの「割安度」はファンダメンタルズではなく、移動平均線からの乖離で測ったテクニカルな位置づけ。<span class="badge bg-blue">ファンド監視中</span> は小林ファンドのウォッチリスト登録済み。</div>
 
 <div class="card">
 <h2>🗺️ 追い風 → カテゴリの対応</h2>
-<img class="wide" src="./images/threat-defense.webp" alt="攻撃（ランサムウェア、フィッシング、AI攻撃、VPN突破）と防御レイヤーのイラスト">
 <div class="flow">
   <div class="box"><b>AIで攻撃が自動化・高速化</b><br>→ ①エンドポイント／XDR、⑥脆弱性管理</div>
   <div class="box"><b>侵入の入口がVPN・IDに集中</b><br>→ ②ネットワーク／SASE、③ID管理</div>
@@ -332,7 +337,6 @@ html = f'''<!DOCTYPE html>
 <p class="src">
 ・分類・追い風・各社のポイント：ユーザー調査リスト（2026-12-06共有）<br>
 ・株価・移動平均線（25/75/200日）・乖離率・直近安値：Yahoo Finance 日次データ（2026-12-04終値まで1年分）から算出<br>
-・イラスト：AI生成（ページ内 images/ に収録）<br>
 ・関連ページ：<a href="https://kobayashi-kei.github.io/html-repo/us-cybersecurity-analysis.html">米国サイバーセキュリティ銘柄分析</a>／<a href="https://kobayashi-kei.github.io/html-repo/watchlist-overview-2026-12-06.html">ウォッチリスト全銘柄の状況</a>
 </p>
 <p class="note">本ページは調べる候補の整理を目的としたもので、売買の推奨ではありません。</p>
