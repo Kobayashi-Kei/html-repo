@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ノムラシステム（3940）分析｜決算書×SAP 2027年問題（2026-12-06）</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; background: #f6f7fb; color: #1f2430; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; line-height: 1.4; }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 18px; line-height: 1.6; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; margin: 16px 0; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .card h2 { font-size: 19px; margin: 0 0 10px; }
+  .card h3 { font-size: 15px; margin: 16px 0 6px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 10px 0; }
+  .flow .box { flex: 1 1 150px; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6; }
+  .flow .arrow { align-self: center; font-size: 18px; color: #9ca3af; }
+  .b-red { background: #fef2f2; border: 1px solid #fecaca; }
+  .b-blue { background: #eff6ff; border: 1px solid #bfdbfe; }
+  .b-green { background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .b-amber { background: #fffbeb; border: 1px solid #fde68a; }
+  .b-purple { background: #f5f3ff; border: 1px solid #ddd6fe; }
+  .b-gray { background: #f9fafb; border: 1px solid #e5e7eb; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 8px 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 9px; text-align: left; }
+  th { background: #f3f4f6; }
+  td.num, th.num { text-align: right; }
+  .up { color: #16a34a; font-weight: 700; }
+  .down { color: #dc2626; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; }
+  .bg-blue { background: #2563eb; } .bg-red { background: #dc2626; } .bg-green { background: #16a34a; } .bg-amber { background: #d97706; }
+  .kpi { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .kpi div { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+  .kpi b { font-size: 17px; }
+  .legend { font-size: 12px; color: #6b7280; margin-top: 6px; line-height: 1.6; }
+  .note { font-size: 12.5px; color: #6b7280; line-height: 1.7; }
+  .verdict { border-left: 5px solid #2563eb; background: #eff6ff; padding: 12px 14px; border-radius: 0 10px 10px 0; font-size: 14.5px; line-height: 1.8; }
+  .warn { border-left: 5px solid #dc2626; background: #fef2f2; padding: 12px 14px; border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.8; }
+  ul { margin: 6px 0; padding-left: 20px; line-height: 1.85; font-size: 14px; }
+  .svgbox { width: 100%; overflow-x: auto; }
+  svg text { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+  .src { font-size: 12.5px; line-height: 1.9; }
+  .src a { color: #2563eb; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🏢 ノムラシステムコーポレーション（3940）分析<br>― 決算書 × SAP 2027年問題</h1>
+<div class="sub">2026年12月6日作成 ／ 株価は2026年12月4日終値 125円 ／ 一次資料（決算短信）で全数字を検証済み。予想シナリオは会社ガイダンスではなく、明示した前提に基づく試算です。</div>
+
+<div class="card">
+<h2>📌 結論サマリー</h2>
+<div class="verdict">
+<b>「2027年問題＝自動で上がる」ではない。ただし“割安に放置された、財務鉄壁のSAP移行プレイヤー”ではある。</b><br>
+決算書が語る実像は、①需要は本物（プライム顧客 12社→17社、内製化率 43%→52%）だが、②今期は人件費・外注費が先行して<b>粗利率が 28.1%→25.8% に低下</b>し増収減益、③通期予想の達成は<b>Q4だけで売上12.4億円（前年同期比+48%）</b>という大きな納入ラッシュが前提、という3点。<br>
+株価125円は予想PER 15.9倍と平凡に見えるが、<b>時価総額の49%が現金</b>で無借金のため、実質の事業価値（EV）は営業利益の5.4倍しかない。上がるかどうかは「2027年2月本決算で、来期が増益＋利益率回復の絵になるか」でほぼ決まる。
+</div>
+<div class="kpi">
+  <div>株価（12/4）<br><b>125円</b></div>
+  <div>時価総額<br><b>約56.6億円</b></div>
+  <div>予想PER（26/12期）<br><b>15.9倍</b></div>
+  <div>PBR<br><b>1.58倍</b></div>
+  <div>配当利回り<br><b>2.84%</b>（3.55円）</div>
+  <div>自己資本比率<br><b>90.7%</b>・無借金</div>
+</div>
+<p class="legend">時価総額＝125円×45,247,696株（発行済46,692,000株−自己株式1,444,304株、2026年9月末）。PBR＝125円÷BPS 79.3円（純資産35.89億円÷同株数）。いずれも決算短信の値から再計算。</p>
+</div>
+
+<div class="card">
+<h2>📊 ① 決算書チェック：PLの推移（2023〜2026年度予想）</h2>
+<div class="svgbox">
+<svg viewBox="0 0 860 300" width="860" role="img" aria-label="売上高と営業利益の推移">
+  <!-- axis -->
+  <line x1="60" y1="250" x2="830" y2="250" stroke="#d1d5db"/>
+  <line x1="60" y1="170" x2="830" y2="170" stroke="#f3f4f6"/>
+  <line x1="60" y1="90" x2="830" y2="90" stroke="#f3f4f6"/>
+  <text x="8" y="254" font-size="11" fill="#6b7280">0</text>
+  <text x="0" y="174" font-size="11" fill="#6b7280">20億</text>
+  <text x="0" y="94" font-size="11" fill="#6b7280">40億</text>
+  <!-- sales bars scale: 40 oku = 160px => 4px per oku ; base 250 -->
+  <!-- 2023 sales 29.46 -->
+  <rect x="110" y="132" width="90" height="118" fill="#93c5fd" rx="4"/>
+  <rect x="110" y="207" width="90" height="43" fill="#2563eb" rx="4"/>
+  <text x="155" y="120" font-size="13" text-anchor="middle" font-weight="700">29.5億</text>
+  <text x="155" y="232" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">営利 4.6億</text>
+  <text x="155" y="272" font-size="13" text-anchor="middle">2023/12</text>
+  <!-- 2024 sales 32.75 -->
+  <rect x="290" y="119" width="90" height="131" fill="#93c5fd" rx="4"/>
+  <rect x="290" y="202" width="90" height="48" fill="#2563eb" rx="4"/>
+  <text x="335" y="107" font-size="13" text-anchor="middle" font-weight="700">32.8億</text>
+  <text x="335" y="227" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">営利 5.2億</text>
+  <text x="335" y="272" font-size="13" text-anchor="middle">2024/12</text>
+  <!-- 2025 sales 33.21 -->
+  <rect x="470" y="117" width="90" height="133" fill="#93c5fd" rx="4"/>
+  <rect x="470" y="195" width="90" height="55" fill="#2563eb" rx="4"/>
+  <text x="515" y="105" font-size="13" text-anchor="middle" font-weight="700">33.2億</text>
+  <text x="515" y="220" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">営利 5.9億</text>
+  <text x="515" y="272" font-size="13" text-anchor="middle">2025/12</text>
+  <!-- 2026E sales 38.0 -->
+  <rect x="650" y="98" width="90" height="152" fill="#fcd34d" rx="4"/>
+  <rect x="650" y="200" width="90" height="50" fill="#d97706" rx="4"/>
+  <text x="695" y="86" font-size="13" text-anchor="middle" font-weight="700">38.0億（予想）</text>
+  <text x="695" y="225" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">営利 5.3億</text>
+  <text x="695" y="272" font-size="13" text-anchor="middle">2026/12 予想</text>
+</svg>
+</div>
+<p class="legend">■ 薄青／黄＝売上高　■ 濃青／橙＝営業利益（売上バーの下部に重ねて表示）。2026/12は会社予想。</p>
+<table>
+<tr><th>決算期</th><th class="num">売上高</th><th class="num">営業利益</th><th class="num">営業利益率</th><th class="num">純利益</th><th class="num">EPS</th><th class="num">配当</th></tr>
+<tr><td>2023/12</td><td class="num">2,946百万円</td><td class="num">464百万円</td><td class="num">15.8%</td><td class="num">360百万円</td><td class="num">7.8円</td><td class="num">3.3円</td></tr>
+<tr><td>2024/12</td><td class="num">3,275百万円（+11.2%）</td><td class="num">515百万円（+10.8%）</td><td class="num">15.7%</td><td class="num">366百万円</td><td class="num">7.96円</td><td class="num">3.25円</td></tr>
+<tr><td>2025/12</td><td class="num">3,321百万円（+1.4%）</td><td class="num">586百万円（+14.0%）</td><td class="num">17.7%</td><td class="num">404百万円</td><td class="num">8.83円</td><td class="num">3.55円</td></tr>
+<tr><td><b>2026/12 予想</b></td><td class="num"><b>3,800百万円（+14.4%）</b></td><td class="num"><b>530百万円（−9.6%）</b></td><td class="num"><b>14.0%</b></td><td class="num"><b>362百万円（−10.4%）</b></td><td class="num"><b>7.84円</b></td><td class="num"><b>3.55円</b></td></tr>
+</table>
+<p class="note">読み方：2025年は売上+1.4%でも、プライム比率と内製化の改善で利益率が17.7%まで上がり増益した「質の良い年」。2026年予想はその逆で、売上は大きく伸びるのに利益率が14.0%へ下がる「投資の年」。会社は決算短信で、利益予想は保守的に見積もる方針であること、人的資本投資は一時的でなく継続する方針であることを明記している。</p>
+</div>
+
+<div class="card">
+<h2>🔍 ② 直近決算（2026年12月期 第3四半期）の分解</h2>
+<div class="flow">
+  <div class="box b-green"><b>売上高 25.64億円</b><br>前年同期比 <b>+3.1%</b><br>基幹システム刷新・移行需要は堅調（短信の定性情報）</div>
+  <div class="arrow">→</div>
+  <div class="box b-red"><b>売上原価 +6.5%</b><br>19.03億円。労務費・外注費の増加で<b>粗利益は 6.99億→6.61億円（−5.5%）</b>、粗利率 <b>28.1%→25.8%（−2.3pt）</b></div>
+  <div class="arrow">→</div>
+  <div class="box b-red"><b>販管費 +7.2%</b><br>2.86億円。営業力強化・人材育成の先行投資</div>
+  <div class="arrow">→</div>
+  <div class="box b-amber"><b>営業利益 3.74億円</b><br><span class="down">−13.4%</span>、営業利益率 17.4%→<b>14.6%</b></div>
+</div>
+<div class="warn">
+<b>⚠️ 純利益の「+31.5%増益」に騙されないこと。</b>四半期純利益 3.94億円の増加は、投資有価証券売却益 <b>1.90億円を特別利益に計上</b>したため（短信P&amp;Lに明記）。本業の儲け（営業利益）は減っている。しかも3Q累計の純利益3.94億円は、通期予想3.62億円をすでに上回っている——つまり会社予想の純利益は「Q4は赤字でも達成」という水準で、予想自体がかなり保守的。
+</div>
+<h3>質の改善は本物（2025年決算短信より）</h3>
+<ul>
+<li><b>プライム顧客数：12社 → 17社</b>（直接取引先が拡大。プライム案件は粗利率が高い）</li>
+<li><b>内製化率：43% → 52%</b>（外注依存を下げ、自社で利益を取る体制へ）</li>
+<li>NHKエンタープライズのSAP S/4HANA導入を納期通り完了し「プロジェクト成功率100%」を維持（フィスコ Research Memo）</li>
+</ul>
+<p class="note">つまり「需要がない」のではなく「需要に応える人と体制を作るコストが先に来ている」。ここが2027年に回収できるかが投資の核心。</p>
+</div>
+
+<div class="card">
+<h2>🏦 ③ 貸借対照表とキャッシュフロー：財務は鉄壁</h2>
+<div class="flow">
+  <div class="box b-blue"><b>総資産 39.55億円</b><br>（2026年9月末）</div>
+  <div class="box b-green"><b>純資産 35.89億円</b><br>自己資本比率 <b>90.7%</b></div>
+  <div class="box b-green"><b>現金・預金 27.76億円</b><br>＝時価総額の <b>49%</b></div>
+  <div class="box b-green"><b>有利子負債 ゼロ</b><br>負債合計は3.66億円のみ（買掛金・未払税金等）</div>
+</div>
+<table>
+<tr><th>2025/12期 キャッシュフロー</th><th class="num">金額</th><th>中身</th></tr>
+<tr><td>営業CF</td><td class="num"><b>+3.72億円</b></td><td>税引前利益5.95億円が源泉。本業で現金を生む力は健在</td></tr>
+<tr><td>投資CF</td><td class="num">−2.50億円</td><td>投資有価証券の取得 −2.35億円が主因（設備投資ではない）</td></tr>
+<tr><td>財務CF</td><td class="num">−2.76億円</td><td>配当 −1.51億円＋自社株買い −1.24億円</td></tr>
+<tr><td>現金残高</td><td class="num">27.00億円（期末）</td><td>2026年9月末は27.76億円まで回復</td></tr>
+</table>
+<ul>
+<li><b>株主還元は継続的</b>：配当性向40%以上方針（2025年 40.2%）、自社株買いは4期連続実施。2026年も2〜3月に100万株（約1.42億円）、8〜10月に100万株（約1.30億円）を取得（フィスコ Research Memo）</li>
+<li><b>下値の目安</b>：現金だけで1株あたり61.4円。125円の株価の半分近くが現金で裏付けられている</li>
+<li>逆に言えば、現金の使い道（成長投資・M&amp;A・還元強化）を示せないと、現金は株価に評価されにくい「眠った資産」にもなる</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🎯 ④ 最大の短期リスク：通期予想はQ4勝負</h2>
+<div class="svgbox">
+<svg viewBox="0 0 860 260" width="860" role="img" aria-label="Q4で必要な売上">
+  <text x="60" y="28" font-size="14" font-weight="700">通期予想38.0億円に必要なQ4（10〜12月）売上</text>
+  <!-- progress bar -->
+  <rect x="60" y="50" width="740" height="34" fill="#e5e7eb" rx="6"/>
+  <rect x="60" y="50" width="499" height="34" fill="#2563eb" rx="6"/>
+  <text x="70" y="72" font-size="13" fill="#fff" font-weight="700">3Q累計 25.6億円（進捗 67.5%）</text>
+  <text x="570" y="72" font-size="13" font-weight="700">残り 12.4億円</text>
+  <!-- comparison -->
+  <text x="60" y="122" font-size="13">前年Q4の実績 8.3億円</text>
+  <rect x="60" y="132" width="308" height="26" fill="#93c5fd" rx="5"/>
+  <text x="60" y="186" font-size="13">今年Q4に必要な額 12.4億円（前年同期比 +48%）</text>
+  <rect x="60" y="196" width="456" height="26" fill="#dc2626" rx="5"/>
+  <text x="526" y="214" font-size="13" fill="#dc2626" font-weight="700">← 大型案件の納入が前提</text>
+</svg>
+</div>
+<ul>
+<li>営業利益もQ4で1.56億円が必要（前年Q4実績1.54億円と同水準）——利益はともかく、<b>売上の+48%が本当のハードル</b></li>
+<li>会社は期初から「上期は案件立上げのタイミングで低調、下期から回復」と説明しており、Q4偏重は計画通りではある</li>
+<li>ただし大規模プロジェクトは検収タイミングが1ヶ月ずれるだけで期ずれする。<b>2027年2月の本決算が、この予想の成否と来期ガイダンスを同時に判定する</b>最重要イベント</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🗓️ ⑤ SAP 2027年問題の正しいタイムライン</h2>
+<div class="flow">
+  <div class="box b-red"><b>2027年12月31日</b><br>SAP ERP 6.0（ECC）の<b>標準保守が終了</b>。ここが「2027年問題」</div>
+  <div class="arrow">→</div>
+  <div class="box b-amber"><b>2028〜2030年</b><br><b>延長保守</b>（保守料率+2pt）を選べば使い続けられる。移行需要はここまで分散する</div>
+  <div class="arrow">→</div>
+  <div class="box b-blue"><b>2031年〜</b><br>カスタマー固有保守（法改正対応なし）。条件付きで2035年までの移行オプションも</div>
+  <div class="arrow">→</div>
+  <div class="box b-green"><b>2040年まで</b><br>後継のS/4HANAは保守継続をSAPが確約。移行後の保守・拡張需要が残る</div>
+</div>
+<ul>
+<li>電通総研「SAPユーザー意識調査2026年度版」（2026年12月2日発表、247社）：S/4HANA利用企業は<b>51.4%</b>と初めて過半数。裏返すと<b>約半数がまだECC側</b>で、需要の山は2027年で終わらない</li>
+<li>一方、ECCユーザーの想定対応では「第三者保守で継続」が<b>24.8%</b>（2年連続増）、「S/4HANA以外のERP」が9.4%。移行需要の<b>約3分の1はSAP陣営から漏れる</b>前提で見るべき</li>
+<li>コンサルタント不足は両刃：単価上昇（追い風）と、自社の採用・外注コスト上昇（向かい風＝今期の粗利率低下そのもの）</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🔮 ⑥ 予想ストーリー：2027年シナリオ試算</h2>
+<p class="note" style="color:#1f2430;font-size:13.5px">前提はすべて試算用（会社は2027年ガイダンス未公表）。純利益＝営業利益×0.70（税・営業外を簡略化、2025年実績の純利益/営業利益＝0.69に基づく）、株数45,247,696株で計算。</p>
+<div class="svgbox">
+<svg viewBox="0 0 860 290" width="860" role="img" aria-label="シナリオ別株価試算">
+  <line x1="60" y1="240" x2="830" y2="240" stroke="#d1d5db"/>
+  <!-- current price line at 125: scale 250yen=200px => 0.8px per yen, base 240 -->
+  <line x1="60" y1="140" x2="830" y2="140" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="640" y="132" font-size="12" fill="#dc2626" font-weight="700">現在 125円</text>
+  <!-- bear 85 -->
+  <rect x="130" y="172" width="110" height="68" fill="#f87171" rx="5"/>
+  <text x="185" y="160" font-size="14" text-anchor="middle" font-weight="700">85円</text>
+  <text x="185" y="262" font-size="13" text-anchor="middle">弱気（−32%）</text>
+  <!-- base 173 -->
+  <rect x="370" y="102" width="110" height="138" fill="#2563eb" rx="5"/>
+  <text x="425" y="90" font-size="14" text-anchor="middle" font-weight="700">173円</text>
+  <text x="425" y="262" font-size="13" text-anchor="middle">基本（+38%）</text>
+  <!-- bull 251 -->
+  <rect x="610" y="39" width="110" height="201" fill="#16a34a" rx="5"/>
+  <text x="665" y="27" font-size="14" text-anchor="middle" font-weight="700">251円</text>
+  <text x="665" y="262" font-size="13" text-anchor="middle">強気（+101%）</text>
+</svg>
+</div>
+<table>
+<tr><th>シナリオ</th><th>ストーリー</th><th class="num">売上</th><th class="num">営業利益率</th><th class="num">営業利益</th><th class="num">EPS</th><th class="num">適用PER</th><th class="num">株価試算</th></tr>
+<tr><td><span class="badge bg-red">弱気</span></td><td>移行需要は延長保守・第三者保守へ分散し取りこぼす。人件費・外注費の高止まりで利益率がさらに低下。Q4期ずれで今期予想も未達</td><td class="num">38.0億円（横ばい）</td><td class="num">12.0%</td><td class="num">4.56億円</td><td class="num">7.1円</td><td class="num">12倍</td><td class="num"><b>85円</b></td></tr>
+<tr><td><span class="badge bg-blue">基本</span></td><td>延長保守組の移行が2027〜2028年に本格化。プライム比率と内製化が効き、利益率が2025年水準（17.7%）へ回帰</td><td class="num">42.0億円（+10.5%）</td><td class="num">17.7%</td><td class="num">7.43億円</td><td class="num">11.5円</td><td class="num">15倍</td><td class="num"><b>173円</b></td></tr>
+<tr><td><span class="badge bg-green">強気</span></td><td>コンサルタント不足で単価が上がり、プライム大型案件が連続。会社が掲げる利益率20%台に到達し、成長株として再評価（リレーティング）</td><td class="num">45.0億円（+18.4%）</td><td class="num">20.0%</td><td class="num">9.00億円</td><td class="num">13.9円</td><td class="num">18倍</td><td class="num"><b>251円</b></td></tr>
+</table>
+<ul>
+<li>主観的な確率配分（弱気30%／基本50%／強気20%）で加重すると期待値は <b>約162円（+30%）</b>。下値が現金で支えられ、上値が利益率回帰で開ける、非対称な形</li>
+<li>ただし時価総額57億円・1日売買代金は約2,200万円と流動性が極めて薄い。上がる時も下がる時も値動きは荒くなる前提で、サイズは小さく</li>
+</ul>
+<h3>成功ストーリーの条件（全部そろうか）</h3>
+<ul>
+<li>✅ 需要：S/4HANA未移行が約半数残存＋移行後の保守・周辺（SuccessFactors、AI、クラウド）需要</li>
+<li>⬜ 供給：PM／PLの増員と内製化率のさらなる改善（52%→）で、受けられる案件量が増える</li>
+<li>⬜ 利益率：粗利率が25.8%から28%台へ戻る（＝単価アップか内製化の効果）</li>
+<li>⬜ 判定イベント：2027年2月本決算で「今期予想達成＋来期増益ガイダンス」</li>
+</ul>
+<h3>失敗ストーリーの兆候</h3>
+<ul>
+<li>Q4売上が期ずれし、今期予想が未達（特に売上）</li>
+<li>第三者保守・他ERPへの流出が想定以上に進み、受注残の伸びが止まる</li>
+<li>採用競争で人件費だけが上がり、粗利率が25%を割る</li>
+<li>2028年以降「移行特需の反動減」を語られ始め、PERが切り下がる</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>✅ ⑦ 判断とモニタリング</h2>
+<div class="verdict">
+<b>現時点の判断：ウォッチ（様子見）が妥当。</b>125円は「現金＋無借金＋配当2.84%」で下値不安は小さいが、上昇の点火条件はまだ決算で確認できていない。点火条件は次の2つが同時に出ること——<b>（1）今期Q4で売上12.4億円を納めて通期予想を達成、（2）来期ガイダンスが増益で利益率回復を示す</b>。2027年2月の本決算で両方が出れば基本〜強気シナリオへ移行、出なければ弱気シナリオ寄りで見直す。
+</div>
+<table>
+<tr><th>チェック項目</th><th>見る場所</th><th>合格ライン</th></tr>
+<tr><td>今期通期の着地</td><td>2027年2月 本決算短信</td><td>売上38.0億円・営業利益5.3億円の達成</td></tr>
+<tr><td>来期ガイダンス</td><td>同上</td><td>増収増益、営業利益率15%以上への回復</td></tr>
+<tr><td>粗利率の反転</td><td>四半期短信 P&amp;L</td><td>粗利率 28%台への回復</td></tr>
+<tr><td>プライム／内製化</td><td>決算説明資料</td><td>プライム顧客数の増加、内製化率の上昇継続</td></tr>
+<tr><td>還元</td><td>適時開示</td><td>配当維持・増配、自社株買いの継続</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>📚 出典（一次資料優先・2026年12月6日確認）</h2>
+<p class="src">
+・<a href="https://www.nomura-system.co.jp/wp-content/uploads/Nomura-System_Non-consolidated-Financial-Results-for-the-Third-Quarter-of-2026.pdf">2026年12月期 第3四半期決算短信（2026年11月13日、会社IR）</a> ― 3Q累計PL／BS、特別利益1.90億円、自己資本比率90.7%、現金27.76億円<br>
+・<a href="https://www.nomura-system.co.jp/wp-content/uploads/Nomura-System_Non-consolidated-Financial-Results-of-2025.pdf">2025年12月期 決算短信（2026年2月13日、会社IR）</a> ― 通期PL／CF（営業CF +3.72億円）、プライム顧客12→17社、内製化率43%→52%、2026年予想<br>
+・<a href="https://prtimes.jp/main/html/rd/p/000000508.000043138.html">電通総研「SAPユーザー意識調査結果2026年度版」（2026年12月2日）</a> ― S/4HANA利用率51.4%、第三者保守の想定24.8%<br>
+・SAP保守期限（標準保守2027年末／延長保守2030年末）の整理はSAP公式保守戦略ページに基づく二次資料で確認<br>
+・フィスコ Research Memo（2026年12月1日）― プライム案件の粗利率優位、利益率20〜22%への中期方針、自社株買い実績<br>
+・株価125円・時価総額・52週レンジは2026年12月4日終値ベース（Finnhub／株探）
+</p>
+<p class="note">本ページは情報整理を目的とした分析であり、投資勧誘ではありません。シナリオ試算の前提（売上・利益率・PER・確率配分）は作成者の仮定で、会社の公式見通しではありません。</p>
+</div>
+
+</div>
+</body>
+</html>
