@@ -10,6 +10,7 @@
 | ファイル | 内容 | 共有日 |
 |---|---|---|
 | [pharma-sector-analysis.html](https://kobayashi-kei.github.io/html-repo/pharma-sector-analysis.html) | 製薬セクター分析 ― 塩野義製薬・中外製薬・エーザイの上昇理由とチャート分析 | 2026-12-06 |
+| [smartphone-atm-bank-comparison.html](https://kobayashi-kei.github.io/html-repo/smartphone-atm-bank-comparison.html) | スマホATM手数料が無料の銀行 比較表 | 2026-12-06 |
 
 ## 作成方針
 
