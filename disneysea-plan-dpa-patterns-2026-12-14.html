@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ディズニーシー DPAパターン別プラン｜アナ雪／ソアリン／2個</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; color:#26324a; background:linear-gradient(180deg,#0d2b52 0,#14507e 340px,#bfe6f2 720px,#fdf6ec 100%); }
+  .stars { position:relative; overflow:hidden; }
+  .stars::before { content:"✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧"; position:absolute; top:14px; left:0; right:0; text-align:center; color:#ffe9a8; letter-spacing:14px; font-size:13px; opacity:.85; }
+  .wrap { max-width:860px; margin:0 auto; padding:44px 16px 56px; position:relative; }
+  header { text-align:center; color:#fff; padding:10px 8px 26px; }
+  .moon { font-size:34px; }
+  h1 { font-size:clamp(24px,5.4vw,38px); margin:6px 0 8px; letter-spacing:.04em; text-shadow:0 2px 14px rgba(0,0,0,.35); }
+  .sub { font-size:14px; opacity:.92; line-height:1.7; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+  .chip { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.45); color:#fff; border-radius:999px; padding:6px 13px; font-size:12.5px; font-weight:700; backdrop-filter:blur(4px); }
+  .card { background:rgba(255,255,255,.96); border-radius:22px; box-shadow:0 10px 30px rgba(13,43,82,.22); padding:22px 20px; margin:18px 0; }
+  h2 { font-size:19px; margin:0 0 12px; color:#14507e; }
+  h2 .badge { display:inline-block; background:linear-gradient(135deg,#f6b8c9,#f9d976); color:#6b3a12; border-radius:999px; font-size:12px; padding:3px 11px; vertical-align:3px; margin-left:8px; }
+  p { line-height:1.75; font-size:14px; }
+  .duffy { background:linear-gradient(135deg,#fff4e0,#ffe4ec); border:2px dashed #e8a2b8; }
+  .duffy h2 { color:#9a4a63; }
+  .nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:4px 0 2px; }
+  .nav a { text-decoration:none; background:#fff; color:#14507e; font-weight:800; font-size:13px; border-radius:999px; padding:8px 15px; box-shadow:0 4px 14px rgba(13,43,82,.25); }
+  .bar-row { display:grid; grid-template-columns:118px 1fr 76px; align-items:center; gap:10px; margin:11px 0; font-size:13px; }
+  .bar-label { font-weight:800; }
+  .bar-track { background:#e8eef5; border-radius:999px; height:18px; overflow:hidden; }
+  .bar { height:100%; border-radius:999px; }
+  .bar-val { text-align:right; font-weight:800; color:#14507e; white-space:nowrap; }
+  .a{background:linear-gradient(90deg,#5aa7d6,#8fd0e8)} .b{background:linear-gradient(90deg,#57b894,#9fe3c0)}
+  .c{background:linear-gradient(90deg,#e88bb0,#f6c3d4)} .d{background:linear-gradient(90deg,#f2b04e,#f9d976)}
+  .e{background:linear-gradient(90deg,#8b7fd4,#c3b8f2)}
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { padding:9px 8px; border-bottom:1px solid #edf1f6; text-align:left; vertical-align:top; line-height:1.55; }
+  th { color:#14507e; background:#eef6fb; }
+  .plan-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; }
+  .plan-total { margin-left:auto; background:#14507e; color:#fff; border-radius:999px; padding:5px 14px; font-size:13px; font-weight:800; white-space:nowrap; }
+  .catch { color:#5b6b82; font-size:13.5px; margin:2px 0 14px; line-height:1.7; }
+  .tl { list-style:none; margin:0; padding:0 0 0 8px; border-left:3px dotted #bcd8ea; }
+  .tl li { position:relative; padding:7px 0 7px 20px; font-size:14px; line-height:1.6; }
+  .tl li::before { content:""; position:absolute; left:-9px; top:14px; width:13px; height:13px; border-radius:50%; background:#fff; border:3px solid #5aa7d6; }
+  .tl li.duffy-li::before { border-color:#e88bb0; background:#ffe4ec; }
+  .tl li.anna-li::before { border-color:#8fd0e8; background:#dff4fc; }
+  .time { font-weight:900; color:#14507e; margin-right:8px; white-space:nowrap; }
+  .wait { display:inline-block; background:#eef6fb; color:#14507e; border-radius:999px; font-size:11.5px; font-weight:800; padding:2px 9px; margin-left:7px; white-space:nowrap; }
+  .wait.dpa { background:#fff0d6; color:#9a6212; }
+  .wait.duffy-w { background:#ffe4ec; color:#9a4a63; }
+  .note { background:#f7fafc; border-radius:14px; padding:12px 15px; font-size:13px; line-height:1.75; margin-top:14px; }
+  .rec { outline:3px solid #f2b04e; }
+  footer { color:#5b6b82; font-size:12px; line-height:1.8; padding:6px 8px; }
+  a.src { color:#14507e; }
+  @media (max-width:560px){ .bar-row{grid-template-columns:92px 1fr 66px} th:nth-child(4),td:nth-child(4){display:none} }
+</style>
+</head>
+<body>
+<div class="stars"><div class="wrap">
+<header>
+  <div class="moon">🌙</div>
+  <h1>ディズニーシー DPAパターン別プラン</h1>
+  <div class="sub">アナ雪DPA 5案 ＋ ソアリンDPA 5案 ＋ DPA2個 4案<br>優先6施設＋ダッフィーグリーティング入り</div>
+  <div class="chips">
+    <span class="chip">平日</span><span class="chip">7:30から並ぶ</span>
+    <span class="chip">アナ雪は初っ端に行かない</span><span class="chip">帰りは舞浜21:30頃</span>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#anna">❄️ アナ雪DPA 5案</a><a href="#soaring">⛵ ソアリンDPA 5案</a><a href="#two">👑 DPA2個 4案</a>
+  <a href="./disneysea-plan-2026-12-14.html">🎢 インディDPA 5案（前ページ）</a>
+</nav>
+
+<section class="card">
+  <h2>📊 パターン別くらべ（各パターンの最短案）</h2>
+  <div class="bar-row"><span class="bar-label">DPA2個 アナ雪+ソアリン</span><div class="bar-track"><div class="bar e" style="width:65%"></div></div><span class="bar-val">約4時間33分<br><small>¥5,000</small></span></div>
+<div class="bar-row"><span class="bar-label">DPA2個 ソアリン+インディ</span><div class="bar-track"><div class="bar b" style="width:65%"></div></div><span class="bar-val">約4時間36分<br><small>¥4,000</small></span></div>
+<div class="bar-row"><span class="bar-label">ソアリンDPA ②</span><div class="bar-track"><div class="bar a" style="width:82%"></div></div><span class="bar-val">約5時間48分<br><small>¥2,500</small></span></div>
+<div class="bar-row"><span class="bar-label">アナ雪DPA ①④</span><div class="bar-track"><div class="bar c" style="width:85%"></div></div><span class="bar-val">約6時間00分<br><small>¥2,500</small></span></div>
+<div class="bar-row"><span class="bar-label">インディDPA D案</span><div class="bar-track"><div class="bar d" style="width:100%"></div></div><span class="bar-val">約7時間03分<br><small>¥1,500</small></span></div>
+  <div class="note">読み方：インディDPA（¥1,500）からアナ雪／ソアリンDPA（¥2,500）に変えると、+¥1,000で待ちが約1時間〜1時間15分減ります。2個目を足すとさらに約1時間15分〜2時間半減り、特に<b>ソアリン＋インディ（¥4,000）</b>は最強案とほぼ同じ待ちで¥1,000安いコスパ枠です。</div>
+</section>
+
+<section class="card duffy">
+  <h2>🧸 共通メモ</h2>
+  <p>ダッフィーは<b>「サルードス・アミーゴス！」グリーティングドック</b>（ロストリバーデルタ、9:30〜20:00）。抽選なしで並べば会え、待ちは平日40〜60分目安（本プランでは50分、朝イチ案のみ35分で計算）。DPAは入園後に購入し、<b>2個目は購入から60分後</b>（または1個目の利用開始時刻の早い方）に買えます。アナ雪を夜スタンバイで回す案は19時前に列入りが条件です。</p>
+</section>
+
+<h2 style="color:#fff;text-align:center;margin:26px 0 2px" id="anna">❄️ アナ雪DPAパターン（1人¥2,500）</h2>
+<section class="card" id="anna-1">
+  <div class="plan-head"><h2>❄️ アナ雪DPA ① 王道・朝インディ</h2><span class="plan-total">待ち合計 約6時間00分</span></div>
+  <p class="catch">インディを朝の安い時間（平日9:05で5〜60分）で処理し、アナ雪DPAは16時台。夕方はファンタジースプリングス、最後はソアリン夜97分で締めます。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→アナ雪DPA購入（16時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class=""><span class="time">10:15</span>レイジングスピリッツ<span class="wait">待ち約58分</span></li><li class="duffy-li"><span class="time">11:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">12:30</span>昼食＋休憩・ショー・買い物</li><li class="anna-li"><span class="time">16:00</span>❄️ アナ雪<span class="wait">DPA</span></li><li class=""><span class="time">16:40</span>ピーターパン<span class="wait">待ち約54分</span></li><li class=""><span class="time">17:45</span>ラプンツェル<span class="wait">待ち約46分</span></li><li class=""><span class="time">19:00</span>ソアリンに並ぶ<span class="wait">待ち約97分</span></li><li class=""><span class="time">20:15</span>乗り終わり→退園、舞浜21:30頃</li></ul>
+</section><section class="card" id="anna-2">
+  <div class="plan-head"><h2>❄️ アナ雪DPA ② 朝一ソアリン</h2><span class="plan-total">待ち合計 約7時間05分</span></div>
+  <p class="catch">朝一ソアリンの希望を守る案。代わりにインディが昼の140分になり、合計は長め。その分、夜は18時台で全部終わります。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→アナ雪DPA購入（18時台）、そのままソアリンへ</li><li class=""><span class="time">9:05</span>ソアリン<span class="wait">待ち約110分</span></li><li class=""><span class="time">11:25</span>インディ・ジョーンズ<span class="wait">待ち約140分</span></li><li class="duffy-li"><span class="time">13:20</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">14:20</span>昼食</li><li class=""><span class="time">15:30</span>ピーターパン<span class="wait">待ち約54分</span></li><li class=""><span class="time">16:45</span>ラプンツェル<span class="wait">待ち約61分</span></li><li class="anna-li"><span class="time">18:00</span>❄️ アナ雪<span class="wait">DPA</span></li><li class=""><span class="time">18:40</span>夕食・退園も可（夜はフリー）</li></ul>
+</section><section class="card" id="anna-3">
+  <div class="plan-head"><h2>❄️ アナ雪DPA ③ ダッフィー午前</h2><span class="plan-total">待ち合計 約6時間29分</span></div>
+  <p class="catch">ダッフィーを午前中に済ませて確実性を上げる案。インディ朝→ダッフィー→レイジングとロストリバーデルタを午前で固めます。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→アナ雪DPA購入（17時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class="duffy-li"><span class="time">10:15</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">11:20</span>レイジングスピリッツ<span class="wait">待ち約68分</span></li><li class=""><span class="time">12:45</span>昼食・休憩</li><li class=""><span class="time">14:30</span>ピーターパン<span class="wait">待ち約58分</span></li><li class=""><span class="time">15:45</span>ラプンツェル<span class="wait">待ち約61分</span></li><li class="anna-li"><span class="time">17:15</span>❄️ アナ雪<span class="wait">DPA</span></li><li class=""><span class="time">18:00</span>夕食＋移動</li><li class=""><span class="time">19:00</span>ソアリンに並ぶ<span class="wait">待ち約97分</span></li><li class=""><span class="time">20:15</span>乗り終わり→退園、舞浜21:30頃</li></ul>
+</section><section class="card rec" id="anna-4">
+  <div class="plan-head"><h2>❄️ アナ雪DPA ④ ゆったり<span class="badge">★推し</span></h2><span class="plan-total">待ち合計 約6時間00分</span></div>
+  <p class="catch">昼食と休憩を長く取り、ラプンツェルは夕方の46分、アナ雪DPAは18時台。待ち合計は王道と並んで最短クラスです。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→アナ雪DPA購入（18時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class=""><span class="time">10:15</span>レイジングスピリッツ<span class="wait">待ち約58分</span></li><li class=""><span class="time">11:30</span>昼食（ゆっくり）＋休憩</li><li class="duffy-li"><span class="time">14:00</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">15:45</span>ピーターパン<span class="wait">待ち約54分</span></li><li class=""><span class="time">17:00</span>ラプンツェル<span class="wait">待ち約46分</span></li><li class="anna-li"><span class="time">18:00</span>❄️ アナ雪<span class="wait">DPA</span></li><li class=""><span class="time">18:50</span>ソアリンに並ぶ<span class="wait">待ち約97分</span></li><li class=""><span class="time">20:10</span>乗り終わり→退園、舞浜21:30頃</li></ul>
+</section><section class="card" id="anna-5">
+  <div class="plan-head"><h2>❄️ アナ雪DPA ⑤ 夜に余裕</h2><span class="plan-total">待ち合計 約6時間23分</span></div>
+  <p class="catch">ソアリンを昼過ぎに受けて、ラプンツェルは夜19時台の23分で回収。19時半には全部終わる早上がり案です。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→アナ雪DPA購入（17時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class=""><span class="time">10:15</span>レイジングスピリッツ<span class="wait">待ち約58分</span></li><li class="duffy-li"><span class="time">11:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">12:30</span>昼食</li><li class=""><span class="time">13:15</span>ソアリン<span class="wait">待ち約143分</span></li><li class=""><span class="time">16:00</span>ピーターパン<span class="wait">待ち約54分</span></li><li class="anna-li"><span class="time">17:15</span>❄️ アナ雪<span class="wait">DPA</span></li><li class=""><span class="time">18:00</span>夕食・休憩</li><li class=""><span class="time">19:00</span>ラプンツェル<span class="wait">待ち約23分</span></li><li class=""><span class="time">19:30</span>全部終了→退園、舞浜20:30頃も可</li></ul>
+</section>
+
+<h2 style="color:#fff;text-align:center;margin:26px 0 2px" id="soaring">⛵ ソアリンDPAパターン（1人¥2,500）</h2>
+<section class="card" id="soaring-1">
+  <div class="plan-head"><h2>⛵ ソアリンDPA ① 王道</h2><span class="plan-total">待ち合計 約6時間07分</span></div>
+  <p class="catch">朝インディ→昼ダッフィー→夕方ファンタジースプリングス→ソアリンDPA17時台→アナ雪夜85分。王道の並びです。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→ソアリンDPA購入（17時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class=""><span class="time">10:15</span>レイジングスピリッツ<span class="wait">待ち約58分</span></li><li class="duffy-li"><span class="time">11:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">12:30</span>昼食・休憩</li><li class=""><span class="time">14:30</span>ピーターパン<span class="wait">待ち約58分</span></li><li class=""><span class="time">15:45</span>ラプンツェル<span class="wait">待ち約61分</span></li><li class=""><span class="time">17:15</span>ソアリン<span class="wait dpa">DPA</span></li><li class=""><span class="time">18:00</span>夕食＋移動</li><li class="anna-li"><span class="time">18:50</span>❄️ アナ雪に並ぶ<span class="wait">待ち約85分</span></li><li class=""><span class="time">20:35</span>乗り終わり→退園、舞浜21:30頃</li></ul>
+</section><section class="card rec" id="soaring-2">
+  <div class="plan-head"><h2>⛵ ソアリンDPA ② 待ち最小<span class="badge">★推し</span></h2><span class="plan-total">待ち合計 約5時間48分</span></div>
+  <p class="catch">ラプンツェルを夕方の46分、ソアリンDPAを18時台にして、アナ雪は19時列入り。DPA1個パターン全体で待ち合計が一番短い案です。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→ソアリンDPA購入（18時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class=""><span class="time">10:15</span>レイジングスピリッツ<span class="wait">待ち約58分</span></li><li class="duffy-li"><span class="time">11:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">12:30</span>昼食＋休憩・ショー</li><li class=""><span class="time">15:45</span>ピーターパン<span class="wait">待ち約54分</span></li><li class=""><span class="time">17:00</span>ラプンツェル<span class="wait">待ち約46分</span></li><li class=""><span class="time">18:00</span>ソアリン<span class="wait dpa">DPA</span></li><li class="anna-li"><span class="time">19:00</span>❄️ アナ雪に並ぶ<span class="wait">待ち約85分</span></li><li class=""><span class="time">20:40</span>乗り終わり→退園、舞浜21:30頃</li></ul>
+</section><section class="card" id="soaring-3">
+  <div class="plan-head"><h2>⛵ ソアリンDPA ③ 午前ビッグ処理</h2><span class="plan-total">待ち合計 約5時間58分</span></div>
+  <p class="catch">インディとソアリンを午前中に両方片付ける案。午後はダッフィーとファンタジースプリングスだけになります。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→ソアリンDPA購入（10時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class=""><span class="time">10:15</span>ソアリン<span class="wait dpa">DPA</span></li><li class=""><span class="time">11:15</span>レイジングスピリッツ<span class="wait">待ち約68分</span></li><li class="duffy-li"><span class="time">12:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">13:30</span>昼食・休憩</li><li class=""><span class="time">15:45</span>ピーターパン<span class="wait">待ち約54分</span></li><li class=""><span class="time">17:00</span>ラプンツェル<span class="wait">待ち約46分</span></li><li class=""><span class="time">18:00</span>夕食・休憩</li><li class="anna-li"><span class="time">18:50</span>❄️ アナ雪に並ぶ<span class="wait">待ち約85分</span></li><li class=""><span class="time">20:35</span>乗り終わり→退園、舞浜21:30頃</li></ul>
+</section><section class="card" id="soaring-4">
+  <div class="plan-head"><h2>⛵ ソアリンDPA ④ ダッフィー午前</h2><span class="plan-total">待ち合計 約6時間17分</span></div>
+  <p class="catch">ダッフィーを午前中に確保する案。ロストリバーデルタを午前で固めてからファンタジースプリングスへ。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→ソアリンDPA購入（17時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class="duffy-li"><span class="time">10:15</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">11:20</span>レイジングスピリッツ<span class="wait">待ち約68分</span></li><li class=""><span class="time">12:45</span>昼食・休憩</li><li class=""><span class="time">14:30</span>ピーターパン<span class="wait">待ち約58分</span></li><li class=""><span class="time">15:45</span>ラプンツェル<span class="wait">待ち約61分</span></li><li class=""><span class="time">17:15</span>ソアリン<span class="wait dpa">DPA</span></li><li class=""><span class="time">18:00</span>夕食＋移動</li><li class="anna-li"><span class="time">18:50</span>❄️ アナ雪に並ぶ<span class="wait">待ち約85分</span></li><li class=""><span class="time">20:35</span>乗り終わり→退園、舞浜21:30頃</li></ul>
+</section><section class="card" id="soaring-5">
+  <div class="plan-head"><h2>⛵ ソアリンDPA ⑤ 夜に余裕</h2><span class="plan-total">待ち合計 約6時間22分</span></div>
+  <p class="catch">ソアリンDPAを昼に使い、アナ雪は17時台の138分で前倒し。ラプンツェル夜23分で締めて20時過ぎには終わります。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→ソアリンDPA購入（13時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class=""><span class="time">10:15</span>レイジングスピリッツ<span class="wait">待ち約58分</span></li><li class="duffy-li"><span class="time">11:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">12:30</span>昼食</li><li class=""><span class="time">13:30</span>ソアリン<span class="wait dpa">DPA</span></li><li class=""><span class="time">14:30</span>ピーターパン<span class="wait">待ち約58分</span></li><li class=""><span class="time">15:45</span>休憩・早めの夕食</li><li class="anna-li"><span class="time">17:00</span>❄️ アナ雪に並ぶ<span class="wait">待ち約138分</span></li><li class=""><span class="time">19:40</span>ラプンツェル<span class="wait">待ち約23分</span></li><li class=""><span class="time">20:10</span>乗り終わり→退園、舞浜21:00頃</li></ul>
+</section>
+
+<h2 style="color:#fff;text-align:center;margin:26px 0 2px" id="two">👑 DPA2個パターン</h2>
+<section class="card" id="two-1">
+  <div class="plan-head"><h2>👑 DPA2個 ① アナ雪＋ソアリン（最強）</h2><span class="plan-total">待ち合計 約4時間33分</span></div>
+  <p class="catch">ビッグ2を両方DPAで消す案。待ち合計は4時間半台まで落ちます。購入はアナ雪が先（9:00）、ソアリンは60分後の10:00に。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→アナ雪DPA購入（19時台）</li><li class=""><span class="time">9:05</span>インディ・ジョーンズ<span class="wait">待ち約45分</span></li><li class=""><span class="time">10:00</span>ソアリンDPA購入（18時台）※購入から60分後</li><li class=""><span class="time">10:15</span>レイジングスピリッツ<span class="wait">待ち約58分</span></li><li class="duffy-li"><span class="time">11:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">12:30</span>昼食＋休憩・ショー・買い物</li><li class=""><span class="time">15:45</span>ピーターパン<span class="wait">待ち約54分</span></li><li class=""><span class="time">17:00</span>ラプンツェル<span class="wait">待ち約46分</span></li><li class=""><span class="time">18:15</span>ソアリン<span class="wait dpa">DPA</span></li><li class="anna-li"><span class="time">19:15</span>❄️ アナ雪<span class="wait">DPA</span></li><li class=""><span class="time">19:45</span>全部終了→夕食・退園、舞浜21:30に余裕</li></ul><div class="note">DPA代は1人¥5,000（アナ雪¥2,500＋ソアリン¥2,500）。</div>
+</section><section class="card" id="two-2">
+  <div class="plan-head"><h2>🎢 DPA2個 ② アナ雪＋インディ（コスパ）</h2><span class="plan-total">待ち合計 約5時間48分</span></div>
+  <p class="catch">朝一ソアリン110分を1回受ければ、あとは全部軽い案。DPA代¥4,000で夜は18時台に終わります。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→アナ雪DPA購入（18時台）、そのままソアリンへ</li><li class=""><span class="time">9:05</span>ソアリン<span class="wait">待ち約110分</span></li><li class=""><span class="time">10:00</span>インディDPA購入（14時台）※購入から60分後</li><li class=""><span class="time">11:25</span>レイジングスピリッツ<span class="wait">待ち約68分</span></li><li class="duffy-li"><span class="time">12:45</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">14:00</span>インディ・ジョーンズ<span class="wait dpa">DPA</span></li><li class=""><span class="time">14:45</span>昼食・休憩</li><li class=""><span class="time">15:45</span>ピーターパン<span class="wait">待ち約54分</span></li><li class=""><span class="time">17:00</span>ラプンツェル<span class="wait">待ち約46分</span></li><li class="anna-li"><span class="time">18:00</span>❄️ アナ雪<span class="wait">DPA</span></li><li class=""><span class="time">18:45</span>夕食・退園も可（夜はフリー）</li></ul><div class="note">DPA代は1人¥4,000（アナ雪¥2,500＋インディ¥1,500）。</div>
+</section><section class="card rec" id="two-3">
+  <div class="plan-head"><h2>⚡ DPA2個 ③ ソアリン＋インディ（コスパ）<span class="badge">★推し</span></h2><span class="plan-total">待ち合計 約4時間36分</span></div>
+  <p class="catch">朝の安い3つを回収し、ソアリンとインディをDPAで消す案。アナ雪夜85分だけ残して待ち合計は最強案とほぼ同じです。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→ソアリンDPA購入（17時台）</li><li class=""><span class="time">9:05</span>レイジングスピリッツ<span class="wait">待ち約10分</span></li><li class=""><span class="time">9:40</span>ピーターパン<span class="wait">待ち約38分</span></li><li class=""><span class="time">10:00</span>インディDPA購入（15時台）※購入から60分後</li><li class=""><span class="time">10:35</span>ラプンツェル<span class="wait">待ち約73分</span></li><li class=""><span class="time">12:00</span>昼食・休憩</li><li class="duffy-li"><span class="time">13:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約50分</span></li><li class=""><span class="time">15:00</span>インディ・ジョーンズ<span class="wait dpa">DPA</span></li><li class=""><span class="time">16:00</span>休憩・買い物</li><li class=""><span class="time">17:15</span>ソアリン<span class="wait dpa">DPA</span></li><li class=""><span class="time">18:00</span>夕食＋移動</li><li class="anna-li"><span class="time">18:50</span>❄️ アナ雪に並ぶ<span class="wait">待ち約85分</span></li><li class=""><span class="time">20:35</span>乗り終わり→退園、舞浜21:30頃</li></ul><div class="note">DPA代は1人¥4,000（ソアリン¥2,500＋インディ¥1,500）。ピーターパンが開園直後DOWNしていたらラプンツェルと順序を入れ替えてください。</div>
+</section><section class="card" id="two-4">
+  <div class="plan-head"><h2>🧸 DPA2個 ④ ダッフィー朝＋アナ雪／インディ</h2><span class="plan-total">待ち合計 約5時間35分</span></div>
+  <p class="catch">ダッフィーを朝イチで確保しつつ、DPA2個で夕方以降を軽くする案。ソアリンは夜97分で締めます。</p>
+  <ul class="tl"><li class=""><span class="time">7:30</span>開園待ちの列へ</li><li class=""><span class="time">9:00</span>入園→アナ雪DPA購入（17時台）、そのままグリーティングドックへ</li><li class="duffy-li"><span class="time">9:30</span>🧸 ダッフィーグリーティング<span class="wait duffy-w">待ち約35分</span></li><li class=""><span class="time">10:00</span>インディDPA購入（16時台）※購入から60分後</li><li class=""><span class="time">10:20</span>レイジングスピリッツ<span class="wait">待ち約58分</span></li><li class=""><span class="time">11:30</span>昼食・休憩</li><li class=""><span class="time">13:00</span>ピーターパン<span class="wait">待ち約58分</span></li><li class=""><span class="time">14:15</span>ラプンツェル<span class="wait">待ち約67分</span></li><li class=""><span class="time">16:00</span>インディ・ジョーンズ<span class="wait dpa">DPA</span></li><li class="anna-li"><span class="time">17:15</span>❄️ アナ雪<span class="wait">DPA</span></li><li class=""><span class="time">18:00</span>夕食＋移動</li><li class=""><span class="time">19:00</span>ソアリンに並ぶ<span class="wait">待ち約97分</span></li><li class=""><span class="time">20:15</span>乗り終わり→退園、舞浜21:30頃</li></ul><div class="note">DPA代は1人¥4,000（アナ雪¥2,500＋インディ¥1,500）。ダッフィーの朝待ちは35分目安です。</div>
+</section>
+
+<footer>
+  待ち時間の根拠：2026-12-08〜12-11（火〜金）に5分間隔で収集した実測データの平日平均。インディ朝45分は9:05時点の平日実測（5〜60分）からの目安、DPA利用時の待ちは10分で計算。ダッフィーの待ちは収集対象外のため一般的な傾向からの目安です。DPAの価格・時間帯・グリーティング運営は当日公式アプリで確認してください。<br>
+  出典：<a class="src" href="https://www.tokyodisneyresort.jp/tds/greeting.html">公式 キャラクターグリーティング</a>／<a class="src" href="https://castel.jp/p/8541">CASTEL 2026年12月攻略ガイド</a><br>
+  作成：2026-12-14（ごま）
+</footer>
+</div></div>
+</body>
+</html>
