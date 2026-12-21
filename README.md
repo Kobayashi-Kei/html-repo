@@ -9,6 +9,7 @@
 
 | ファイル | 内容 | 共有日 |
 |---|---|---|
+| [watchlist-chart-analysis-2026-12-21.html](https://kobayashi-kei.github.io/html-repo/watchlist-chart-analysis-2026-12-21.html) | ウォッチ日本株32銘柄チャート分析 ― 支持/抵抗候補・価格帯別出来高POC・対数チャネル（日足） | 2026-12-21 |
 | [disneysea-plan-2026-12-19.html](https://kobayashi-kei.github.io/html-repo/disneysea-plan-2026-12-19.html) | ディズニーシー 12/23プラン DPA3パターン対決 ― 12/18実測ベース、根拠グラフ付き | 2026-12-19 |
 | [disneysea-plan-dpa-patterns-2026-12-14.html](https://kobayashi-kei.github.io/html-repo/disneysea-plan-dpa-patterns-2026-12-14.html) | ディズニーシー DPAパターン別プラン ― アナ雪DPA5案／ソアリンDPA5案／DPA2個4案 | 2026-12-14 |
 | [disneysea-plan-2026-12-14.html](https://kobayashi-kei.github.io/html-repo/disneysea-plan-2026-12-14.html) | ディズニーシー平日プラン5案 ― 優先6施設＋ダッフィーグリーティング、インディDPA1個 | 2026-12-14 |
