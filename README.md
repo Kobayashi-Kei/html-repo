@@ -9,6 +9,7 @@
 
 | ファイル | 内容 | 共有日 |
 |---|---|---|
+| [disneysea-final-plan-soaring-indy-2026-12-23.html](https://kobayashi-kei.github.io/html-repo/disneysea-final-plan-soaring-indy-2026-12-23.html) | ディズニーシー 12/23 プラン条件変更版 ― ソアリン＋インディDPA・開園待ち8:50、12/8–22全実測ベース | 2026-12-23 |
 | [disneysea-final-plan-2026-12-23.html](https://kobayashi-kei.github.io/html-repo/disneysea-final-plan-2026-12-23.html) | ディズニーシー 12/23 最終プラン ― 12/8–22全実測＋公式確認、推奨DPA2個（アナ雪＋インディ） | 2026-12-22 |
 | [watchlist-chart-analysis-2026-12-21.html](https://kobayashi-kei.github.io/html-repo/watchlist-chart-analysis-2026-12-21.html) | ウォッチ日本株32銘柄チャート分析 ― 支持/抵抗候補・価格帯別出来高POC・対数チャネル（日足） | 2026-12-21 |
 | [disneysea-plan-2026-12-19.html](https://kobayashi-kei.github.io/html-repo/disneysea-plan-2026-12-19.html) | ディズニーシー 12/23プラン DPA3パターン対決 ― 12/18実測ベース、根拠グラフ付き | 2026-12-19 |
