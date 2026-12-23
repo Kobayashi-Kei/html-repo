@@ -1,76 +1,143 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#020b1c">
 <title>ディズニーシー 12/23 プラン｜ソアリン＋インディDPA・8:50並び</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#26324a;background:linear-gradient(180deg,#04182e 0,#0a2f52 320px,#14507e 640px,#7fc4de 1000px,#fdf3e3 1450px)}
-.wrap{max-width:900px;margin:0 auto;padding:40px 16px 56px}
-.stars{text-align:center;color:#ffe9a8;letter-spacing:12px;font-size:13px}
-header{text-align:center;color:#fff;padding:8px 8px 24px} h1{font-size:clamp(25px,5.6vw,40px);margin:8px 0;line-height:1.35;text-shadow:0 2px 16px rgba(0,0,0,.4)}
-.sub{font-size:14.5px;line-height:1.8} .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
-.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
-.card{background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 12px 34px rgba(4,24,46,.28);padding:24px 22px;margin:18px 0}
-.dark{background:linear-gradient(160deg,rgba(6,32,58,.96),rgba(10,63,99,.96));color:#eaf6fc;border:1px solid rgba(255,255,255,.25)}
-.dark h2{color:#fff} h2{font-size:20px;margin:0 0 12px;color:#14507e;line-height:1.45} p{line-height:1.8;font-size:14px}
-.badge{display:inline-block;background:linear-gradient(135deg,#f6b8c9,#f9d976);color:#6b3a12;border-radius:999px;font-size:12px;padding:3px 11px;vertical-align:3px;margin-left:8px;font-weight:800}
-.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .nav a{text-decoration:none;background:#fff;color:#14507e;font-weight:800;font-size:13px;border-radius:999px;padding:9px 16px;box-shadow:0 4px 14px rgba(4,24,46,.3)}
-.bar-row{display:grid;grid-template-columns:170px 1fr 110px;align-items:center;gap:10px;margin:14px 0;font-size:13px}
-.bar-label{font-weight:800} .bar-track{background:#e8eef5;border-radius:999px;height:20px;overflow:hidden} .bar{height:100%;border-radius:999px}
-.bar-val{text-align:right;font-weight:900;color:#14507e;white-space:nowrap;line-height:1.35}
-table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:9px 8px;border-bottom:1px solid #edf1f6;text-align:left;line-height:1.55}
-.dark th,.dark td{border-bottom-color:rgba(255,255,255,.16)} th{color:#14507e;background:#eef6fb} .dark th{color:#fff;background:rgba(255,255,255,.12)}
-.plan-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px} .plan-total{margin-left:auto;background:#14507e;color:#fff;border-radius:999px;padding:6px 15px;font-size:13.5px;font-weight:900;white-space:nowrap}
-.catch{color:#5b6b82;font-size:13.5px;line-height:1.75;margin:4px 0 14px}
-.tl{list-style:none;margin:0;padding:0 0 0 8px;border-left:3px dotted #bcd8ea} .tl li{position:relative;padding:7px 0 7px 20px;font-size:14px;line-height:1.6}
-.tl li::before{content:"";position:absolute;left:-9px;top:14px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #5aa7d6}
-.tl li.duffy-li::before{border-color:#e88bb0;background:#ffe4ec} .tl li.anna-li::before{border-color:#38bdf8;background:#dff4fc}
-.time{font-weight:900;color:#14507e;margin-right:8px;white-space:nowrap}
-.wait{display:inline-block;background:#eef6fb;color:#14507e;border-radius:999px;font-size:11.5px;font-weight:800;padding:2px 9px;margin-left:7px;white-space:nowrap}
-.wait.dpa{background:#fff0d6;color:#9a6212} .wait.duffy-w{background:#ffe4ec;color:#9a4a63}
-.note{background:#f7fafc;border-radius:14px;padding:12px 15px;font-size:13px;line-height:1.8;margin-top:14px}
-.rec{outline:3px solid #f2b04e} .warn{background:#fff7e6;border:1px solid #f2d492}
-footer{color:#5b6b82;font-size:12px;line-height:1.85;padding:6px 8px} .scroll{overflow-x:auto}
-@media(max-width:560px){.bar-row{grid-template-columns:112px 1fr 88px} .card{padding:20px 15px} th,td{padding:8px 5px;font-size:12px}}
+*{box-sizing:border-box} html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#03101f}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#17233b;background:linear-gradient(180deg,#020b1c 0,#08264a 420px,#0b3d63 1100px,#062744 2400px,#03101f 100%);overflow-wrap:anywhere}
+.wrap{max-width:720px;margin:0 auto;padding:18px 12px calc(150px + env(safe-area-inset-bottom))}
+header{text-align:center;color:#fff;padding:18px 10px 14px;border-radius:24px;border:1px solid rgba(255,224,150,.45);background:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 82% 16%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 91% 62%,#ffe9a8 50%,transparent),radial-gradient(1px 1px at 7% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 66% 8%,#ffe9a8 50%,transparent),linear-gradient(165deg,#0c1f52,#0a4266 62%,#0d5c63)}
+.kicker{color:#ffdf8a;font-weight:800;font-size:13px;letter-spacing:.12em}
+h1{font-size:clamp(23px,6.6vw,36px);margin:6px 0 10px;line-height:1.35}
+.sub{font-size:13.5px;line-height:1.75;color:#e3f1fb}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.xmas{height:5px;border-radius:9px;margin:12px 24px 0;background:repeating-linear-gradient(90deg,#e5484d 0 18px,#ffd666 18px 36px,#2fa36b 36px 54px)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.nav a{text-decoration:none;text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:13px;border-radius:12px;padding:12px 4px}
+.card{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 14px;margin:14px 0;scroll-margin-top:10px}
+h2{font-size:19px;margin:0 0 10px;color:#0b3d6b;line-height:1.45} p{line-height:1.8;font-size:14px}
+.badge{display:inline-block;background:linear-gradient(135deg,#ffd666,#ffb45c);color:#4d2600;border-radius:999px;font-size:12px;padding:3px 10px;vertical-align:2px;margin-left:8px;font-weight:800}
+.plan-total{background:linear-gradient(120deg,#0b3d6b,#146c78);color:#fff;border-radius:12px;padding:9px 12px;font-size:14.5px;font-weight:900;text-align:center}
+.catch{color:#46566f;font-size:13.5px;line-height:1.75;margin:10px 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#46566f;margin:0 0 12px}
+.legend i{display:inline-block;width:14px;height:9px;border-radius:9px;margin-right:4px}
+/* タイムライン：施設ごとの色は --c / --bg */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{--c:#64748b;--bg:#f5f7fa;position:relative;background:var(--bg);border-left:7px solid var(--c);border-radius:14px;padding:11px 12px;margin:13px 0;font-size:14px;line-height:1.65;scroll-margin:14px 0 160px}
+.tl li.minor{padding-top:7px;padding-bottom:7px;border-top:1px solid #dbe2ea;border-right:1px solid #dbe2ea;border-bottom:1px solid #dbe2ea;--bg:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.time{font-weight:900;font-size:21px;color:#0a1f3d;font-variant-numeric:tabular-nums;line-height:1.3}
+.minor .time{font-size:17px}
+.name{display:block;font-weight:900;font-size:16px;line-height:1.55;margin-top:2px}
+.minor .name{font-size:14px;font-weight:800}
+.small{display:block;font-size:13px;color:#3d4c66}
+.wait{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:6px}
+.wait b{font-size:14px;white-space:nowrap;min-width:9.4em}
+.meter{height:12px;background:rgba(15,35,70,.1);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--m)}
+.s{--m:#178a55}.m{--m:#d97706}.l{--m:#d92d3a}
+.buy{display:block;background:#ffd666;color:#3f2500;border:2px solid #b97d00;border-radius:10px;padding:6px 10px;margin-top:7px;font-weight:900;font-size:14px}
+.tag{display:inline-block;background:var(--c);color:#fff;border-radius:6px;font-size:11.5px;font-weight:800;padding:1px 8px}
+.tl li.peter{--c:#13794c;--bg:#eaf8f0}
+.tl li.rapu{--c:#7c3aad;--bg:#f5edfc}
+.tl li.rage{--c:#c2410c;--bg:#fff0e8}
+.tl li.duffy{--c:#be3f74;--bg:#ffedf3}
+.tl li.indy{--c:#8a5a12;--bg:#fbf2df}
+.tl li.soar{--c:#1d5fc4;--bg:#eaf2ff}
+.tl li.anna{--c:#0785a8;--bg:#e3f6fc}
+.tl li.buycard{--c:#b97d00;--bg:#fff8e1}
+.judge{margin-top:9px;border-radius:12px;overflow:hidden;border:2px solid #0a1f3d;background:#fff}
+.judge strong{display:block;background:#0a1f3d;color:#fff;padding:6px 10px;font-size:14px}
+.judge div{display:grid;grid-template-columns:5.6em 1fr;gap:8px;padding:8px 10px;font-weight:800;font-size:13.5px;line-height:1.55;align-items:center}
+.judge span{font-size:15px;font-weight:900}
+.j-ok{background:#dcf5e6;color:#0d5c36}.j-mid{background:#ffefc7;color:#6b4100}.j-ng{background:#ffe0e2;color:#99111f}
+.done-btn{font:inherit;font-size:12.5px;font-weight:800;min-width:76px;min-height:40px;border-radius:10px;border:1.5px solid #8796ad;background:#fff;color:#33425c;flex:none}
+.done-btn[hidden]{display:none}
+.tl li.done{opacity:.55}.tl li.done .done-btn{background:#178a55;border-color:#178a55;color:#fff}
+.tl li.current{box-shadow:0 0 0 4px #ff3d57,0 8px 22px rgba(255,61,87,.3);opacity:1}
+.tl li.current::after{content:"▶ 今ここ";position:absolute;top:-12px;left:10px;background:#d9142f;color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:0 10px}
+/* 画面下の「今やること」 */
+.now{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:704px;margin:0 auto;z-index:9;text-align:left;font:inherit;color:#fff;background:#0a1f3d;border:2px solid #ffd666;border-radius:16px;padding:9px 13px;box-shadow:0 8px 26px rgba(0,0,0,.55);line-height:1.45}
+.now[hidden]{display:none}
+.now small{display:block;color:#ffdf8a;font-weight:800;font-size:12px}
+.now b{display:block;font-size:16px}
+.now span{display:block;font-size:12.5px;color:#cfe4f5}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:end;margin:14px 0;font-size:14px}
+.bar-label{font-weight:800;grid-column:1;grid-row:1}
+.bar-track{grid-column:1/-1;grid-row:2;background:#e8eef5;border-radius:999px;height:14px;overflow:hidden}.bar{height:100%;border-radius:999px}
+.bar-val{grid-column:2;grid-row:1;text-align:right;font-weight:900;color:#0b3d6b;line-height:1.35}
+.bar-val small{color:#46566f;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid #dfe6ee;text-align:center;line-height:1.5;white-space:nowrap}
+th{color:#0b3d6b;background:#eaf2fa}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;font-weight:800;box-shadow:1px 0 0 #dfe6ee} td:first-child{background:#fff}
+.scroll{overflow-x:auto;margin-bottom:14px}
+.h1{background:#e3f5ea}.h2{background:#fff0c2}.h3{background:#ffd5cf}
+.note{background:#f2f6fa;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.8;margin-top:12px}
+.warn{background:#fff5dc;border:2px solid #e0a526}
+#fallback p{border-left:5px solid #e0a526;background:#fffaf0;border-radius:10px;padding:10px 12px}
+footer{color:#c4d8ea;font-size:12px;line-height:1.85;padding:6px 8px} footer a{color:#ffdf8a}
 </style></head><body><div class="wrap">
-<div class="stars">✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧</div>
-<header><div style="font-size:36px">🎄⛵🎢</div>
+<header><div class="kicker">✦ CHRISTMAS 2026 ✦</div>
 <h1>ディズニーシー 12/23<br>ソアリン＋インディDPAプラン</h1>
 <div class="sub">12/8〜12/22 全15日の実測（欠けなし）＋公式確認ベース<br><b>DPA2個＝ソアリン ¥2,500 ＋ インディ ¥1,500（1人 ¥4,000）／開園待ちは8:50から</b></div>
 <div class="chips"><span class="chip">来園 12/23（水）9:00–21:00</span><span class="chip">チケット ¥10,900</span><span class="chip">8:50から開園待ち</span><span class="chip">入園 9:10〜9:20頃</span><span class="chip">優先6施設＋ダッフィー</span><span class="chip">帰り舞浜21:30頃</span></div>
-</header>
-<nav class="nav"><a href="#compare">📊 判断ポイント</a><a href="#plan">👑 タイムライン</a><a href="#data">📈 実測データ</a><a href="#fallback">🛟 代替案</a><a href="#memo">🎄 当日メモ</a></nav>
+<div class="xmas"></div></header>
+<nav class="nav"><a href="#plan">👑 タイムライン</a><a href="#fallback">🛟 代替案</a><a href="#memo">🎄 当日メモ</a><a href="#compare">📊 比較</a><a href="#data">📈 実測データ</a><a href="./index.html">🏠 一覧</a></nav>
 
-<section class="card rec" id="compare"><h2>📊 結論：8:50並びでも、待ち合計は約330分</h2>
+<section class="card" id="plan"><h2>👑 タイムライン<span class="badge">★8:50並び版</span></h2>
+<div class="plan-total">待ち合計 約330分・DPA ¥4,000</div>
+<p class="catch">入園したら即ソアリンDPA、朝はファンタジースプリングスの安い2つ、昼はロストリバーデルタでレイジング＋ダッフィー、午後DPA2連発、夜はアナ雪スタンバイで締めます。</p>
+<div class="legend"><span>待ちバー</span><span><i style="background:#178a55"></i>20分以下</span><span><i style="background:#d97706"></i>21〜60分</span><span><i style="background:#d92d3a"></i>61分以上</span></div>
+<ul class="tl">
+<li class="minor" data-at="8:50"><div class="top"><span class="time">8:50</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">開園待ちの列へ</span><span class="small">朝は冷えるので防寒＋折りたたみ傘</span></li>
+<li class="buycard" data-at="9:10"><div class="top"><span class="time">9:10〜9:20頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">入園 → すぐソアリンDPA購入</span><span class="buy">📱 DPA購入① ソアリン ¥2,500<br>狙いは16:00〜17:00台（夕方に一番近い枠）</span></li>
+<li class="peter" data-at="9:25"><div class="top"><span class="time">9:25頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">🦜 ピーターパン</span><div class="wait s"><b>待ち約20分（推定）</b><span class="meter" aria-hidden="true"><i style="width:14%"></i></span></div></li>
+<li class="rapu" data-at="10:00"><div class="top"><span class="time">10:00頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">🌸 ラプンツェル</span><div class="wait m"><b>待ち約50分（推定）</b><span class="meter" aria-hidden="true"><i style="width:36%"></i></span></div></li>
+<li class="buycard" data-at="10:15"><div class="top"><span class="time">10:15頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">インディDPA購入</span><span class="buy">📱 DPA購入② インディ ¥1,500<br>1個目購入から60分後。狙いは15:00台<br>※列の中・移動中にアプリで</span></li>
+<li class="rage" data-at="11:15"><div class="top"><span class="time">11:15頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">⚡ レイジングスピリッツ</span><div class="wait m"><b>待ち約60分（推定）</b><span class="meter" aria-hidden="true"><i style="width:43%"></i></span></div><span class="small">ロストリバーデルタへ移動</span></li>
+<li class="duffy" data-at="12:30"><div class="top"><span class="time">12:30頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">🧸 ダッフィーグリーティング</span><div class="wait m"><b>待ち約50分（目安）</b><span class="meter" aria-hidden="true"><i style="width:36%"></i></span></div><span class="small">サルードス・アミーゴス！ 9:30–20:00</span></li>
+<li class="minor" data-at="13:30"><div class="top"><span class="time">13:30</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">昼食・休憩</span><span class="small">ロストリバーデルタ〜ポートディスカバリー方面</span></li>
+<li class="indy" data-at="15:15"><div class="top"><span class="time">15:15</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">🎢 インディ・ジョーンズ <span class="tag">DPA</span></span><div class="wait s"><b>DPA・待ち約10分</b><span class="meter" aria-hidden="true"><i style="width:7%"></i></span></div><span class="small">クリスマス・グリーティング15:15は移動と重なるので無理しない</span></li>
+<li class="soar" data-at="16:30"><div class="top"><span class="time">16:30頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">⛵ ソアリン <span class="tag">DPA</span></span><div class="wait s"><b>DPA・待ち約10分</b><span class="meter" aria-hidden="true"><i style="width:7%"></i></span></div></li>
+<li class="minor" data-at="17:30"><div class="top"><span class="time">17:30</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">軽い夕食・休憩</span><span class="small">＋ファンタジースプリングスへ移動</span></li>
+<li class="anna" data-at="18:30"><div class="top"><span class="time">18:30</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">❄️ アナ雪に並ぶ（夜スタンバイ）</span><div class="wait l"><b>待ち約130分（推定）</b><span class="meter" aria-hidden="true"><i style="width:93%"></i></span></div><span class="small"><b>この案の生命線。18:55まで引っ張らない</b></span>
+<div class="judge"><strong>⚠️ 並ぶ前に表示の待ち時間を確認</strong>
+<div class="j-ok"><span>100分以下</span>乗り終わって花火を拾える目安</div>
+<div class="j-mid"><span>100分超</span>花火は厳しい。アナ雪優先</div>
+<div class="j-ng"><span>140分超</span>花火は諦めてアナ雪優先（乗車は21時前後、舞浜21:30は少し遅れる可能性）</div></div></li>
+<li class="minor" data-at="20:45"><div class="top"><span class="time">20:45頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">乗り終わり → 退園</span><span class="small">花火20:30は待ち次第。100分以下なら拾える目安</span></li>
+<li class="minor" data-at="21:30"><div class="top"><span class="time">21:30頃</span><button type="button" class="done-btn" hidden>完了</button></div><span class="name">舞浜着</span></li>
+</ul>
+<div class="note"><b>検算（推定）：</b>ピーターパン20＋ラプンツェル50＋レイジング60＋ダッフィー50＋インディ10＋ソアリン10＋アナ雪130 ＝ <b>約330分</b>。時刻は「列に入る時刻」の目安で、待ち＋乗車・移動バッファ込みです。DPAの枠は当日の売れ行き次第で前後するので、取れた枠に合わせて昼食と休憩を入れ替えてください。</div>
+<div class="note warn">🌙 <b>ビリーヴ！（19:30）はこの案では見られません</b>（アナ雪の列の中）。花火（20:30）もアナ雪の待ちが100分を超えると厳しいので、夜のショーよりアナ雪優先の割り切りです。</div>
+</section>
+
+<section class="card" id="fallback"><h2>🛟 DPAが取れなかった場合</h2>
+<p><b>ソアリンDPAが売り切れていたら：</b>その場で<b>アナ雪DPA（16〜17時台狙い）</b>に切り替え、60分後にインディDPAを購入。ソアリンは<b>18:15頃スタンバイ</b>（実測90〜120分）で締めます。これが前回の推奨案で、待ち合計はむしろ少し短くなります。</p>
+<p><b>インディDPAが売り切れていたら：</b>2個目は買わず、インディは<b>17:00頃スタンバイ</b>（実測120〜140分）。その分アナ雪の列入りが遅れるので、夕食は軽く済ませ、<b>アナ雪は遅くとも19:00までに列入り</b>。花火は諦める前提になります。</p>
+<p><b>朝ピーターパンが止まっていたら：</b>ラプンツェルを先に回し、ピーターパンはソアリンDPAの前後（17時台、実測30〜70分）に回します。レイジングが昼から100分超なら、ダッフィーを先にしてレイジングは夕方（18時台40〜80分）へ。ただしアナ雪18:30列入りは守ってください。</p>
+</section>
+
+<section class="card" id="memo"><h2>🎄 当日メモ（公式確認済み・12/22夜時点）</h2>
+<p>開園 <b>9:00–21:00</b>、チケット <b>¥10,900</b>（公式運営カレンダーで再確認、変更なし）。優先6施設とダッフィーグリーティング（9:30–20:00）に<b>休止予定はありません</b>。マジックランプシアターは12/22まで休止で12/23から運営再開、ビッグシティ・ヴィークルは12/25まで休止です。</p>
+<p>ショー：スパークリング・ジュビリー・セレブレーション 10:35／14:00、ディズニー・クリスマス・グリーティング 11:40／15:15、ビリーヴ！～シー・オブ・ドリームス～ 19:30、スターブライト・クリスマス（花火）20:30。</p>
+<p>天気（浦安・舞浜）：日中は晴れ寄りで最高13℃・最低3℃、降水確率は日中低めですが、<b>夜遅くに雨の予報</b>があります。8:50の開園待ちも朝は冷えるので防寒を厚めに、折りたたみ傘を1本持っていくのが安全です。予報は当日朝にもう一度確認してください。</p>
+<p>DPAは入園後にアプリで購入し、2個目は<b>購入から60分後か、1個目の利用開始時刻の早い方</b>に買えます。価格はソアリン¥2,500、インディ¥1,500（当日アプリ表示が正）。</p>
+</section>
+
+<section class="card" id="compare"><h2>📊 結論：8:50並びでも、待ち合計は約330分</h2>
 <div class="bar-row"><span class="bar-label">⛵🎢 ソアリン＋インディ</span><div class="bar-track"><div class="bar" style="width:70%;background:linear-gradient(90deg,#fb923c,#f2b04e)"></div></div><span class="bar-val">約330分（推定）<br><small>¥4,000・8:50並び</small></span></div>
 <div class="bar-row"><span class="bar-label">❄️🎢 アナ雪＋インディ</span><div class="bar-track"><div class="bar" style="width:64%;background:linear-gradient(90deg,#38bdf8,#f2b04e)"></div></div><span class="bar-val">約305分（推定）<br><small>¥4,000・7:30並び前提</small></span></div>
 <div class="bar-row"><span class="bar-label">🎢 インディ1個のみ</span><div class="bar-track"><div class="bar" style="width:100%;background:linear-gradient(90deg,#4ade80,#a7e8bd)"></div></div><span class="bar-val">約425〜470分（推定）<br><small>¥1,500</small></span></div>
 <div class="note"><b>この案の肝は、昼ずっと重い2つをDPAで消すことです。</b>ソアリンは9:30で実測120〜140分、インディも9:30で90〜140分・昼140〜160分。8:50並びで入園が9:10〜9:20頃になっても、朝の安いファンタジースプリングス2つ（ピーターパン・ラプンツェル）はまだ回収できます。代わりにアナ雪は夜スタンバイになるので、<b>18:30列入りがこの案の生命線</b>です。</div>
 <div class="note warn">⚠️ <b>アナ雪の夜リスク（昨日12/22の実測）：</b>アナ雪は朝から13時過ぎまで一時停止（DOWN）し、再開後に需要が夜へ寄って<b>18:55でも160分</b>でした。今日も午前運休があれば夜は同じくらい重くなります。<b>18:30時点で140分を超えていたら、花火（20:30）は諦めてアナ雪優先</b>で並んでください（乗車は21時前後、舞浜21:30は少し遅れる可能性あり）。逆に100分以下なら、乗り終わって花火を拾える目安です。</div>
-<p style="font-size:12.5px;color:#5b6b82">待ち合計の定義＝スタンバイ待ち＋DPA待ち約10分/個＋ダッフィー待ち（開園待ち・食事・移動は含まない）。推定値は下の実測表の重めの日（12/16水・12/22火）を基準にした目安で、当日の混雑で前後します。</p>
+<p style="font-size:12.5px;color:#46566f">待ち合計の定義＝スタンバイ待ち＋DPA待ち約10分/個＋ダッフィー待ち（開園待ち・食事・移動は含まない）。推定値は下の実測表の重めの日（12/16水・12/22火）を基準にした目安で、当日の混雑で前後します。</p>
 </section>
 
-<section class="card rec" id="plan"><div class="plan-head"><h2>👑 タイムライン<span class="badge">★8:50並び版</span></h2><span class="plan-total">待ち合計 約330分・DPA ¥4,000</span></div>
-<p class="catch">入園したら即ソアリンDPA、朝はファンタジースプリングスの安い2つ、昼はロストリバーデルタでレイジング＋ダッフィー、午後DPA2連発、夜はアナ雪スタンバイで締めます。</p>
-<ul class="tl">
-<li><span class="time">8:50</span>開園待ちの列へ（朝は冷えるので防寒＋折りたたみ傘）</li>
-<li><span class="time">9:10〜9:20頃</span>入園 → すぐ<b>ソアリンDPA購入</b>（狙いは<b>16:00〜17:00台</b>。夕方に一番近い枠）</li>
-<li><span class="time">9:25頃</span>🦜 ピーターパン<span class="wait">待ち約20分（推定）</span></li>
-<li><span class="time">10:00頃</span>🌸 ラプンツェル<span class="wait">待ち約50分（推定）</span></li>
-<li><span class="time">10:15頃</span><b>インディDPA購入</b>（1個目購入から60分後。狙いは<b>15:00台</b>）※列の中・移動中にアプリで</li>
-<li><span class="time">11:15頃</span>⚡ レイジングスピリッツ（ロストリバーデルタへ移動）<span class="wait">待ち約60分（推定）</span></li>
-<li class="duffy-li"><span class="time">12:30頃</span>🧸 ダッフィーグリーティング（サルードス・アミーゴス！ 9:30–20:00）<span class="wait duffy-w">待ち約50分（目安）</span></li>
-<li><span class="time">13:30</span>昼食・休憩（ロストリバーデルタ〜ポートディスカバリー方面）</li>
-<li><span class="time">15:15</span>🎢 インディ・ジョーンズ<span class="wait dpa">DPA・待ち約10分</span>（クリスマス・グリーティング15:15は移動と重なるので無理しない）</li>
-<li><span class="time">16:30頃</span>⛵ ソアリン<span class="wait dpa">DPA・待ち約10分</span></li>
-<li><span class="time">17:30</span>軽い夕食・休憩＋ファンタジースプリングスへ移動</li>
-<li class="anna-li"><span class="time">18:30</span>❄️ アナ雪に並ぶ<span class="wait">待ち約130分（推定）</span>※18:55まで引っ張らない</li>
-<li><span class="time">20:45頃</span>乗り終わり → 退園（花火20:30は待ち次第。100分以下なら拾える目安）</li>
-<li><span class="time">21:30頃</span>舞浜着</li></ul>
-<div class="note"><b>検算（推定）：</b>ピーターパン20＋ラプンツェル50＋レイジング60＋ダッフィー50＋インディ10＋ソアリン10＋アナ雪130 ＝ <b>約330分</b>。時刻は「列に入る時刻」の目安で、待ち＋乗車・移動バッファ込みです。DPAの枠は当日の売れ行き次第で前後するので、取れた枠に合わせて昼食と休憩を入れ替えてください。</div>
-<div class="note warn">🌙 <b>ビリーヴ！（19:30）はこの案では見られません</b>（アナ雪の列の中）。花火（20:30）もアナ雪の待ちが100分を超えると厳しいので、夜のショーよりアナ雪優先の割り切りです。</div>
-</section>
-
-<section class="card dark" id="data"><h2>📈 根拠：実測待ち時間（優先6施設）</h2>
+<section class="card" id="data"><h2>📈 根拠：実測待ち時間（優先6施設）</h2>
 <p>12/8〜12/22の収集は<b>全15日・各日1,610点で欠けなし</b>でした。下は判断に使った4日分です（単位：分、その時刻ちょうどの実測）。ダッフィーは収集対象外のため目安です。</p>
+<div class="legend"><span>色は各マスの最大値</span><span><i style="background:#9fdcb8"></i>60分以下</span><span><i style="background:#f5d35f"></i>61〜100分</span><span><i style="background:#f49a8f"></i>101分以上</span></div>
 <div class="scroll"><table>
 <tr><th>日</th><th>アナ雪<br>最大／平均</th><th>ソアリン<br>最大／平均</th><th>インディ<br>最大／平均</th><th>ラプンツェル<br>最大／平均</th><th>ピーターパン<br>最大／平均</th><th>レイジング<br>最大／平均</th></tr>
 <tr><td>12/9（水）</td><td>180／125</td><td>180／133</td><td>180／138</td><td>70／38</td><td>60／38</td><td>60／38</td></tr>
@@ -87,20 +154,61 @@ footer{color:#5b6b82;font-size:12px;line-height:1.85;padding:6px 8px} .scroll{ov
 <tr><td>⛵ ソアリン</td><td>60〜90</td><td>120〜140</td><td>140〜160</td><td>120〜160</td><td>120〜160</td><td>90〜120</td></tr>
 <tr><td>❄️ アナ雪</td><td>50〜70※</td><td>120〜140※</td><td>120〜160※</td><td>160※</td><td>140〜180</td><td>80〜160</td></tr>
 </table></div>
-<div class="note" style="background:rgba(255,255,255,.1);color:#eaf6fc">※アナ雪は一時停止（DOWN）が頻発：12/9は朝と昼前後、12/21は12〜13時台、12/22は朝から13時過ぎまで停止し、再開後の夜は18:55でも160分でした。この不安定さが、アナ雪を夜スタンバイに回すこの案の最大のリスクです。だから列入りは18:55まで引っ張らず、18:30を目安にしています。12/23はクリスマス直前で通常水曜より混む前提のため、推定は12/16（水）と12/22（火）の重め水準で組んでいます。</div>
+<div class="note">※アナ雪は一時停止（DOWN）が頻発：12/9は朝と昼前後、12/21は12〜13時台、12/22は朝から13時過ぎまで停止し、再開後の夜は18:55でも160分でした。この不安定さが、アナ雪を夜スタンバイに回すこの案の最大のリスクです。だから列入りは18:55まで引っ張らず、18:30を目安にしています。12/23はクリスマス直前で通常水曜より混む前提のため、推定は12/16（水）と12/22（火）の重め水準で組んでいます。</div>
 </section>
 
-<section class="card" id="fallback"><h2>🛟 DPAが取れなかった場合</h2>
-<p><b>ソアリンDPAが売り切れていたら：</b>その場で<b>アナ雪DPA（16〜17時台狙い）</b>に切り替え、60分後にインディDPAを購入。ソアリンは<b>18:15頃スタンバイ</b>（実測90〜120分）で締めます。これが前回の推奨案で、待ち合計はむしろ少し短くなります。</p>
-<p><b>インディDPAが売り切れていたら：</b>2個目は買わず、インディは<b>17:00頃スタンバイ</b>（実測120〜140分）。その分アナ雪の列入りが遅れるので、夕食は軽く済ませ、<b>アナ雪は遅くとも19:00までに列入り</b>。花火は諦める前提になります。</p>
-<p><b>朝ピーターパンが止まっていたら：</b>ラプンツェルを先に回し、ピーターパンはソアリンDPAの前後（17時台、実測30〜70分）に回します。レイジングが昼から100分超なら、ダッフィーを先にしてレイジングは夕方（18時台40〜80分）へ。ただしアナ雪18:30列入りは守ってください。</p>
-</section>
-
-<section class="card" id="memo"><h2>🎄 当日メモ（公式確認済み・12/22夜時点）</h2>
-<p>開園 <b>9:00–21:00</b>、チケット <b>¥10,900</b>（公式運営カレンダーで再確認、変更なし）。優先6施設とダッフィーグリーティング（9:30–20:00）に<b>休止予定はありません</b>。マジックランプシアターは12/22まで休止で12/23から運営再開、ビッグシティ・ヴィークルは12/25まで休止です。</p>
-<p>ショー：スパークリング・ジュビリー・セレブレーション 10:35／14:00、ディズニー・クリスマス・グリーティング 11:40／15:15、ビリーヴ！～シー・オブ・ドリームス～ 19:30、スターブライト・クリスマス（花火）20:30。</p>
-<p>天気（浦安・舞浜）：日中は晴れ寄りで最高13℃・最低3℃、降水確率は日中低めですが、<b>夜遅くに雨の予報</b>があります。8:50の開園待ちも朝は冷えるので防寒を厚めに、折りたたみ傘を1本持っていくのが安全です。予報は当日朝にもう一度確認してください。</p>
-<p>DPAは入園後にアプリで購入し、2個目は<b>購入から60分後か、1個目の利用開始時刻の早い方</b>に買えます。価格はソアリン¥2,500、インディ¥1,500（当日アプリ表示が正）。</p>
-</section>
 <footer>根拠：2026-12-08〜12-22に5分間隔で収集した東京ディズニーシー待ち時間の実測データ（スペース「ディズニーシー待ち時間」、全15日欠けなし）と、2026-12-22夜の東京ディズニーリゾート公式サイト確認。待ち時間の推定値は実測の重め水準を基準にした目安で、当日の混雑・運営状況で変わります。<br>前回ページ：<a href="./disneysea-final-plan-2026-12-23.html">最終プラン（アナ雪＋インディ・7:30並び）</a>／<a href="./disneysea-plan-2026-12-19.html">DPA3パターン対決（12/18実測ベース）</a><br>作成：2026-12-23朝 更新（ごま）</footer>
-</div></body></html>
+</div>
+<button type="button" class="now" id="now" hidden></button>
+<script>
+(function(){
+// 時刻は端末の設定に関係なく日本時間で判定。?now=18:30 で表示確認できる
+var q=new URLSearchParams(location.search).get('now');
+function jst(){return new Date(Date.now()+9*3600e3)}
+function min(t){var a=t.split(':');return a[0]*60+ +a[1]}
+var items=[].slice.call(document.querySelectorAll('.tl li')),bar=document.getElementById('now');
+var key='tds1223-done',done={},target;
+try{done=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+function label(li){return li.querySelector('.time').textContent+' '+li.querySelector('.name').textContent}
+function draw(){
+  var d=jst(),now=q?min(q):d.getUTCHours()*60+d.getUTCMinutes();
+  var live=q||d.toISOString().slice(0,10)==='2026-12-23';
+  var last=-1,byTime=-1;
+  items.forEach(function(li,i){
+    var on=!!done[li.dataset.at];
+    li.classList.toggle('done',on);li.classList.remove('current');
+    li.querySelector('.done-btn').textContent=on?'✓ 済':'完了';
+    if(on)last=i;
+    if(min(li.dataset.at)<=now)byTime=i;
+  });
+  if(!live){bar.hidden=true;return}
+  // 「完了」を押していればその次、押していなければ時刻で判定
+  var i=last>=0?last+1:Math.max(byTime,0);
+  bar.hidden=false;
+  bar.innerHTML='<small></small><b></b><span></span>';
+  if(i>=items.length){target=items[items.length-1];bar.children[0].textContent='おつかれさまでした';bar.children[1].textContent='全ステップ完了 🎄';return}
+  target=items[i];target.classList.add('current');
+  var n=items[i+1];
+  bar.children[0].textContent=(last<0&&byTime<0?'最初の予定':'今やること')+'（現在 '+Math.floor(now/60)+':'+('0'+now%60).slice(-2)+'）タップで移動';
+  bar.children[1].textContent=label(target);
+  bar.children[2].textContent=n?'次 → '+label(n):'これで最後';
+}
+items.forEach(function(li){
+  var b=li.querySelector('.done-btn');b.hidden=false;
+  b.onclick=function(){
+    var k=li.dataset.at;if(done[k])delete done[k];else done[k]=1;
+    try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}
+    draw();
+  };
+});
+bar.onclick=function(){target.scrollIntoView({block:'center'})};
+draw();setInterval(draw,30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)draw()});
+// 実測表：各マスの最大値で色分け（日別表は「最大／平均」の最大側）
+document.querySelectorAll('#data td:not(:first-child)').forEach(function(td){
+  var v=Math.max.apply(null,(td.textContent.split('／')[0].match(/\d+/g)||[0]).map(Number));
+  td.className=v<=60?'h1':v<=100?'h2':'h3';
+});
+})();
+</script>
+</body></html>
