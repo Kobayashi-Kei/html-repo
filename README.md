@@ -9,6 +9,7 @@
 
 | ファイル | 内容 | 共有日 |
 |---|---|---|
+| [furukawa-electric-5801-2026-12-28.html](https://kobayashi-kei.github.io/html-repo/furukawa-electric-5801-2026-12-28.html) | 古河電工（5801）分析 ― テクニカル・ファンダ・反証3チーム統合、エントリー4案 | 2026-12-28 |
 | [cybersecurity-landscape-2026-12-24.html](https://kobayashi-kei.github.io/html-repo/cybersecurity-landscape-2026-12-24.html) | セキュリティ銘柄ランドスケープ更新版 ― 25日線乖離と押し目候補 | 2026-12-24 |
 | [portfolio-strategy-2026-12-23.html](https://kobayashi-kei.github.io/html-repo/portfolio-strategy-2026-12-23.html) | ポートフォリオ戦略 ― 保有13銘柄の可視化・直近値動きと理由・銘柄別3案 | 2026-12-23 |
 | [disneysea-final-plan-soaring-indy-2026-12-23.html](https://kobayashi-kei.github.io/html-repo/disneysea-final-plan-soaring-indy-2026-12-23.html) | ディズニーシー 12/23 プラン条件変更版 ― ソアリン＋インディDPA・開園待ち8:50、12/8–22全実測ベース | 2026-12-23 |
