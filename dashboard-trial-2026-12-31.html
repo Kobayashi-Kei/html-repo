@@ -103,6 +103,30 @@
   .rule.goal b { color: #15803d; }
   @media (min-width: 520px) { .rules { grid-template-columns: 1fr 1fr; } }
 
+  /* 反省 */
+  .lead { background: #1e3a8a; color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .lead b { display: block; font-size: 18px; line-height: 1.45; }
+  .lead span { display: block; font-size: 13px; color: #dbe5ff; margin-top: 4px; }
+  .checks { list-style: none; margin: 0; padding: 0; }
+  .checks li { position: relative; padding: 10px 0 10px 30px; border-top: 1px solid #eceef2; font-size: 14px; }
+  .checks li:first-child { border-top: none; padding-top: 0; }
+  .checks li:last-child { padding-bottom: 0; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 12px; width: 18px; height: 18px; border: 2px solid #1d4ed8; border-radius: 5px; background: #fff; }
+  .checks li:first-child::before { top: 2px; }
+  .cases-title { margin: 22px 2px 4px; }
+  .cases-key { margin: 0 2px 12px; }
+  .k-loss, .legend i.k-loss { background: #b91c1c; }
+  .k-gain, .legend i.k-gain { background: #15803d; }
+  .k-miss, .legend i.k-miss { background: #b45309; }
+  .k-hold, .legend i.k-hold { background: #1d4ed8; }
+  .case-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 8px; }
+  .case-head h3 { font-size: 15.5px; line-height: 1.4; margin: 0; }
+  .end { border-radius: 999px; padding: 1px 10px; color: #fff; font-size: 12px; font-weight: 700; }
+  .points { margin: 0; padding-left: 1.2em; font-size: 14px; }
+  .points li { margin-bottom: 4px; }
+  .learn { background: #fff7e6; border-radius: 10px; padding: 9px 12px; margin-top: 8px; font-size: 14px; }
+  .learn b { color: #92400e; margin-right: 6px; }
+
   /* その他 */
   .card p { font-size: 14px; margin: 0; }
   .drop { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #eceef2; font-size: 14px; }
@@ -111,7 +135,7 @@
   .drop span { color: #5b6472; text-align: right; }
   .foot { font-size: 12px; color: #5b6472; line-height: 1.65; padding: 0 2px; }
 
-  /* 下部固定タブバー（7タブ。入りきらない幅では横スクロール、端の影で続きがあることを示す） */
+  /* 下部固定タブバー（8タブ。入りきらない幅では横スクロール、端の影で続きがあることを示す） */
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-top: 1px solid #dde1e8; padding-bottom: env(safe-area-inset-bottom); }
   .tabs-in { display: flex; max-width: 640px; margin: 0 auto; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
     background:
@@ -323,6 +347,131 @@
   </div>
 </section>
 
+<!-- 反省 -->
+<section id="lessons" hidden>
+  <div class="lead"><b>買い・売り・保有を判断する前に、ここを開く</b><span>同じ失敗を繰り返さないための確認場所</span></div>
+
+  <div class="card">
+    <h2>エントリー前チェックリスト（12項目）</h2>
+    <ul class="checks">
+      <li>上がっていない／下がっている理由を確認したか（出遅れ買いチェック）</li>
+      <li>同業・テーマの上昇理由と、この銘柄の業績ドライバーは一致しているか</li>
+      <li>ライン到達＋反発確認があるか。下降トレンドの途中ではないか</li>
+      <li>損切りラインと、仮説が外れた条件を数字で決めたか</li>
+      <li>例外エントリーなら半分サイズ以下か、例外理由を記録したか</li>
+      <li>口座区分（NISA/特定）はこの買いの不確実性に見合っているか</li>
+      <li>テーマ比率と資金配分（他候補との優先順位）に収まるか</li>
+      <li>押し目ゾーンは直近安値ではなく切り上がる下値を基準にしているか</li>
+      <li>ウォッチ追加なら、ゾーンと到達通知をセットで設定したか</li>
+      <li>反証役として「買ってはいけない理由」を先に出したか（ルール13）</li>
+      <li>寄り付き成行になっていないか。指値上限と見送り気配を前日に固定したか（ルール15）</li>
+      <li>主升浪が終わったテーマを慣性で追っていないか。熱は圏外まで広がっていないか（ルール17）</li>
+    </ul>
+  </div>
+
+  <h2 class="cases-title">ケース別反省（13件）</h2>
+  <div class="legend cases-key"><span><i class="k-loss"></i>損切り・損出し</span><span><i class="k-miss"></i>取り逃し</span><span><i class="k-hold"></i>保有中</span><span><i class="k-gain"></i>利確・回避</span></div>
+
+  <article class="card">
+    <div class="case-head"><h3>サンリオ</h3><span class="end k-hold">整理を撤回し保有継続</span><span class="small">2026-12-24〜25</span></div>
+    <ul class="points">
+      <li>「同業より出遅れ＝割安」と見て¥1,210で購入。実際は営業利益の伸びが+44%→+8%に鈍化中</li>
+      <li>損切り¥1,028.5を終値¥1,009で割ったのに、理由なく約1か月保有し-20%まで拡大</li>
+    </ul>
+    <div class="learn"><b>学び</b>出遅れ買いは「上がっていない理由」の確認が先。例外理由と出口条件は未提示のままで、要確定</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>サイバートラスト</h3><span class="end k-gain">全株利確 約+¥76,200</span><span class="small">2026-12-24</span></div>
+    <ul class="points">
+      <li>¥2,138で買い、¥2,900で100株を売却</li>
+      <li>25日線+55.2%・買値+44%の過熱で利確せず、含み益が約¥38,000縮小</li>
+    </ul>
+    <div class="learn"><b>学び</b>過熱したら翌営業日に半分利確。テーマ連想は会社の開示で裏を取る</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>NVDA</h3><span class="end k-loss">損出し売却で終了</span><span class="small">2026-12-18売却</span></div>
+    <ul class="points">
+      <li>-23.0%で損切り条件が両方成立した後も、例外保有を継続</li>
+      <li>損出し後の買い戻しを忘れ、買い戻さないまま終了</li>
+    </ul>
+    <div class="learn"><b>学び</b>例外保有は期限と終了条件を決める。買い戻しは日付を固定してリマインド</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>CSC・セキュアヴェイル</h3><span class="end k-hold">例外エントリーで保有中</span><span class="small">2026-12-21購入</span></div>
+    <ul class="points">
+      <li>CSCは設計ゾーン¥1,930–1,950より約46%上の¥2,844で購入</li>
+      <li>セキュアヴェイルは最弱評価なのに勢いで購入。終値¥810で損切り¥825に抵触し、理由と新出口（終値¥777割れ）を決めて継続</li>
+    </ul>
+    <div class="learn"><b>学び</b>テーマの勢いで設計ゾーンを無視しない。例外継続は理由と新しい出口をその場で決める</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>AKAM・CRWD</h3><span class="end k-hold">試し玉で保有中</span></div>
+    <ul class="points">
+      <li>反発確認の前に、半分サイズで打診買い。2段目の条件は事前に定義</li>
+    </ul>
+    <div class="learn"><b>学び</b>先行買いは半分サイズ＋2段目条件の明文化で管理。資金配分の優先順位を先に決める</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>楽天グループ</h3><span class="end k-hold">優待例外で保有中</span><span class="small">2026-12-24明言</span></div>
+    <ul class="points">
+      <li>損切り水準を下回っているが、優待目的の例外として保有継続</li>
+    </ul>
+    <div class="learn"><b>学び</b>例外理由を言葉にできている好例</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>1489 高配当株50</h3><span class="end k-hold">季節性トレードで保有中</span><span class="small">2027-01-29売却予定</span></div>
+    <ul class="points">
+      <li>92株・約¥311,000を購入。大半が特定口座になり、当初のNISA計画とずれた</li>
+    </ul>
+    <div class="learn"><b>学び</b>口座区分は注文前に確認。過去3年平均+9.04%は標本が小さいことを忘れない</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>CRWD・ZS</h3><span class="end k-miss">気づいたのに買えず</span><span class="small">2026-09-15</span></div>
+    <ul class="points">
+      <li>仕事で使って重要性も認識していたのに、投資に結びつけられなかった</li>
+    </ul>
+    <div class="learn"><b>学び</b>気づきはその場でメモしてウォッチに入れる</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>古河電工</h3><span class="end k-miss">売った翌日に急伸</span><span class="small">2026-10-04</span></div>
+    <ul class="points">
+      <li>根拠の薄い「まとめ整理」で売り、翌日の急伸を逃した</li>
+    </ul>
+    <div class="learn"><b>学び</b>売却は銘柄ごとの出口条件で判断する</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>CRWD・ZS</h3><span class="end k-loss">高値追いで損切り</span><span class="small">2026-10-28</span></div>
+    <ul class="points">
+      <li>高値追いで買う→損切り→その後に回復</li>
+    </ul>
+    <div class="learn"><b>学び</b>移動平均から大きく離れた高値を追わない</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>セキュリティ株の上げ</h3><span class="end k-miss">押し目を待ちすぎ</span><span class="small">2026-12-24</span></div>
+    <ul class="points">
+      <li>サイバートラストは買えたが、他は買えなかった／数量を買えなかった</li>
+      <li>直近安値の水準まで下がるのを待っていたのが原因</li>
+    </ul>
+    <div class="learn"><b>学び</b>上昇中は下値が切り上がる。押し目は25日線や切り上がる押し安値を基準に浅めに置く</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>GMOグローバルサインHD</h3><span class="end k-miss">買い逃し</span><span class="small">2026-12-24</span></div>
+    <ul class="points">
+      <li>漏洩開示で下げた後の安値¥2,267（12/14）から¥3,170（12/24）まで上昇</li>
+      <li>ウォッチに入れただけで、買いラインも到達通知も未設定だった</li>
+    </ul>
+    <div class="learn"><b>学び</b>ウォッチ追加時はゾーンと到達通知をセットで。悪材料だけで優先順位を下げない</div>
+  </article>
+  <article class="card">
+    <div class="case-head"><h3>イナゴ相場の寄り天</h3><span class="end k-gain">成行買いを見送り</span><span class="small">2026-12-28</span></div>
+    <ul class="points">
+      <li>サイバートラストは始値¥3,500→高値¥3,810→9:17に¥3,665</li>
+      <li>セキュアヴェイルは始値¥994→高値¥1,032→9:36に¥981</li>
+    </ul>
+    <div class="learn"><b>学び</b>寄り付き成行で飛びつかない。前日に見送り条件を数字で決めると当日ぶれない</div>
+  </article>
+</section>
+
 <!-- その他 -->
 <section id="other" hidden>
   <div class="card">
@@ -361,6 +510,7 @@
     <button type="button" class="tab" data-tab="security">セキュリティ</button>
     <button type="button" class="tab" data-tab="momentum">モメンタム</button>
     <button type="button" class="tab" data-tab="rules">ルール</button>
+    <button type="button" class="tab" data-tab="lessons">反省</button>
     <button type="button" class="tab" data-tab="other">その他</button>
   </div>
 </nav>
