@@ -135,7 +135,44 @@
   .drop span { color: #5b6472; text-align: right; }
   .foot { font-size: 12px; color: #5b6472; line-height: 1.65; padding: 0 2px; }
 
-  /* 下部固定タブバー（8タブ。入りきらない幅では横スクロール、端の影で続きがあることを示す） */
+  /* 株探リンク（見た目は小さく、::before でタップ範囲だけ広げる） */
+  .kt { position: relative; display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid #b9cbf5; border-radius: 6px; background: #f5f8ff; color: #1d4ed8; font-size: 11px; font-weight: 700; line-height: 1.6; text-decoration: none; vertical-align: middle; }
+  .kt::after { content: "↗"; margin-left: 2px; }
+  .kt::before { content: ""; position: absolute; inset: -11px -7px; }
+  .kt:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+
+  /* チャート（座標は終値そのもの。viewBox が銘柄ごとの安値〜高値に合わせて拡大縮小する） */
+  .updown { font-size: 22px; font-weight: 800; line-height: 1.35; }
+  .updown small { font-size: 14px; font-weight: 700; color: #1f2430; }
+  .legend i.l-up, .legend i.l-down { height: 3px; width: 1.4em; vertical-align: middle; background: #15803d; }
+  .legend i.l-down { background: #dc2626; }
+  .legend i.l-base { height: 0; width: 1.4em; vertical-align: middle; border-top: 2px dashed #aab2c0; border-radius: 0; background: none; }
+  .sparks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 10px 0 14px; }
+  .spark { background: #fff; border-radius: 14px; box-shadow: 0 1px 6px rgba(31,36,48,.07); padding: 13px 16px; }
+  .spark-top, .spark-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .spark-top { font-size: 14px; }
+  .spark-top > :last-child { flex: 0 0 auto; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .spark-foot { flex-wrap: wrap; font-size: 12px; color: #5b6472; font-variant-numeric: tabular-nums; }
+  .spark-foot b { font-size: 15px; color: #1f2430; }
+  .spark svg { display: block; width: 100%; height: 58px; margin: 12px 0 10px; overflow: visible; }
+  .spark path, .spark polyline { fill: none; stroke: #15803d; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .spark .down path, .spark .down polyline { stroke: #dc2626; }
+  .spark svg .base { stroke: #aab2c0; stroke-width: 1; stroke-dasharray: 4 4; stroke-linecap: butt; }
+  .spark svg .dot { stroke-width: 8; }
+
+  /* スクリーニング */
+  .screens { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+  .screens .card { margin: 0; border-top: 4px solid #1d4ed8; }
+  .screens .c-dip { border-top-color: #f59e0b; }
+  .screens .c-squeeze { border-top-color: #7c3aed; }
+  .screens .c-volume { border-top-color: #0f766e; }
+  .screens h2 { display: flex; justify-content: space-between; gap: 12px; }
+  .pick { padding: 11px 0; border-top: 1px solid #eceef2; font-size: 14px; }
+  .pick:last-child { padding-bottom: 0; }
+  .pick-note { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: #fff7e6; font-size: 13px; }
+  @media (min-width: 520px) { .sparks, .screens { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+  /* 下部固定タブバー（10タブ。入りきらない幅では横スクロール、端の影で続きがあることを示す） */
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-top: 1px solid #dde1e8; padding-bottom: env(safe-area-inset-bottom); }
   .tabs-in { display: flex; max-width: 640px; margin: 0 auto; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
     background:
@@ -165,10 +202,10 @@
       <div class="today-note">年末年始で東証は休場。損切り接近・ゾーン到達のアラート該当もなし。次に判断が来るのは年明け。</div>
     </div>
     <div class="next">次の判断</div>
-    <div class="todo"><span class="when">1/4</span><span><b>古河電工</b>の終値確認 → 条件を満たせば1/5から指値¥2,000×100（上限は上げない）</span></div>
-    <div class="todo"><span class="when">1/4</span><span><b>IHI</b>は見送り決定済み、1/4以降に再判定</span></div>
+    <div class="todo"><span class="when">1/4</span><span><b>古河電工</b><a class="kt" href="https://kabutan.jp/stock/?code=5801" target="_blank" rel="noopener" aria-label="古河電工を株探で開く（外部サイト）">株探</a> の終値確認 → 条件を満たせば1/5から指値¥2,000×100（上限は上げない）</span></div>
+    <div class="todo"><span class="when">1/4</span><span><b>IHI</b><a class="kt" href="https://kabutan.jp/stock/?code=7013" target="_blank" rel="noopener" aria-label="IHIを株探で開く（外部サイト）">株探</a> は見送り決定済み、1/4以降に再判定</span></div>
     <div class="todo"><span class="when">確認</span><span><b>SentinelOne</b> 20株@$39.10指値の約定確認</span></div>
-    <div class="todo"><span class="when">1/29</span><span><b>1489</b>（高配当ETF）売却予定日</span></div>
+    <div class="todo"><span class="when">1/29</span><span><b>1489</b><a class="kt" href="https://kabutan.jp/stock/?code=1489" target="_blank" rel="noopener" aria-label="1489を株探で開く（外部サイト）">株探</a>（高配当ETF）売却予定日</span></div>
   </div>
 
   <div class="card">
@@ -198,18 +235,18 @@
     <h2>保有（1行表）</h2>
     <table>
       <tr><th>銘柄</th><th class="num">含み損益</th><th class="num">出口ラインまで</th></tr>
-      <tr><td><span class="name">1489 高配当ETF</span><br><span class="small">92口・¥3,622</span></td><td class="num plus">+7.2%</td><td class="num">1/29売却</td></tr>
-      <tr><td><span class="name">HENNGE</span><br><span class="small">100株・¥4,120</span></td><td class="num plus">+7.9%</td><td class="num">¥3,056まで -25.8%</td></tr>
-      <tr><td><span class="name">CSC</span><br><span class="small">100株・¥2,929</span></td><td class="num plus">+3.0%</td><td class="num">¥2,417まで -17.5%</td></tr>
-      <tr><td><span class="name">セキュアヴェイル</span><br><span class="small">200株・¥1,025（例外保有）</span></td><td class="num plus">+5.6%</td><td class="num">¥777まで -24.2%</td></tr>
-      <tr><td><span class="name">ヤマダHD</span><br><span class="small">200株・¥860</span></td><td class="num plus">+3.6%</td><td class="num">¥705.5まで -18.0%</td></tr>
+      <tr><td><span class="name">1489 高配当ETF</span><a class="kt" href="https://kabutan.jp/stock/?code=1489" target="_blank" rel="noopener" aria-label="1489 高配当ETFを株探で開く（外部サイト）">株探</a><br><span class="small">92口・¥3,622</span></td><td class="num plus">+7.2%</td><td class="num">1/29売却</td></tr>
+      <tr><td><span class="name">HENNGE</span><a class="kt" href="https://kabutan.jp/stock/?code=4475" target="_blank" rel="noopener" aria-label="HENNGEを株探で開く（外部サイト）">株探</a><br><span class="small">100株・¥4,120</span></td><td class="num plus">+7.9%</td><td class="num">¥3,056まで -25.8%</td></tr>
+      <tr><td><span class="name">CSC</span><a class="kt" href="https://kabutan.jp/stock/?code=4493" target="_blank" rel="noopener" aria-label="CSCを株探で開く（外部サイト）">株探</a><br><span class="small">100株・¥2,929</span></td><td class="num plus">+3.0%</td><td class="num">¥2,417まで -17.5%</td></tr>
+      <tr><td><span class="name">セキュアヴェイル</span><a class="kt" href="https://kabutan.jp/stock/?code=3042" target="_blank" rel="noopener" aria-label="セキュアヴェイルを株探で開く（外部サイト）">株探</a><br><span class="small">200株・¥1,025（例外保有）</span></td><td class="num plus">+5.6%</td><td class="num">¥777まで -24.2%</td></tr>
+      <tr><td><span class="name">ヤマダHD</span><a class="kt" href="https://kabutan.jp/stock/?code=9831" target="_blank" rel="noopener" aria-label="ヤマダHDを株探で開く（外部サイト）">株探</a><br><span class="small">200株・¥860</span></td><td class="num plus">+3.6%</td><td class="num">¥705.5まで -18.0%</td></tr>
       <tr><td><span class="name">CRWD</span><br><span class="small">5株・$272.10</span></td><td class="num plus">+16.6%</td><td class="num">$198.36まで -27.1%</td></tr>
       <tr><td><span class="name">AKAM</span><br><span class="small">10株・$125.32</span></td><td class="num plus">+15.1%</td><td class="num">$92.52まで -26.2%</td></tr>
       <tr><td><span class="name">PD</span><br><span class="small">50株・$17.48</span></td><td class="num minus">-0.1%</td><td class="num">$14.00まで -19.9%</td></tr>
       <tr><td><span class="name">OKTA</span><br><span class="small">5株・買値$261.06（例外）</span></td><td class="num">—</td><td class="num">$208.85まで -20.0%</td></tr>
-      <tr><td><span class="name">サンリオ</span><br><span class="small">100株・¥973.8（NISA）</span></td><td class="num minus">-19.5%</td><td class="num">出口未設定</td></tr>
-      <tr><td><span class="name">楽天</span><br><span class="small">100株・¥600（優待例外）</span></td><td class="num minus">-23.1%</td><td class="num">対象外</td></tr>
-      <tr><td><span class="name">ソニーG</span><br><span class="small">10株・¥4,284</span></td><td class="num plus">+11.9%</td><td class="num">—</td></tr>
+      <tr><td><span class="name">サンリオ</span><a class="kt" href="https://kabutan.jp/stock/?code=8136" target="_blank" rel="noopener" aria-label="サンリオを株探で開く（外部サイト）">株探</a><br><span class="small">100株・¥973.8（NISA）</span></td><td class="num minus">-19.5%</td><td class="num">出口未設定</td></tr>
+      <tr><td><span class="name">楽天</span><a class="kt" href="https://kabutan.jp/stock/?code=4755" target="_blank" rel="noopener" aria-label="楽天を株探で開く（外部サイト）">株探</a><br><span class="small">100株・¥600（優待例外）</span></td><td class="num minus">-23.1%</td><td class="num">対象外</td></tr>
+      <tr><td><span class="name">ソニーG</span><a class="kt" href="https://kabutan.jp/stock/?code=6758" target="_blank" rel="noopener" aria-label="ソニーGを株探で開く（外部サイト）">株探</a><br><span class="small">10株・¥4,284</span></td><td class="num plus">+11.9%</td><td class="num">—</td></tr>
       <tr><td><span class="name">ゴールド投信</span><br><span class="small">約¥4.75万円</span></td><td class="num minus">-23.4%</td><td class="num">—</td></tr>
     </table>
   </div>
@@ -228,22 +265,161 @@
       <div class="bar-track"><div class="bar-fill" style="width:61%"></div></div>
     </div>
     <div class="bar-row">
-      <div class="bar-label"><span><b>GMOグローバルサイン</b> ¥3,460 → ¥2,650〜2,750</span><span>あと-20.5%</span></div>
+      <div class="bar-label"><span><b>GMOグローバルサイン</b><a class="kt" href="https://kabutan.jp/stock/?code=3788" target="_blank" rel="noopener" aria-label="GMOグローバルサインを株探で開く（外部サイト）">株探</a> ¥3,460 → ¥2,650〜2,750</span><span>あと-20.5%</span></div>
       <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
     </div>
     <div class="bar-row">
-      <div class="bar-label"><span><b>セグエ</b> ¥1,193 → ¥900〜940</span><span>あと-21.2%</span></div>
+      <div class="bar-label"><span><b>セグエ</b><a class="kt" href="https://kabutan.jp/stock/?code=3968" target="_blank" rel="noopener" aria-label="セグエを株探で開く（外部サイト）">株探</a> ¥1,193 → ¥900〜940</span><span>あと-21.2%</span></div>
       <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
     </div>
     <div class="bar-row">
-      <div class="bar-label"><span><b>ソリトン</b> ¥4,215 → ¥2,950〜3,050</span><span>あと-27.6%</span></div>
+      <div class="bar-label"><span><b>ソリトン</b><a class="kt" href="https://kabutan.jp/stock/?code=3040" target="_blank" rel="noopener" aria-label="ソリトンを株探で開く（外部サイト）">株探</a> ¥4,215 → ¥2,950〜3,050</span><span>あと-27.6%</span></div>
       <div class="bar-track"><div class="bar-fill far" style="width:23%"></div></div>
     </div>
     <div class="bar-row">
-      <div class="bar-label"><span><b>サイバートラスト</b> ¥4,215 → ¥2,600〜2,750</span><span>あと-34.8%</span></div>
+      <div class="bar-label"><span><b>サイバートラスト</b><a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a> ¥4,215 → ¥2,600〜2,750</span><span>あと-34.8%</span></div>
       <div class="bar-track"><div class="bar-fill far" style="width:8%"></div></div>
     </div>
     <div class="note">到達したらアラート（チャット＋メール）。到達＝即買いではなく、反発確認（終値が前日高値超え＋5日線回復）が出てから。</div>
+  </div>
+</section>
+
+<!-- チャート -->
+<section id="chart" hidden>
+  <div class="card">
+    <h2>セキュリティ24銘柄の概観（直近66営業日）</h2>
+    <div class="updown"><span class="plus">23銘柄が上昇</span><small>・</small><span class="minus">1銘柄が下落</span></div>
+    <div class="legend"><span><i class="l-up"></i>上昇</span><span><i class="l-down"></i>下落</span><span><i class="l-base"></i>始点の終値</span></div>
+    <div class="note gap"><b>12/29終値まで</b>のデータです（12/30終値は「セキュリティ」タブ）。騰落率は始点→終点。縦の縮尺は銘柄ごとに違うため、値動きの大きさは騰落率で比べてください。</div>
+    <div class="note gap">ウォッチ34銘柄の詳細チャート（ローソク足・支持/抵抗・価格帯別出来高）は、元スペース『ウォッチ銘柄チャート分析』にあります（平日16:47自動更新）。ここはセキュリティ24銘柄の概観です。</div>
+  </div>
+
+  <h2 class="cases-title">日本株（15銘柄）</h2>
+  <div class="sparks">
+    <div class="spark">
+      <div class="spark-top"><span><b>サイバーセキュリティクラウド</b><a class="kt" href="https://kabutan.jp/stock/?code=4493" target="_blank" rel="noopener" aria-label="サイバーセキュリティクラウドを株探で開く（外部サイト）">株探</a></span><span class="plus">+43.2%</span></div>
+      <svg viewBox="0 -4180 65 2499" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,2034H65"/><polyline points="0,2034 1,1961 2,1900 3,1927 4,1967 5,2020 6,1973 7,2118 8,2618 9,2858 10,3360 11,3700 12,4180 13,3665 14,3145 15,3810 16,3340 17,3020 18,3165 19,3865 20,3450 21,3470 22,3550 23,3165 24,3100 25,2946 26,2880 27,2728 28,2610 29,2517 30,2576 31,2668 32,2650 33,2185 34,2244 35,1973 36,1752 37,1774 38,1871 39,1681 40,1721 41,1718 42,1765 43,1770 44,1764 45,1764 46,1811 47,1951 48,2092 49,2037 50,2085 51,2091 52,2029 53,1960 54,2098 55,2360 56,2280 57,2405 58,2601 59,2785 60,2801 61,2716 62,2785 63,2848 64,2771 65,2912"/><path class="dot" d="M65,2912h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥2,034</span><span>12/29終値 <b>¥2,912</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>セキュアヴェイル</b><a class="kt" href="https://kabutan.jp/stock/?code=3042" target="_blank" rel="noopener" aria-label="セキュアヴェイルを株探で開く（外部サイト）">株探</a></span><span class="plus">+244.7%</span></div>
+      <svg viewBox="0 -1703 65 1412" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,300H65"/><polyline points="0,300 1,303 2,294 3,291 4,298 5,325 6,338 7,334 8,414 9,453 10,533 11,581 12,681 13,781 14,800 15,950 16,1100 17,800 18,950 19,1100 20,1103 21,1403 22,1703 23,1389 24,1131 25,1011 26,977 27,994 28,844 29,826 30,976 31,926 32,904 33,754 34,736 35,685 36,683 37,783 38,884 39,802 40,725 41,646 42,628 43,628 44,570 45,628 46,630 47,674 48,716 49,651 50,696 51,668 52,636 53,695 54,660 55,733 56,699 57,730 58,843 59,948 60,920 61,864 62,810 63,936 64,884 65,1034"/><path class="dot" d="M65,1034h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥300</span><span>12/29終値 <b>¥1,034</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>サイバートラスト</b><a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a></span><span class="plus">+219.6%</span></div>
+      <svg viewBox="0 -3775 65 2661" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,1181H65"/><polyline points="0,1181 1,1169 2,1146 3,1123 4,1125 5,1131 6,1114 7,1157 8,1244 9,1264 10,1272 11,1572 12,1851 13,1861 14,1522 15,1922 16,1784 17,1660 18,2060 19,2560 20,2470 21,2570 22,2947 23,2447 24,2259 25,2150 26,2077 27,1972 28,1919 29,1786 30,1822 31,1810 32,1815 33,1695 34,1666 35,1604 36,1553 37,1697 38,1690 39,1590 40,1546 41,1574 42,1610 43,1665 44,1589 45,1572 46,1552 47,1790 48,2190 49,2289 50,2547 51,2346 52,2260 53,2073 54,1979 55,2134 56,2034 57,2052 58,2325 59,2726 60,3070 61,2600 62,2900 63,3400 64,3385 65,3775"/><path class="dot" d="M65,3775h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥1,181</span><span>12/29終値 <b>¥3,775</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>GMOグローバルサインHD</b><a class="kt" href="https://kabutan.jp/stock/?code=3788" target="_blank" rel="noopener" aria-label="GMOグローバルサインHDを株探で開く（外部サイト）">株探</a></span><span class="plus">+57.5%</span></div>
+      <svg viewBox="0 -3280 65 1519" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,2003H65"/><polyline points="0,2003 1,2059 2,2022 3,1991 4,1992 5,1973 6,1967 7,1982 8,2111 9,2142 10,2237 11,2375 12,2322 13,2352 14,2274 15,2443 16,2355 17,2425 18,2645 19,2813 20,2608 21,2427 22,2469 23,2450 24,2496 25,2396 26,2071 27,1970 28,1875 29,1761 30,1809 31,1873 32,1873 33,1857 34,1965 35,1959 36,1939 37,1905 38,1911 39,1865 40,1912 41,1927 42,1968 43,1955 44,2040 45,2110 46,2216 47,2322 48,2727 49,2640 50,2496 51,2525 52,2508 53,2299 54,2355 55,2516 56,2489 57,2563 58,2605 59,2892 60,3070 61,3190 62,3170 63,3280 64,3150 65,3155"/><path class="dot" d="M65,3155h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥2,003</span><span>12/29終値 <b>¥3,155</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>野村総合研究所</b><a class="kt" href="https://kabutan.jp/stock/?code=4307" target="_blank" rel="noopener" aria-label="野村総合研究所を株探で開く（外部サイト）">株探</a></span><span class="plus">+50.3%</span></div>
+      <svg viewBox="0 -7633 65 2681" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,5034H65"/><polyline points="0,5034 1,5089 2,5007 3,4971 4,4952 5,5011 6,5075 7,4973 8,5090 9,5189 10,5341 11,5613 12,5609 13,5613 14,5723 15,5953 16,5916 17,5946 18,5991 19,6195 20,6174 21,6286 22,6225 23,6137 24,5992 25,6232 26,6198 27,6063 28,6232 29,5803 30,6056 31,5943 32,5897 33,5857 34,6012 35,6126 36,6017 37,5836 38,6025 39,6080 40,6135 41,6532 42,6640 43,6691 44,6689 45,6846 46,6819 47,6950 48,7223 49,7449 50,7328 51,7484 52,7486 53,7191 54,7067 55,7099 56,7028 57,7170 58,7142 59,7430 60,7385 61,7306 62,7412 63,7633 64,7452 65,7565"/><path class="dot" d="M65,7565h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥5,034</span><span>12/29終値 <b>¥7,565</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>ソリトンシステムズ</b><a class="kt" href="https://kabutan.jp/stock/?code=3040" target="_blank" rel="noopener" aria-label="ソリトンシステムズを株探で開く（外部サイト）">株探</a></span><span class="plus">+50.9%</span></div>
+      <svg viewBox="0 -4060 65 1628" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,2670H65"/><polyline points="0,2670 1,2719 2,2649 3,2678 4,2634 5,2622 6,2648 7,2742 8,2853 9,2841 10,2904 11,3085 12,3105 13,3185 14,3130 15,3550 16,3445 17,3335 18,3470 19,3615 20,3330 21,3220 22,3235 23,3120 24,3115 25,3030 26,2942 27,2808 28,2736 29,2694 30,2790 31,2950 32,2963 33,2606 34,2600 35,2501 36,2432 37,2522 38,2552 39,2453 40,2483 41,2520 42,2606 43,2723 44,2667 45,2710 46,2777 47,2899 48,2991 49,3025 50,3000 51,3050 52,3010 53,2820 54,2885 55,3000 56,3035 57,3190 58,3445 59,3710 60,3890 61,3895 62,4040 63,4060 64,3810 65,4030"/><path class="dot" d="M65,4030h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥2,670</span><span>12/29終値 <b>¥4,030</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>セグエグループ</b><a class="kt" href="https://kabutan.jp/stock/?code=3968" target="_blank" rel="noopener" aria-label="セグエグループを株探で開く（外部サイト）">株探</a></span><span class="plus">+69.1%</span></div>
+      <svg viewBox="0 -1133 65 479" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,670H65"/><polyline points="0,670 1,664 2,654 3,658 4,667 5,697 6,692 7,693 8,760 9,755 10,780 11,826 12,801 13,806 14,790 15,845 16,829 17,791 18,804 19,864 20,820 21,821 22,878 23,850 24,812 25,811 26,812 27,778 28,773 29,735 30,767 31,798 32,798 33,818 34,903 35,888 36,849 37,791 38,809 39,785 40,776 41,780 42,803 43,810 44,789 45,789 46,808 47,837 48,876 49,856 50,848 51,882 52,886 53,860 54,866 55,943 56,922 57,976 58,1000 59,1027 60,1031 61,1007 62,1010 63,1050 64,1018 65,1133"/><path class="dot" d="M65,1133h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥670</span><span>12/29終値 <b>¥1,133</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>FFRIセキュリティ</b><a class="kt" href="https://kabutan.jp/stock/?code=3692" target="_blank" rel="noopener" aria-label="FFRIセキュリティを株探で開く（外部サイト）">株探</a></span><span class="plus">+21.5%</span></div>
+      <svg viewBox="0 -9960 65 3890" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,7730H65"/><polyline points="0,7730 1,7880 2,7080 3,7320 4,6780 5,7590 6,7600 7,8150 8,8670 9,8460 10,9960 11,9360 12,9770 13,8520 14,7870 15,8840 16,8290 17,7710 18,8110 19,8890 20,8270 21,8750 22,8820 23,8580 24,7990 25,7700 26,7600 27,7250 28,6930 29,6770 30,7030 31,7330 32,7490 33,7190 34,6590 35,6120 36,6070 37,6400 38,6560 39,6100 40,6230 41,6410 42,6670 43,7000 44,6910 45,6740 46,6850 47,7350 48,7470 49,7420 50,7360 51,7230 52,7130 53,6740 54,6930 55,7030 56,6910 57,7320 58,7580 59,8300 60,8680 61,8700 62,8590 63,8610 64,8650 65,9390"/><path class="dot" d="M65,9390h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥7,730</span><span>12/29終値 <b>¥9,390</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>トレンドマイクロ</b><a class="kt" href="https://kabutan.jp/stock/?code=4704" target="_blank" rel="noopener" aria-label="トレンドマイクロを株探で開く（外部サイト）">株探</a></span><span class="plus">+24.9%</span></div>
+      <svg viewBox="0 -8737 65 2298" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,6588H65"/><polyline points="0,6588 1,6541 2,6439 3,6530 4,6533 5,6671 6,6798 7,6742 8,6928 9,6961 10,7232 11,7587 12,7455 13,7394 14,7070 15,7346 16,7037 17,6700 18,6729 19,7314 20,7260 21,7565 22,7556 23,7520 24,7308 25,7311 26,7154 27,6958 28,7083 29,6478 30,6703 31,6689 32,6717 33,6660 34,7214 35,7251 36,7133 37,7100 38,7506 39,7583 40,7475 41,7625 42,7581 43,7593 44,7563 45,7795 46,7877 47,8001 48,8238 49,8737 50,8526 51,8456 52,8370 53,7755 54,7764 55,7701 56,7606 57,7607 58,7844 59,8069 60,8103 61,8018 62,8188 63,8309 64,8226 65,8231"/><path class="dot" d="M65,8231h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥6,588</span><span>12/29終値 <b>¥8,231</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>GMOインターネットグループ</b><a class="kt" href="https://kabutan.jp/stock/?code=9449" target="_blank" rel="noopener" aria-label="GMOインターネットグループを株探で開く（外部サイト）">株探</a></span><span class="minus">-10.3%</span></div>
+      <svg class="down" viewBox="0 -4134 65 1170.5" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,3924H65"/><polyline points="0,3924 1,3992 2,3992 3,3922 4,3938 5,3979 6,3968 7,3954 8,3957 9,3922 10,3878 11,3994 12,4046 13,3942 14,3961 15,4134 16,4069 17,3975 18,4005 19,3867 20,3769 21,3179 22,3159 23,3324 24,3377 25,3248 26,3217 27,3159 28,3238 29,2963.5 30,3098 31,3152 32,3166 33,3153 34,3181 35,3357 36,3355 37,3343 38,3312 39,3163 40,3160 41,3248 42,3335 43,3301 44,3194 45,3224 46,3319 47,3385 48,3361 49,3395 50,3350 51,3400 52,3425 53,3286 54,3308 55,3218 56,3223 57,3286 58,3289 59,3445 60,3382 61,3376 62,3420 63,3447 64,3454 65,3519"/><path class="dot" d="M65,3519h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥3,924</span><span>12/29終値 <b>¥3,519</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>ELEMENTS</b><a class="kt" href="https://kabutan.jp/stock/?code=5246" target="_blank" rel="noopener" aria-label="ELEMENTSを株探で開く（外部サイト）">株探</a></span><span class="plus">+42.9%</span></div>
+      <svg viewBox="0 -1281 65 546" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,865H65"/><polyline points="0,865 1,865 2,838 3,826 4,854 5,838 6,826 7,878 8,874 9,923 10,915 11,1065 12,1066 13,1030 14,1119 15,1281 16,1200 17,1085 18,1020 19,1036 20,1006 21,1035 22,1100 23,1071 24,1044 25,1046 26,1025 27,947 28,970 29,934 30,960 31,989 32,994 33,916 34,928 35,884 36,840 37,833 38,839 39,756 40,767 41,735 42,744 43,783 44,813 45,815 46,858 47,892 48,895 49,911 50,921 51,912 52,929 53,888 54,897 55,924 56,915 57,967 58,972 59,1057 60,1061 61,1048 62,1130 63,1234 64,1157 65,1236"/><path class="dot" d="M65,1236h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥865</span><span>12/29終値 <b>¥1,236</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>HENNGE</b><a class="kt" href="https://kabutan.jp/stock/?code=4475" target="_blank" rel="noopener" aria-label="HENNGEを株探で開く（外部サイト）">株探</a></span><span class="plus">+119.2%</span></div>
+      <svg viewBox="0 -3890 65 2219" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,1775H65"/><polyline points="0,1775 1,1780 2,1771 3,1730 4,1775 5,1786 6,1760 7,1671 8,1794 9,1752 10,1735 11,1894 12,1908 13,1946 14,1939 15,2080 16,1888 17,1878 18,1979 19,2266 20,2470 21,2444 22,2321 23,2243 24,2157 25,2091 26,2022 27,1846 28,1811 29,2211 30,2340 31,2671 32,2585 33,2391 34,2378 35,2314 36,2240 37,2367 38,2462 39,2371 40,2442 41,2536 42,2652 43,2832 44,2714 45,2649 46,2850 47,2979 48,3015 49,3185 50,3220 51,3220 52,3295 53,2984 54,2918 55,3290 56,3375 57,3415 58,3495 59,3615 60,3685 61,3505 62,3640 63,3790 64,3640 65,3890"/><path class="dot" d="M65,3890h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥1,775</span><span>12/29終値 <b>¥3,890</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>THE WHY HOW DO COMPANY</b><a class="kt" href="https://kabutan.jp/stock/?code=3823" target="_blank" rel="noopener" aria-label="THE WHY HOW DO COMPANYを株探で開く（外部サイト）">株探</a></span><span class="plus">+40.0%</span></div>
+      <svg viewBox="0 -56 65 25" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,40H65"/><polyline points="0,40 1,42 2,39 3,39 4,41 5,40 6,39 7,40 8,40 9,39 10,39 11,39 12,38 13,38 14,36 15,38 16,37 17,35 18,36 19,34 20,33 21,33 22,35 23,35 24,35 25,34 26,34 27,35 28,33 29,31 30,33 31,34 32,35 33,35 34,35 35,34 36,34 37,35 38,36 39,35 40,34 41,34 42,36 43,36 44,38 45,38 46,40 47,41 48,40 49,40 50,43 51,43 52,44 53,44 54,43 55,41 56,40 57,39 58,38 59,39 60,40 61,43 62,48 63,48 64,49 65,56"/><path class="dot" d="M65,56h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥40</span><span>12/29終値 <b>¥56</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>ユビキタスAI</b><a class="kt" href="https://kabutan.jp/stock/?code=3858" target="_blank" rel="noopener" aria-label="ユビキタスAIを株探で開く（外部サイト）">株探</a></span><span class="plus">+244.9%</span></div>
+      <svg viewBox="0 -1090 65 774" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,316H65"/><polyline points="0,316 1,321 2,322 3,320 4,329 5,329 6,328 7,334 8,347 9,336 10,361 11,353 12,387 13,377 14,348 15,408 16,396 17,420 18,500 19,600 20,571 21,610 22,710 23,651 24,551 25,501 26,457 27,441 28,413 29,391 30,463 31,499 32,479 33,412 34,394 35,387 36,388 37,405 38,400 39,361 40,337 41,326 42,322 43,328 44,337 45,377 46,359 47,439 48,519 49,619 50,719 51,700 52,685 53,619 54,600 55,700 56,641 57,636 58,736 59,886 60,871 61,840 62,830 63,980 64,940 65,1090"/><path class="dot" d="M65,1090h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥316</span><span>12/29終値 <b>¥1,090</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><span><b>アズジェント</b><a class="kt" href="https://kabutan.jp/stock/?code=4288" target="_blank" rel="noopener" aria-label="アズジェントを株探で開く（外部サイト）">株探</a></span><span class="plus">+149.9%</span></div>
+      <svg viewBox="0 -1072 65 686" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,429H65"/><polyline points="0,429 1,430 2,438 3,435 4,436 5,516 6,581 7,590 8,623 9,553 10,614 11,538 12,559 13,560 14,522 15,622 16,722 17,611 18,618 19,718 20,618 21,645 22,745 23,669 24,649 25,615 26,579 27,560 28,522 29,489 30,534 31,520 32,508 33,462 34,458 35,433 36,414 37,471 38,442 39,412 40,410 41,386 42,397 43,411 44,422 45,448 46,441 47,454 48,534 49,565 50,602 51,564 52,552 53,532 54,549 55,600 56,570 57,568 58,615 59,684 60,666 61,630 62,672 63,772 64,922 65,1072"/><path class="dot" d="M65,1072h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 ¥429</span><span>12/29終値 <b>¥1,072</b></span></div>
+    </div>
+  </div>
+
+  <h2 class="cases-title">米国株（9銘柄）</h2>
+  <div class="sparks">
+    <div class="spark">
+      <div class="spark-top"><b>CrowdStrike</b><span class="plus">+4.4%</span></div>
+      <svg viewBox="0 -278.86 65 69.89" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,252.13H65"/><polyline points="0,252.13 1,259.25 2,262.74 3,264.75 4,266.09 5,270.04 6,272.67 7,278.86 8,265.44 9,263.01 10,275.04 11,263.01 12,261.21 13,249.29 14,244.57 15,227.39 16,228.1 17,227.37 18,239.34 19,237.94 20,257.57 21,261.83 22,268.02 23,266.66 24,261.15 25,250.43 26,241.81 27,244.68 28,241 29,217.2 30,216.9 31,228.58 32,225.76 33,229.06 34,229.87 35,226.61 36,223.21 37,219.58 38,237.03 39,243.46 40,229.44 41,208.97 42,210.86 43,209.3 44,217.2 45,235.24 46,232.97 47,239.25 48,271.62 49,267.31 50,245.47 51,257.23 52,246.37 53,234.57 54,231.4 55,227.34 56,231.75 57,235.13 58,241.1 59,255.14 60,256.12 61,253.46 62,257.07 63,259.64 64,259.28 65,263.13"/><path class="dot" d="M65,263.13h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $252.13</span><span>12/29終値 <b>$263.13</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><b>Akamai</b><span class="plus">+7.1%</span></div>
+      <svg viewBox="0 -122 65 44.16" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,113.94H65"/><polyline points="0,113.94 1,108.99 2,108.45 3,106.35 4,106.93 5,108.92 6,107.99 7,108.62 8,104.61 9,100.9 10,106.95 11,101.65 12,99.93 13,91.71 14,92.32 15,87.81 16,87.25 17,89.63 18,90.27 19,91.13 20,93.53 21,98.5 22,99.59 23,98.1 24,99.38 25,92.72 26,86.69 27,86.53 28,85.93 29,77.84 30,83.09 31,80.29 32,83.71 33,86.68 34,86.56 35,85.4 36,84.15 37,84.64 38,91.7 39,91.71 40,85.11 41,89.22 42,89.32 43,88.66 44,90.62 45,94.1 46,96.5 47,94.97 48,101.44 49,108.82 50,107.22 51,113.62 52,113.8 53,107.94 54,109.33 55,108.72 56,108.93 57,110.35 58,112.42 59,119.17 60,119.34 61,118.58 62,117.48 63,118.59 64,117.29 65,122"/><path class="dot" d="M65,122h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $113.94</span><span>12/29終値 <b>$122.00</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><b>Palo Alto Networks</b><span class="plus">+35.5%</span></div>
+      <svg viewBox="0 -507.71 65 198.42" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,374.74H65"/><polyline points="0,374.74 1,392.09 2,388.41 3,397.31 4,396.25 5,403.24 6,406.76 7,419.91 8,405.57 9,398.5 10,418.78 11,403.83 12,397.03 13,375.04 14,370.27 15,342 16,346.95 17,340.28 18,347.25 19,354.92 20,380.55 21,390.46 22,401.7 23,394.49 24,380.57 25,365.87 26,351.72 27,350.2 28,348.04 29,314.67 30,313.84 31,330.89 32,326.36 33,334.47 34,322.66 35,322.24 36,316.09 37,309.29 38,339.92 39,361.73 40,343.32 41,353.43 42,352.99 43,356.14 44,366.76 45,403.96 46,397.57 47,404.58 48,461.91 49,466.61 50,455.14 51,471.11 52,455.87 53,439.12 54,439.82 55,430.13 56,439.64 57,455.27 58,465.99 59,487.45 60,493.26 61,492.88 62,496.6 63,500.95 64,500.11 65,507.71"/><path class="dot" d="M65,507.71h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $374.74</span><span>12/29終値 <b>$507.71</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><b>Zscaler</b><span class="plus">+52.1%</span></div>
+      <svg viewBox="0 -302.75 65 117.56" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,193.05H65"/><polyline points="0,193.05 1,199.39 2,198.355 3,199.42 4,198.78 5,196.6 6,201.8 7,212.25 8,213.55 9,216.81 10,233.73 11,225.78 12,228.66 13,220.79 14,220.43 15,207.38 16,212.53 17,214.51 18,231.33 19,237.76 20,255.15 21,260.45 22,260.15 23,255.8 24,247.82 25,237.83 26,223.79 27,225.09 28,224.44 29,203.88 30,197.66 31,199.04 32,194.92 33,193.795 34,193.22 35,192.47 36,190.84 37,185.19 38,197.83 39,205.71 40,194.82 41,229.24 42,231.62 43,230.86 44,239.49 45,260.46 46,257.89 47,264.94 48,302.75 49,296.94 50,273.85 51,287.36 52,275.07 53,262.33 54,257.98 55,253.71 56,258.48 57,262.15 58,268.91 59,284.45 60,286.19 61,282.74 62,287.24 63,289.42 64,289.85 65,293.71"/><path class="dot" d="M65,293.71h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $193.05</span><span>12/29終値 <b>$293.71</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><b>Cloudflare</b><span class="plus">+13.9%</span></div>
+      <svg viewBox="0 -398 65 153.49" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,349.02H65"/><polyline points="0,349.02 1,353.99 2,352.26 3,347.28 4,351 5,349.07 6,359.49 7,355.01 8,342.97 9,341.89 10,360.93 11,350.87 12,347.7 13,324.33 14,316.32 15,296.3 16,297.58 17,291.69 18,307.22 19,303.61 20,325.73 21,331.86 22,327.8 23,318.72 24,310.3 25,280.7 26,265.17 27,273.62 28,266.58 29,244.51 30,268.75 31,293.75 32,305.8 33,315 34,318.5 35,305.81 36,293.59 37,284.8 38,300.91 39,303.68 40,274.96 41,291.13 42,287.29 43,283.3 44,296.79 45,331.75 46,332.5 47,329.98 48,373.65 49,384.01 50,362.3 51,376 52,349.6 53,330.87 54,309.43 55,311.54 56,343.54 57,348.51 58,366.05 59,374.83 60,398 61,388.59 62,395.37 63,396.92 64,393.82 65,397.54"/><path class="dot" d="M65,397.54h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $349.02</span><span>12/29終値 <b>$397.54</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><b>Netskope</b><span class="plus">+134.8%</span></div>
+      <svg viewBox="0 -41.49 65 24.22" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,17.67H65"/><polyline points="0,17.67 1,17.85 2,17.27 3,17.44 4,17.85 5,17.75 6,18.42 7,19.64 8,19.24 9,19.61 10,20.755 11,20.64 12,21.15 13,20.04 14,20.45 15,19 16,19.42 17,19.82 18,21.81 19,22.2 20,24.28 21,25.21 22,26.15 23,26.52 24,26.19 25,24.3 26,22 27,21.84 28,22.77 29,21.67 30,21.3 31,22.49 32,21.44 33,22.37 34,22.3 35,21.75 36,21.86 37,20.85 38,23.505 39,24.8 40,23.93 41,25.82 42,25.53 43,26.44 44,28.5 45,28.64 46,27.69 47,28.32 48,37.03 49,36.91 50,34.96 51,37.21 52,34.33 53,34.44 54,33.51 55,32.81 56,34.05 57,35.68 58,36.04 59,39.29 60,38.73 61,38.89 62,39.02 63,40.01 64,40.38 65,41.49"/><path class="dot" d="M65,41.49h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $17.67</span><span>12/29終値 <b>$41.49</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><b>Rubrik</b><span class="plus">+36.4%</span></div>
+      <svg viewBox="0 -149.42 65 49.87" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,109.55H65"/><polyline points="0,109.55 1,113.09 2,114.77 3,114.47 4,115.4 5,118.58 6,122.68 7,125.8 8,123.73 9,120.89 10,125.14 11,120.01 12,118.47 13,113.9 14,118.62 15,112.41 16,113.41 17,114.59 18,120.38 19,120.75 20,128.74 21,133.4 22,135.74 23,136 24,133.63 25,124.15 26,114.67 27,116.51 28,118.99 29,105.74 30,105.75 31,111.22 32,109.34 33,109.26 34,110.38 35,109.88 36,106.03 37,100.68 38,110 39,114.56 40,106.73 41,113.67 42,110.63 43,107.97 44,112.89 45,116.73 46,100.85 47,102.01 48,118.74 49,122.65 50,110.47 51,119.79 52,109.57 53,105.17 54,104.25 55,99.55 56,106.78 57,113.48 58,119.68 59,131.25 60,139.4 61,140.37 62,141.25 63,142.82 64,143.73 65,149.42"/><path class="dot" d="M65,149.42h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $109.55</span><span>12/29終値 <b>$149.42</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><b>SentinelOne</b><span class="plus">+63.4%</span></div>
+      <svg viewBox="0 -36.58 65 15.43" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,22.38H65"/><polyline points="0,22.38 1,22.74 2,23.31 3,23.76 4,24.67 5,25.06 6,25.43 7,25.8 8,25.31 9,25.4 10,26.27 11,25.66 12,24.01 13,22.82 14,23.37 15,21.58 16,21.71 17,22 18,22.77 19,22.5 20,24 21,25.5 22,25.65 23,25.59 24,25.71 25,25.15 26,23.16 27,23.11 28,23.49 29,21.42 30,21.77 31,23.52 32,23.43 33,23.78 34,22.29 35,22.2 36,21.95 37,21.15 38,23.34 39,24.01 40,22.91 41,24.49 42,24 43,24.09 44,25.29 45,25.89 46,25.97 47,25.63 48,26.58 49,31.89 50,32.22 51,33.68 52,32.11 53,31.92 54,31.07 55,30.33 56,31.83 57,31.85 58,32.06 59,34.01 60,34.05 61,34.02 62,34.32 63,34.57 64,34.83 65,36.58"/><path class="dot" d="M65,36.58h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $22.38</span><span>12/29終値 <b>$36.58</b></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-top"><b>SailPoint</b><span class="plus">+36.7%</span></div>
+      <svg viewBox="0 -28.73 65 10.34" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 -1)"><path class="base" d="M0,20.64H65"/><polyline points="0,20.64 1,20.57 2,20.67 3,20.36 4,20.58 5,20.43 6,20.29 7,19.91 8,19.58 9,20.02 10,20.77 11,19.57 12,19.37 13,19.3 14,19.75 15,18.75 16,18.9 17,19.23 18,19.68 19,20.06 20,21.79 21,21.75 22,22.39 23,22.28 24,22 25,21.06 26,19.19 27,18.99 28,19.72 29,18.39 30,19.21 31,20.36 32,19.96 33,20.79 34,20.58 35,20.79 36,21.07 37,20.18 38,22.25 39,22.04 40,21.32 41,22.01 42,21.98 43,22.87 44,23.52 45,23.91 46,23.42 47,23.34 48,27.46 49,26.27 50,23.57 51,26.19 52,23.94 53,23.38 54,24.61 55,24.33 56,24.22 57,23.87 58,25.68 59,27.39 60,28.73 61,27.64 62,27.76 63,28.02 64,28.04 65,28.22"/><path class="dot" d="M65,28.22h.001"/></g></svg>
+      <div class="spark-foot"><span>始点 $20.64</span><span>12/29終値 <b>$28.22</b></span></div>
+    </div>
   </div>
 </section>
 
@@ -267,21 +443,21 @@
     <h2>日本株（15銘柄）</h2>
     <table class="mkt">
       <tr><th>銘柄</th><th class="num">終値</th><th class="num">前日比</th></tr>
-      <tr class="hot"><td><span class="name">サイバーセキュリティクラウド</span><span class="badge">過熱</span></td><td class="num">¥2,929</td><td class="num plus">+0.6%</td></tr>
-      <tr class="hot"><td><span class="name">セキュアヴェイル</span><span class="badge">過熱</span></td><td class="num">¥1,025</td><td class="num minus">-0.9%</td></tr>
-      <tr class="hot"><td><span class="name">サイバートラスト</span><span class="badge">過熱</span></td><td class="num">¥4,215</td><td class="num plus">+11.7%</td></tr>
-      <tr class="hot"><td><span class="name">GMOグローバルサインHD</span><span class="badge">過熱</span></td><td class="num">¥3,460</td><td class="num plus">+9.7%</td></tr>
-      <tr class="hot"><td><span class="name">ソリトンシステムズ</span><span class="badge">過熱</span></td><td class="num">¥4,215</td><td class="num plus">+4.6%</td></tr>
-      <tr class="hot"><td><span class="name">セグエグループ</span><span class="badge">過熱</span></td><td class="num">¥1,193</td><td class="num plus">+5.3%</td></tr>
-      <tr class="hot"><td><span class="name">FFRIセキュリティ</span><span class="badge">過熱</span></td><td class="num">¥9,760</td><td class="num plus">+3.9%</td></tr>
-      <tr class="hot"><td><span class="name">ELEMENTS</span><span class="badge">過熱</span></td><td class="num">¥1,250</td><td class="num plus">+1.1%</td></tr>
-      <tr class="hot"><td><span class="name">HENNGE</span><span class="badge">過熱</span></td><td class="num">¥4,120</td><td class="num plus">+5.9%</td></tr>
-      <tr class="hot"><td><span class="name">THE WHY HOW DO COMPANY</span><span class="badge">過熱</span></td><td class="num">¥59</td><td class="num plus">+5.4%</td></tr>
-      <tr class="hot"><td><span class="name">ユビキタスAI</span><span class="badge">過熱</span></td><td class="num">¥1,196</td><td class="num plus">+9.7%</td></tr>
-      <tr class="hot"><td><span class="name">アズジェント</span><span class="badge">過熱</span></td><td class="num">¥1,325</td><td class="num plus">+23.6%</td></tr>
-      <tr><td><span class="name">野村総合研究所</span></td><td class="num">¥7,753</td><td class="num plus">+2.5%</td></tr>
-      <tr><td><span class="name">トレンドマイクロ</span></td><td class="num">¥8,404</td><td class="num plus">+2.1%</td></tr>
-      <tr><td><span class="name">GMOインターネットグループ</span></td><td class="num">¥3,552</td><td class="num plus">+0.9%</td></tr>
+      <tr class="hot"><td><span class="name">サイバーセキュリティクラウド</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=4493" target="_blank" rel="noopener" aria-label="サイバーセキュリティクラウドを株探で開く（外部サイト）">株探</a></td><td class="num">¥2,929</td><td class="num plus">+0.6%</td></tr>
+      <tr class="hot"><td><span class="name">セキュアヴェイル</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=3042" target="_blank" rel="noopener" aria-label="セキュアヴェイルを株探で開く（外部サイト）">株探</a></td><td class="num">¥1,025</td><td class="num minus">-0.9%</td></tr>
+      <tr class="hot"><td><span class="name">サイバートラスト</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a></td><td class="num">¥4,215</td><td class="num plus">+11.7%</td></tr>
+      <tr class="hot"><td><span class="name">GMOグローバルサインHD</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=3788" target="_blank" rel="noopener" aria-label="GMOグローバルサインHDを株探で開く（外部サイト）">株探</a></td><td class="num">¥3,460</td><td class="num plus">+9.7%</td></tr>
+      <tr class="hot"><td><span class="name">ソリトンシステムズ</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=3040" target="_blank" rel="noopener" aria-label="ソリトンシステムズを株探で開く（外部サイト）">株探</a></td><td class="num">¥4,215</td><td class="num plus">+4.6%</td></tr>
+      <tr class="hot"><td><span class="name">セグエグループ</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=3968" target="_blank" rel="noopener" aria-label="セグエグループを株探で開く（外部サイト）">株探</a></td><td class="num">¥1,193</td><td class="num plus">+5.3%</td></tr>
+      <tr class="hot"><td><span class="name">FFRIセキュリティ</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=3692" target="_blank" rel="noopener" aria-label="FFRIセキュリティを株探で開く（外部サイト）">株探</a></td><td class="num">¥9,760</td><td class="num plus">+3.9%</td></tr>
+      <tr class="hot"><td><span class="name">ELEMENTS</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=5246" target="_blank" rel="noopener" aria-label="ELEMENTSを株探で開く（外部サイト）">株探</a></td><td class="num">¥1,250</td><td class="num plus">+1.1%</td></tr>
+      <tr class="hot"><td><span class="name">HENNGE</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=4475" target="_blank" rel="noopener" aria-label="HENNGEを株探で開く（外部サイト）">株探</a></td><td class="num">¥4,120</td><td class="num plus">+5.9%</td></tr>
+      <tr class="hot"><td><span class="name">THE WHY HOW DO COMPANY</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=3823" target="_blank" rel="noopener" aria-label="THE WHY HOW DO COMPANYを株探で開く（外部サイト）">株探</a></td><td class="num">¥59</td><td class="num plus">+5.4%</td></tr>
+      <tr class="hot"><td><span class="name">ユビキタスAI</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=3858" target="_blank" rel="noopener" aria-label="ユビキタスAIを株探で開く（外部サイト）">株探</a></td><td class="num">¥1,196</td><td class="num plus">+9.7%</td></tr>
+      <tr class="hot"><td><span class="name">アズジェント</span><span class="badge">過熱</span><a class="kt" href="https://kabutan.jp/stock/?code=4288" target="_blank" rel="noopener" aria-label="アズジェントを株探で開く（外部サイト）">株探</a></td><td class="num">¥1,325</td><td class="num plus">+23.6%</td></tr>
+      <tr><td><span class="name">野村総合研究所</span><a class="kt" href="https://kabutan.jp/stock/?code=4307" target="_blank" rel="noopener" aria-label="野村総合研究所を株探で開く（外部サイト）">株探</a></td><td class="num">¥7,753</td><td class="num plus">+2.5%</td></tr>
+      <tr><td><span class="name">トレンドマイクロ</span><a class="kt" href="https://kabutan.jp/stock/?code=4704" target="_blank" rel="noopener" aria-label="トレンドマイクロを株探で開く（外部サイト）">株探</a></td><td class="num">¥8,404</td><td class="num plus">+2.1%</td></tr>
+      <tr><td><span class="name">GMOインターネットグループ</span><a class="kt" href="https://kabutan.jp/stock/?code=9449" target="_blank" rel="noopener" aria-label="GMOインターネットグループを株探で開く（外部サイト）">株探</a></td><td class="num">¥3,552</td><td class="num plus">+0.9%</td></tr>
     </table>
     <div class="note gap">日本株15社の決算早見表（通期会社予想・決算進捗率・決算反応）は、元のセキュリティ銘柄ダッシュボードのスペースにあります。</div>
   </div>
@@ -319,16 +495,65 @@
     <h2>再始動の上位8銘柄（売買代金順）</h2>
     <table class="mkt">
       <tr><th>銘柄</th><th class="num">終値</th><th class="num">MA25乖離</th></tr>
-      <tr><td><span class="name">HENNGE</span> <span class="small">4475</span></td><td class="num">¥4,120</td><td class="num"><b>+25.7%</b></td></tr>
-      <tr><td><span class="name">FFRIセキュリティ</span> <span class="small">3692</span></td><td class="num">¥9,760</td><td class="num"><b>+27.5%</b></td></tr>
-      <tr><td><span class="name">フリー</span> <span class="small">4478</span></td><td class="num">¥3,070</td><td class="num"><b>+4.9%</b></td></tr>
-      <tr><td><span class="name">第一稀元素化学工業</span> <span class="small">4082</span></td><td class="num">¥2,030</td><td class="num"><b>+25.2%</b></td></tr>
-      <tr><td><span class="name">ショーケース</span> <span class="small">3909</span></td><td class="num">¥558</td><td class="num"><b>+20.3%</b></td></tr>
-      <tr><td><span class="name">インフォメティス</span> <span class="small">281A</span></td><td class="num">¥513</td><td class="num"><b>+23.4%</b></td></tr>
-      <tr><td><span class="name">エアトリ</span> <span class="small">6191</span></td><td class="num">¥2,025</td><td class="num"><b>+16.7%</b></td></tr>
-      <tr><td><span class="name">クリングルファーマ</span> <span class="small">4884</span></td><td class="num">¥799</td><td class="num"><b>+23.9%</b></td></tr>
+      <tr><td><span class="name">HENNGE</span> <span class="small">4475</span><a class="kt" href="https://kabutan.jp/stock/?code=4475" target="_blank" rel="noopener" aria-label="HENNGEを株探で開く（外部サイト）">株探</a></td><td class="num">¥4,120</td><td class="num"><b>+25.7%</b></td></tr>
+      <tr><td><span class="name">FFRIセキュリティ</span> <span class="small">3692</span><a class="kt" href="https://kabutan.jp/stock/?code=3692" target="_blank" rel="noopener" aria-label="FFRIセキュリティを株探で開く（外部サイト）">株探</a></td><td class="num">¥9,760</td><td class="num"><b>+27.5%</b></td></tr>
+      <tr><td><span class="name">フリー</span> <span class="small">4478</span><a class="kt" href="https://kabutan.jp/stock/?code=4478" target="_blank" rel="noopener" aria-label="フリーを株探で開く（外部サイト）">株探</a></td><td class="num">¥3,070</td><td class="num"><b>+4.9%</b></td></tr>
+      <tr><td><span class="name">第一稀元素化学工業</span> <span class="small">4082</span><a class="kt" href="https://kabutan.jp/stock/?code=4082" target="_blank" rel="noopener" aria-label="第一稀元素化学工業を株探で開く（外部サイト）">株探</a></td><td class="num">¥2,030</td><td class="num"><b>+25.2%</b></td></tr>
+      <tr><td><span class="name">ショーケース</span> <span class="small">3909</span><a class="kt" href="https://kabutan.jp/stock/?code=3909" target="_blank" rel="noopener" aria-label="ショーケースを株探で開く（外部サイト）">株探</a></td><td class="num">¥558</td><td class="num"><b>+20.3%</b></td></tr>
+      <tr><td><span class="name">インフォメティス</span> <span class="small">281A</span><a class="kt" href="https://kabutan.jp/stock/?code=281A" target="_blank" rel="noopener" aria-label="インフォメティスを株探で開く（外部サイト）">株探</a></td><td class="num">¥513</td><td class="num"><b>+23.4%</b></td></tr>
+      <tr><td><span class="name">エアトリ</span> <span class="small">6191</span><a class="kt" href="https://kabutan.jp/stock/?code=6191" target="_blank" rel="noopener" aria-label="エアトリを株探で開く（外部サイト）">株探</a></td><td class="num">¥2,025</td><td class="num"><b>+16.7%</b></td></tr>
+      <tr><td><span class="name">クリングルファーマ</span> <span class="small">4884</span><a class="kt" href="https://kabutan.jp/stock/?code=4884" target="_blank" rel="noopener" aria-label="クリングルファーマを株探で開く（外部サイト）">株探</a></td><td class="num">¥799</td><td class="num"><b>+23.9%</b></td></tr>
     </table>
     <div class="note gap"><b>スクリーニング条件</b><br>東証約3,700銘柄を平日16:50に自動スキャン。20営業日+50%以上かつMA25乖離+20%以上の銘柄を状態分類。</div>
+  </div>
+</section>
+
+<!-- スクリーニング -->
+<section id="screening" hidden>
+  <div class="card">
+    <h2>引け後スクリーニング（2026-12-30）</h2>
+    <div class="kpis">
+      <div>
+        <div class="kpi-label">候補</div>
+        <div class="kpi-value">12<small>銘柄（4スクリーン）</small></div>
+      </div>
+      <div>
+        <div class="kpi-label">日経平均</div>
+        <div class="kpi-value plus">+0.50%</div>
+        <div class="small">60,755.81 → 61,060.46</div>
+      </div>
+    </div>
+    <div class="note gap"><b>候補は監視用</b>です。買い判断にはゾーン＋反発確認が別途必要。平日17:39頃に自動実行。</div>
+    <div class="note gap">セキュリティ銘柄は過熱（MA25乖離+25〜113%）のため除外。</div>
+  </div>
+
+  <div class="screens">
+    <div class="card">
+      <h2><span>ブレイクアウト</span><span class="small">3銘柄</span></h2>
+      <div class="pick"><b>ベース</b> <span class="small">4481</span><a class="kt" href="https://kabutan.jp/stock/?code=4481" target="_blank" rel="noopener" aria-label="ベースを株探で開く（外部サイト）">株探</a></div>
+      <div class="pick"><b>川崎汽船</b> <span class="small">9107</span><a class="kt" href="https://kabutan.jp/stock/?code=9107" target="_blank" rel="noopener" aria-label="川崎汽船を株探で開く（外部サイト）">株探</a></div>
+      <div class="pick"><b>日本製鉄</b> <span class="small">5401</span><a class="kt" href="https://kabutan.jp/stock/?code=5401" target="_blank" rel="noopener" aria-label="日本製鉄を株探で開く（外部サイト）">株探</a></div>
+    </div>
+    <div class="card c-dip">
+      <h2><span>押し目</span><span class="small">3銘柄</span></h2>
+      <div class="pick"><b>ハピネット</b> <span class="small">7552</span><a class="kt" href="https://kabutan.jp/stock/?code=7552" target="_blank" rel="noopener" aria-label="ハピネットを株探で開く（外部サイト）">株探</a></div>
+      <div class="pick"><b>オイシックス</b> <span class="small">3182</span><a class="kt" href="https://kabutan.jp/stock/?code=3182" target="_blank" rel="noopener" aria-label="オイシックスを株探で開く（外部サイト）">株探</a>
+        <div class="pick-note">¥1,712 → <b>¥1,780</b><br>ゾーン¥1,679〜1,745の上</div>
+      </div>
+      <div class="pick"><b>Appier</b> <span class="small">4180</span><a class="kt" href="https://kabutan.jp/stock/?code=4180" target="_blank" rel="noopener" aria-label="Appierを株探で開く（外部サイト）">株探</a></div>
+    </div>
+    <div class="card c-squeeze">
+      <h2><span>スクイーズ</span><span class="small">3銘柄</span></h2>
+      <div class="pick"><b>すかいらーく</b> <span class="small">3197</span><a class="kt" href="https://kabutan.jp/stock/?code=3197" target="_blank" rel="noopener" aria-label="すかいらーくを株探で開く（外部サイト）">株探</a></div>
+      <div class="pick"><b>ロイヤルHD</b> <span class="small">8179</span><a class="kt" href="https://kabutan.jp/stock/?code=8179" target="_blank" rel="noopener" aria-label="ロイヤルHDを株探で開く（外部サイト）">株探</a></div>
+      <div class="pick"><b>シークス</b> <span class="small">7613</span><a class="kt" href="https://kabutan.jp/stock/?code=7613" target="_blank" rel="noopener" aria-label="シークスを株探で開く（外部サイト）">株探</a></div>
+    </div>
+    <div class="card c-volume">
+      <h2><span>出来高急増</span><span class="small">3銘柄</span></h2>
+      <div class="pick"><b>日本郵船</b> <span class="small">9101</span><a class="kt" href="https://kabutan.jp/stock/?code=9101" target="_blank" rel="noopener" aria-label="日本郵船を株探で開く（外部サイト）">株探</a></div>
+      <div class="pick"><b>神戸製鋼所</b> <span class="small">5406</span><a class="kt" href="https://kabutan.jp/stock/?code=5406" target="_blank" rel="noopener" aria-label="神戸製鋼所を株探で開く（外部サイト）">株探</a></div>
+      <div class="pick"><b>GLM</b> <span class="small">3486</span><a class="kt" href="https://kabutan.jp/stock/?code=3486" target="_blank" rel="noopener" aria-label="GLMを株探で開く（外部サイト）">株探</a></div>
+    </div>
   </div>
 </section>
 
@@ -373,7 +598,7 @@
   <div class="legend cases-key"><span><i class="k-loss"></i>損切り・損出し</span><span><i class="k-miss"></i>取り逃し</span><span><i class="k-hold"></i>保有中</span><span><i class="k-gain"></i>利確・回避</span></div>
 
   <article class="card">
-    <div class="case-head"><h3>サンリオ</h3><span class="end k-hold">整理を撤回し保有継続</span><span class="small">2026-12-24〜25</span></div>
+    <div class="case-head"><h3>サンリオ<a class="kt" href="https://kabutan.jp/stock/?code=8136" target="_blank" rel="noopener" aria-label="サンリオを株探で開く（外部サイト）">株探</a></h3><span class="end k-hold">整理を撤回し保有継続</span><span class="small">2026-12-24〜25</span></div>
     <ul class="points">
       <li>「同業より出遅れ＝割安」と見て¥1,210で購入。実際は営業利益の伸びが+44%→+8%に鈍化中</li>
       <li>損切り¥1,028.5を終値¥1,009で割ったのに、理由なく約1か月保有し-20%まで拡大</li>
@@ -381,7 +606,7 @@
     <div class="learn"><b>学び</b>出遅れ買いは「上がっていない理由」の確認が先。例外理由と出口条件は未提示のままで、要確定</div>
   </article>
   <article class="card">
-    <div class="case-head"><h3>サイバートラスト</h3><span class="end k-gain">全株利確 約+¥76,200</span><span class="small">2026-12-24</span></div>
+    <div class="case-head"><h3>サイバートラスト<a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a></h3><span class="end k-gain">全株利確 約+¥76,200</span><span class="small">2026-12-24</span></div>
     <ul class="points">
       <li>¥2,138で買い、¥2,900で100株を売却</li>
       <li>25日線+55.2%・買値+44%の過熱で利確せず、含み益が約¥38,000縮小</li>
@@ -397,7 +622,7 @@
     <div class="learn"><b>学び</b>例外保有は期限と終了条件を決める。買い戻しは日付を固定してリマインド</div>
   </article>
   <article class="card">
-    <div class="case-head"><h3>CSC・セキュアヴェイル</h3><span class="end k-hold">例外エントリーで保有中</span><span class="small">2026-12-21購入</span></div>
+    <div class="case-head"><h3>CSC<a class="kt" href="https://kabutan.jp/stock/?code=4493" target="_blank" rel="noopener" aria-label="CSCを株探で開く（外部サイト）">株探</a>・セキュアヴェイル<a class="kt" href="https://kabutan.jp/stock/?code=3042" target="_blank" rel="noopener" aria-label="セキュアヴェイルを株探で開く（外部サイト）">株探</a></h3><span class="end k-hold">例外エントリーで保有中</span><span class="small">2026-12-21購入</span></div>
     <ul class="points">
       <li>CSCは設計ゾーン¥1,930–1,950より約46%上の¥2,844で購入</li>
       <li>セキュアヴェイルは最弱評価なのに勢いで購入。終値¥810で損切り¥825に抵触し、理由と新出口（終値¥777割れ）を決めて継続</li>
@@ -412,14 +637,14 @@
     <div class="learn"><b>学び</b>先行買いは半分サイズ＋2段目条件の明文化で管理。資金配分の優先順位を先に決める</div>
   </article>
   <article class="card">
-    <div class="case-head"><h3>楽天グループ</h3><span class="end k-hold">優待例外で保有中</span><span class="small">2026-12-24明言</span></div>
+    <div class="case-head"><h3>楽天グループ<a class="kt" href="https://kabutan.jp/stock/?code=4755" target="_blank" rel="noopener" aria-label="楽天グループを株探で開く（外部サイト）">株探</a></h3><span class="end k-hold">優待例外で保有中</span><span class="small">2026-12-24明言</span></div>
     <ul class="points">
       <li>損切り水準を下回っているが、優待目的の例外として保有継続</li>
     </ul>
     <div class="learn"><b>学び</b>例外理由を言葉にできている好例</div>
   </article>
   <article class="card">
-    <div class="case-head"><h3>1489 高配当株50</h3><span class="end k-hold">季節性トレードで保有中</span><span class="small">2027-01-29売却予定</span></div>
+    <div class="case-head"><h3>1489 高配当株50<a class="kt" href="https://kabutan.jp/stock/?code=1489" target="_blank" rel="noopener" aria-label="1489 高配当株50を株探で開く（外部サイト）">株探</a></h3><span class="end k-hold">季節性トレードで保有中</span><span class="small">2027-01-29売却予定</span></div>
     <ul class="points">
       <li>92株・約¥311,000を購入。大半が特定口座になり、当初のNISA計画とずれた</li>
     </ul>
@@ -433,7 +658,7 @@
     <div class="learn"><b>学び</b>気づきはその場でメモしてウォッチに入れる</div>
   </article>
   <article class="card">
-    <div class="case-head"><h3>古河電工</h3><span class="end k-miss">売った翌日に急伸</span><span class="small">2026-10-04</span></div>
+    <div class="case-head"><h3>古河電工<a class="kt" href="https://kabutan.jp/stock/?code=5801" target="_blank" rel="noopener" aria-label="古河電工を株探で開く（外部サイト）">株探</a></h3><span class="end k-miss">売った翌日に急伸</span><span class="small">2026-10-04</span></div>
     <ul class="points">
       <li>根拠の薄い「まとめ整理」で売り、翌日の急伸を逃した</li>
     </ul>
@@ -449,13 +674,13 @@
   <article class="card">
     <div class="case-head"><h3>セキュリティ株の上げ</h3><span class="end k-miss">押し目を待ちすぎ</span><span class="small">2026-12-24</span></div>
     <ul class="points">
-      <li>サイバートラストは買えたが、他は買えなかった／数量を買えなかった</li>
+      <li>サイバートラスト<a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a> は買えたが、他は買えなかった／数量を買えなかった</li>
       <li>直近安値の水準まで下がるのを待っていたのが原因</li>
     </ul>
     <div class="learn"><b>学び</b>上昇中は下値が切り上がる。押し目は25日線や切り上がる押し安値を基準に浅めに置く</div>
   </article>
   <article class="card">
-    <div class="case-head"><h3>GMOグローバルサインHD</h3><span class="end k-miss">買い逃し</span><span class="small">2026-12-24</span></div>
+    <div class="case-head"><h3>GMOグローバルサインHD<a class="kt" href="https://kabutan.jp/stock/?code=3788" target="_blank" rel="noopener" aria-label="GMOグローバルサインHDを株探で開く（外部サイト）">株探</a></h3><span class="end k-miss">買い逃し</span><span class="small">2026-12-24</span></div>
     <ul class="points">
       <li>漏洩開示で下げた後の安値¥2,267（12/14）から¥3,170（12/24）まで上昇</li>
       <li>ウォッチに入れただけで、買いラインも到達通知も未設定だった</li>
@@ -465,8 +690,8 @@
   <article class="card">
     <div class="case-head"><h3>イナゴ相場の寄り天</h3><span class="end k-gain">成行買いを見送り</span><span class="small">2026-12-28</span></div>
     <ul class="points">
-      <li>サイバートラストは始値¥3,500→高値¥3,810→9:17に¥3,665</li>
-      <li>セキュアヴェイルは始値¥994→高値¥1,032→9:36に¥981</li>
+      <li>サイバートラスト<a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a> は始値¥3,500→高値¥3,810→9:17に¥3,665</li>
+      <li>セキュアヴェイル<a class="kt" href="https://kabutan.jp/stock/?code=3042" target="_blank" rel="noopener" aria-label="セキュアヴェイルを株探で開く（外部サイト）">株探</a> は始値¥994→高値¥1,032→9:36に¥981</li>
     </ul>
     <div class="learn"><b>学び</b>寄り付き成行で飛びつかない。前日に見送り条件を数字で決めると当日ぶれない</div>
   </article>
@@ -476,7 +701,7 @@
 <section id="other" hidden>
   <div class="card">
     <h2>ウォッチの分類方針</h2>
-    <p>ウォッチは現在57銘柄。本命（「本命ウォッチ」タブの6銘柄＋野村総研¥6,900〜7,100）以外はアラートだけ置いて普段は見ない分類にする想定。</p>
+    <p>ウォッチは現在57銘柄。本命（「本命ウォッチ」タブの6銘柄＋野村総研<a class="kt" href="https://kabutan.jp/stock/?code=4307" target="_blank" rel="noopener" aria-label="野村総研を株探で開く（外部サイト）">株探</a> ¥6,900〜7,100）以外はアラートだけ置いて普段は見ない分類にする想定。</p>
   </div>
   <div class="card">
     <h2>削除候補</h2>
@@ -486,7 +711,7 @@
   </div>
   <div class="card">
     <h2>ニュース・スクリーニング</h2>
-    <p>ニュース・セクター表はこのタブに置く。見たい時だけ開く。引け後スクリーニングは「モメンタム」タブへ。</p>
+    <p>ニュース・セクター表はこのタブに置く。見たい時だけ開く。引け後スクリーニングは「スクリーニング」タブへ。</p>
   </div>
   <div class="card">
     <h2>ウォッチ銘柄チャート分析（34銘柄）</h2>
@@ -507,8 +732,10 @@
     <button type="button" class="tab" data-tab="top" aria-current="page">トップ</button>
     <button type="button" class="tab" data-tab="hold">保有</button>
     <button type="button" class="tab" data-tab="watch">本命ウォッチ</button>
+    <button type="button" class="tab" data-tab="chart">チャート</button>
     <button type="button" class="tab" data-tab="security">セキュリティ</button>
     <button type="button" class="tab" data-tab="momentum">モメンタム</button>
+    <button type="button" class="tab" data-tab="screening">スクリーニング</button>
     <button type="button" class="tab" data-tab="rules">ルール</button>
     <button type="button" class="tab" data-tab="lessons">反省</button>
     <button type="button" class="tab" data-tab="other">その他</button>
