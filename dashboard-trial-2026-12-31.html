@@ -2,136 +2,247 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>小林ファンド ダッシュボード試作（2026-12-31）</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; background: #f6f7fb; color: #1f2430; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 14px 48px; }
-  h1 { font-size: 20px; margin: 0 0 2px; }
-  .sub { color: #6b7280; font-size: 12.5px; margin-bottom: 16px; }
-  .card { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.06); padding: 16px; margin-bottom: 14px; }
-  .card h2 { font-size: 15px; margin: 0 0 10px; }
-  .today-none { font-size: 22px; font-weight: 800; color: #15803d; margin: 4px 0 6px; }
-  .today-note { font-size: 13px; color: #4b5563; line-height: 1.6; }
-  .todo { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #f0f1f4; font-size: 13.5px; line-height: 1.55; }
-  .todo:first-of-type { border-top: none; }
-  .todo .when { flex: 0 0 64px; font-weight: 700; color: #b45309; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { text-align: left; color: #6b7280; font-weight: 600; font-size: 11.5px; padding: 6px 4px; border-bottom: 1px solid #e5e7eb; }
-  td { padding: 8px 4px; border-bottom: 1px solid #f0f1f4; vertical-align: top; }
-  tr:last-child td { border-bottom: none; }
-  .num { text-align: right; font-variant-numeric: tabular-nums; }
-  th.num { text-align: right; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; margin: 0; background: #f3f5f9; color: #1f2430; line-height: 1.55; -webkit-text-size-adjust: 100%; overflow-wrap: anywhere; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 18px 14px calc(92px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 18px; margin: 0; }
+  .sub { color: #5b6472; font-size: 12px; margin: 2px 0 16px; }
+  [hidden] { display: none !important; }
+
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 1px 6px rgba(31,36,48,.07); padding: 16px; margin-bottom: 14px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .small { font-size: 12px; color: #5b6472; }
   .plus { color: #15803d; font-weight: 700; }
   .minus { color: #dc2626; font-weight: 700; }
+
+  /* トップ：今日やること */
+  .today { background: #e9f7ee; border-radius: 10px; padding: 14px; }
+  .today-none { font-size: 24px; font-weight: 800; color: #15803d; line-height: 1.3; }
+  .today-note { font-size: 13px; color: #3f4a5a; margin-top: 6px; }
+  .next { font-size: 13px; font-weight: 700; color: #5b6472; margin: 18px 0 2px; }
+  .todo { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid #eceef2; font-size: 14px; }
+  .next + .todo { border-top: none; }
+  .todo:last-child { padding-bottom: 0; }
+  .when { flex: 0 0 52px; align-self: flex-start; text-align: center; font-size: 13px; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 6px; padding: 2px 0; }
+
+  /* トップ：保有の要点 */
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi-label { font-size: 12px; color: #5b6472; }
+  .kpi-value { font-size: 23px; font-weight: 800; line-height: 1.35; }
+  .kpi-value small { font-size: 14px; font-weight: 700; }
+  .nearest { display: block; width: 100%; margin-top: 14px; padding: 12px 14px; border: 0; border-radius: 10px; background: #fff7e6; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .nearest-main { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 2px 0 8px; }
+  .nearest-main b { font-size: 17px; }
+  .nearest-dist { font-size: 19px; font-weight: 800; color: #b45309; }
+
+  /* 保有 */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: #5b6472; font-weight: 600; font-size: 12px; padding: 6px 4px; border-bottom: 2px solid #e2e5eb; }
+  td { padding: 10px 4px; border-bottom: 1px solid #eceef2; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.plus, td.minus { font-size: 15px; }
   .name { font-weight: 700; }
-  .small { font-size: 11.5px; color: #6b7280; }
-  .bar-row { margin-bottom: 12px; }
-  .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
-  .bar-track { background: #eef0f4; border-radius: 6px; height: 10px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 6px; background: #3b82f6; }
+
+  /* 本命ウォッチ */
+  .bar-row { margin-bottom: 18px; }
+  .bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13.5px; margin-bottom: 6px; }
+  .bar-label > :last-child { flex: 0 0 auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar-track { display: block; background: #e8ebf0; border-radius: 6px; height: 12px; overflow: hidden; }
+  .bar-fill { display: block; height: 100%; border-radius: 6px; background: #3b82f6; }
   .bar-fill.near { background: #f59e0b; }
-  .bar-fill.far { background: #c7ccd6; }
-  details { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.06); padding: 14px 16px; margin-bottom: 14px; }
-  summary { font-size: 14px; font-weight: 700; cursor: pointer; }
-  details .body { font-size: 13px; color: #4b5563; line-height: 1.7; margin-top: 10px; }
-  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .rule { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; font-size: 12.5px; line-height: 1.55; }
-  .rule b { display: block; font-size: 13px; margin-bottom: 2px; }
-  .foot { font-size: 11.5px; color: #9ca3af; line-height: 1.6; margin-top: 8px; }
-  a { color: #2563eb; text-decoration: none; }
+  .bar-fill.far { background: #aab2c0; }
+  .note { background: #f3f5f9; border-radius: 10px; padding: 12px; font-size: 13px; color: #3f4a5a; }
+
+  /* ルール */
+  .rules { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .rule { background: #f3f5f9; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+  .rule b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .rule.buy b { color: #1d4ed8; }
+  .rule.sell b { color: #dc2626; }
+  .rule.heat b { color: #b45309; }
+  .rule.goal { background: #e9f7ee; }
+  .rule.goal b { color: #15803d; }
+  @media (min-width: 520px) { .rules { grid-template-columns: 1fr 1fr; } }
+
+  /* その他 */
+  .card p { font-size: 14px; margin: 0; }
+  .drop { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #eceef2; font-size: 14px; }
+  h2 + .drop { border-top: none; padding-top: 0; }
+  .drop:last-child { padding-bottom: 0; }
+  .drop span { color: #5b6472; text-align: right; }
+  .foot { font-size: 12px; color: #5b6472; line-height: 1.65; padding: 0 2px; }
+
+  /* 下部固定タブバー */
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-top: 1px solid #dde1e8; padding-bottom: env(safe-area-inset-bottom); }
+  .tabs-in { display: flex; max-width: 640px; margin: 0 auto; }
+  .tab { flex: 1 1 auto; min-height: 58px; padding: 0 4px; border: 0; border-top: 3px solid transparent; background: none; color: #5b6472; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tab[aria-current] { color: #1d4ed8; border-top-color: #1d4ed8; background: #eef4ff; font-weight: 800; }
+  .tab:focus-visible, .nearest:focus-visible { outline: 2px solid #1d4ed8; outline-offset: -2px; }
 </style>
+<noscript><style>[hidden] { display: block !important; } .tabs { display: none; }</style></noscript>
 </head>
 <body>
 <div class="wrap">
-<h1>📊 小林ファンド（試作）</h1>
-<div class="sub">2026-12-31時点／株価は12/30終値（米国は12/30現地終値）／評価額 約181.7万円・含み益 +5.4万円（+3.1%）※HENNGE・OKTA未反映</div>
+<h1>小林ファンド（試作）</h1>
+<div class="sub">2026-12-31時点／株価は12/30終値（米国は12/30現地終値）</div>
 
-<div class="card">
-  <h2>✅ 今日やること</h2>
-  <div class="today-none">今日は何もなし</div>
-  <div class="today-note">年末年始で東証は休場。損切り接近・ゾーン到達のアラート該当もなし。次に判断が来るのは年明け。</div>
-  <div class="todo"><span class="when">1/4</span><span><b>古河電工</b>の終値確認 → 条件を満たせば1/5から指値¥2,000×100（上限は上げない）</span></div>
-  <div class="todo"><span class="when">1/4</span><span><b>IHI</b>のエントリー判断（半分サイズか見送りか、未決定）</span></div>
-  <div class="todo"><span class="when">確認</span><span><b>SentinelOne</b> 20株@$39.10指値の約定確認</span></div>
-  <div class="todo"><span class="when">1/29</span><span><b>1489</b>（高配当ETF）売却予定日</span></div>
+<main>
+<!-- トップ -->
+<section id="top">
+  <div class="card">
+    <h2>今日やること</h2>
+    <div class="today">
+      <div class="today-none">今日は何もなし</div>
+      <div class="today-note">年末年始で東証は休場。損切り接近・ゾーン到達のアラート該当もなし。次に判断が来るのは年明け。</div>
+    </div>
+    <div class="next">次の判断</div>
+    <div class="todo"><span class="when">1/4</span><span><b>古河電工</b>の終値確認 → 条件を満たせば1/5から指値¥2,000×100（上限は上げない）</span></div>
+    <div class="todo"><span class="when">1/4</span><span><b>IHI</b>のエントリー判断（半分サイズか見送りか、未決定）</span></div>
+    <div class="todo"><span class="when">確認</span><span><b>SentinelOne</b> 20株@$39.10指値の約定確認</span></div>
+    <div class="todo"><span class="when">1/29</span><span><b>1489</b>（高配当ETF）売却予定日</span></div>
+  </div>
+
+  <div class="card">
+    <h2>保有の要点</h2>
+    <div class="kpis">
+      <div>
+        <div class="kpi-label">評価額</div>
+        <div class="kpi-value">約181.7<small>万円</small></div>
+      </div>
+      <div>
+        <div class="kpi-label">含み益</div>
+        <div class="kpi-value plus">+5.4<small>万円（+3.1%）</small></div>
+      </div>
+    </div>
+    <div class="small">※HENNGE・OKTA未反映</div>
+    <button type="button" class="nearest" data-tab="watch">
+      <span class="small">本命ウォッチで一番ゾーンに近い</span>
+      <span class="nearest-main"><b>YOU</b><span class="nearest-dist">あと-5.6%</span></span>
+      <span class="bar-track"><span class="bar-fill near" style="width:82%"></span></span>
+    </button>
+  </div>
+</section>
+
+<!-- 保有 -->
+<section id="hold" hidden>
+  <div class="card">
+    <h2>保有（1行表）</h2>
+    <table>
+      <tr><th>銘柄</th><th class="num">含み損益</th><th class="num">出口ラインまで</th></tr>
+      <tr><td><span class="name">1489 高配当ETF</span><br><span class="small">92口・¥3,622</span></td><td class="num plus">+7.2%</td><td class="num">1/29売却</td></tr>
+      <tr><td><span class="name">HENNGE</span><br><span class="small">100株・¥4,120</span></td><td class="num plus">+7.9%</td><td class="num">¥3,056まで -25.8%</td></tr>
+      <tr><td><span class="name">CSC</span><br><span class="small">100株・¥2,929</span></td><td class="num plus">+3.0%</td><td class="num">¥2,417まで -17.5%</td></tr>
+      <tr><td><span class="name">セキュアヴェイル</span><br><span class="small">200株・¥1,025（例外保有）</span></td><td class="num plus">+5.6%</td><td class="num">¥777まで -24.2%</td></tr>
+      <tr><td><span class="name">ヤマダHD</span><br><span class="small">200株・¥860</span></td><td class="num plus">+3.6%</td><td class="num">¥705.5まで -18.0%</td></tr>
+      <tr><td><span class="name">CRWD</span><br><span class="small">5株・$272.10</span></td><td class="num plus">+16.6%</td><td class="num">$198.36まで -27.1%</td></tr>
+      <tr><td><span class="name">AKAM</span><br><span class="small">10株・$125.32</span></td><td class="num plus">+15.1%</td><td class="num">$92.52まで -26.2%</td></tr>
+      <tr><td><span class="name">PD</span><br><span class="small">50株・$17.48</span></td><td class="num minus">-0.1%</td><td class="num">$14.00まで -19.9%</td></tr>
+      <tr><td><span class="name">OKTA</span><br><span class="small">5株・買値$261.06（例外）</span></td><td class="num">—</td><td class="num">$208.85まで -20.0%</td></tr>
+      <tr><td><span class="name">サンリオ</span><br><span class="small">100株・¥973.8（NISA）</span></td><td class="num minus">-19.5%</td><td class="num">出口未設定</td></tr>
+      <tr><td><span class="name">楽天</span><br><span class="small">100株・¥600（優待例外）</span></td><td class="num minus">-23.1%</td><td class="num">対象外</td></tr>
+      <tr><td><span class="name">ソニーG</span><br><span class="small">10株・¥4,284</span></td><td class="num plus">+11.9%</td><td class="num">—</td></tr>
+      <tr><td><span class="name">ゴールド投信</span><br><span class="small">約¥4.75万円</span></td><td class="num minus">-23.4%</td><td class="num">—</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 本命ウォッチ -->
+<section id="watch" hidden>
+  <div class="card">
+    <h2>本命ウォッチ（ゾーン到達までの距離）</h2>
+    <div class="bar-row">
+      <div class="bar-label"><span><b>YOU</b> $58.24 → ゾーン$53〜55</span><span class="minus">あと-5.6%</span></div>
+      <div class="bar-track"><div class="bar-fill near" style="width:82%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span><b>CIBR</b> $124.30 → ゾーン$105〜108</span><span>あと-13.1%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:61%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span><b>GMOグローバルサイン</b> ¥3,460 → ¥2,650〜2,750</span><span>あと-20.5%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span><b>セグエ</b> ¥1,193 → ¥900〜940</span><span>あと-21.2%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span><b>ソリトン</b> ¥4,030 → ¥2,950〜3,050</span><span>あと-24.3%</span></div>
+      <div class="bar-track"><div class="bar-fill far" style="width:30%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span><b>サイバートラスト</b> ¥4,215 → ¥2,600〜2,750</span><span>あと-34.8%</span></div>
+      <div class="bar-track"><div class="bar-fill far" style="width:8%"></div></div>
+    </div>
+    <div class="note">到達したらアラート（チャット＋メール）。到達＝即買いではなく、反発確認（終値が前日高値超え＋5日線回復）が出てから。</div>
+  </div>
+</section>
+
+<!-- ルール -->
+<section id="rules" hidden>
+  <div class="card">
+    <h2>憲法5ルール（詳細は反省ノート）</h2>
+    <div class="rules">
+      <div class="rule buy"><b>1. 買い</b>ゾーン＋反発確認なしに買わない。例外は半分サイズ以下でその場に記録</div>
+      <div class="rule sell"><b>2. 売り</b>損切りは終値で機械的に（-15%、高ボラ-20%）。例外は理由と新出口をその場で</div>
+      <div class="rule heat"><b>3. 過熱</b>MA25+40%では買わない。保有が+40%かつ買値+30%なら半分利確</div>
+      <div class="rule"><b>4. 織り込み</b>好材料に反応しなくなったら織り込み完了のサイン（ルール16）</div>
+      <div class="rule"><b>5. テーマ終了</b>主升浪が終わったテーマを慣性で追わない。1〜2年離れる覚悟（ルール17）</div>
+      <div class="rule goal"><b>目標</b>2027年末500万円・月10万円入金（つみたて5万＋成長枠5万）</div>
+    </div>
+  </div>
+</section>
+
+<!-- その他 -->
+<section id="other" hidden>
+  <div class="card">
+    <h2>ウォッチの分類方針</h2>
+    <p>ウォッチは現在57銘柄。本命（「本命ウォッチ」タブの6銘柄＋野村総研¥6,900〜7,100）以外はアラートだけ置いて普段は見ない分類にする想定。</p>
+  </div>
+  <div class="card">
+    <h2>削除候補</h2>
+    <div class="drop"><b>NVDA</b><span>売却済み・買い戻さない</span></div>
+    <div class="drop"><b>ZS</b><span>ライン無効化</span></div>
+    <div class="drop"><b>NET</b><span>見送り決定</span></div>
+  </div>
+  <div class="card">
+    <h2>ニュース・スクリーニング</h2>
+    <p>ニュース・セクター表・引け後スクリーニングはこのタブに置く。見たい時だけ開く。</p>
+  </div>
+  <div class="foot">
+    これは見やすさの試作ページです。数字は小林ファンドの登録データと12/30終値から作成（HENNGE・OKTAは登録前につき手入力、OKTA終値は未確認）。
+    本番化する場合は小林ファンドのスペース自体をこの構成に作り替え、自動更新にします。
+  </div>
+</section>
+</main>
 </div>
 
-<div class="card">
-  <h2>💼 保有（1行表）</h2>
-  <table>
-    <tr><th>銘柄</th><th class="num">含み損益</th><th class="num">出口ラインまで</th></tr>
-    <tr><td><span class="name">1489 高配当ETF</span><br><span class="small">92口・¥3,622</span></td><td class="num plus">+7.2%</td><td class="num">1/29売却</td></tr>
-    <tr><td><span class="name">HENNGE</span><br><span class="small">100株・¥4,120</span></td><td class="num plus">+7.9%</td><td class="num">¥3,056まで -25.8%</td></tr>
-    <tr><td><span class="name">CSC</span><br><span class="small">100株・¥2,929</span></td><td class="num plus">+3.0%</td><td class="num">¥2,417まで -17.5%</td></tr>
-    <tr><td><span class="name">セキュアヴェイル</span><br><span class="small">200株・¥1,025（例外保有）</span></td><td class="num plus">+5.6%</td><td class="num">¥777まで -24.2%</td></tr>
-    <tr><td><span class="name">ヤマダHD</span><br><span class="small">200株・¥860</span></td><td class="num plus">+3.6%</td><td class="num">¥705.5まで -18.0%</td></tr>
-    <tr><td><span class="name">CRWD</span><br><span class="small">5株・$272.10</span></td><td class="num plus">+16.6%</td><td class="num">$198.36まで -27.1%</td></tr>
-    <tr><td><span class="name">AKAM</span><br><span class="small">10株・$125.32</span></td><td class="num plus">+15.1%</td><td class="num">$92.52まで -26.2%</td></tr>
-    <tr><td><span class="name">PD</span><br><span class="small">50株・$17.48</span></td><td class="num minus">-0.1%</td><td class="num">$14.00まで -19.9%</td></tr>
-    <tr><td><span class="name">OKTA</span><br><span class="small">5株・買値$261.06（例外）</span></td><td class="num">—</td><td class="num">$208.85まで -20.0%</td></tr>
-    <tr><td><span class="name">サンリオ</span><br><span class="small">100株・¥973.8（NISA）</span></td><td class="num minus">-19.5%</td><td class="num">出口未設定</td></tr>
-    <tr><td><span class="name">楽天</span><br><span class="small">100株・¥600（優待例外）</span></td><td class="num minus">-23.1%</td><td class="num">対象外</td></tr>
-    <tr><td><span class="name">ソニーG</span><br><span class="small">10株・¥4,284</span></td><td class="num plus">+11.9%</td><td class="num">—</td></tr>
-    <tr><td><span class="name">ゴールド投信</span><br><span class="small">約¥4.75万円</span></td><td class="num minus">-23.4%</td><td class="num">—</td></tr>
-  </table>
-</div>
+<nav class="tabs" aria-label="ページ切り替え">
+  <div class="tabs-in">
+    <button type="button" class="tab" data-tab="top" aria-current="page">トップ</button>
+    <button type="button" class="tab" data-tab="hold">保有</button>
+    <button type="button" class="tab" data-tab="watch">本命ウォッチ</button>
+    <button type="button" class="tab" data-tab="rules">ルール</button>
+    <button type="button" class="tab" data-tab="other">その他</button>
+  </div>
+</nav>
 
-<div class="card">
-  <h2>🎯 本命ウォッチ（ゾーン到達までの距離）</h2>
-  <div class="bar-row">
-    <div class="bar-label"><span><b>YOU</b> $58.24 → ゾーン$53〜55</span><span class="minus">あと-5.6%</span></div>
-    <div class="bar-track"><div class="bar-fill near" style="width:82%"></div></div>
-  </div>
-  <div class="bar-row">
-    <div class="bar-label"><span><b>CIBR</b> $124.30 → ゾーン$105〜108</span><span>あと-13.1%</span></div>
-    <div class="bar-track"><div class="bar-fill" style="width:61%"></div></div>
-  </div>
-  <div class="bar-row">
-    <div class="bar-label"><span><b>GMOグローバルサイン</b> ¥3,460 → ¥2,650〜2,750</span><span>あと-20.5%</span></div>
-    <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
-  </div>
-  <div class="bar-row">
-    <div class="bar-label"><span><b>セグエ</b> ¥1,193 → ¥900〜940</span><span>あと-21.2%</span></div>
-    <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
-  </div>
-  <div class="bar-row">
-    <div class="bar-label"><span><b>ソリトン</b> ¥4,030 → ¥2,950〜3,050</span><span>あと-24.3%</span></div>
-    <div class="bar-track"><div class="bar-fill far" style="width:30%"></div></div>
-  </div>
-  <div class="bar-row">
-    <div class="bar-label"><span><b>サイバートラスト</b> ¥4,215 → ¥2,600〜2,750</span><span>あと-34.8%</span></div>
-    <div class="bar-track"><div class="bar-fill far" style="width:8%"></div></div>
-  </div>
-  <div class="small">到達したらアラート（チャット＋メール）。到達＝即買いではなく、反発確認（終値が前日高値超え＋5日線回復）が出てから。</div>
-</div>
-
-<div class="card">
-  <h2>📜 憲法5ルール（詳細は反省ノート）</h2>
-  <div class="rules">
-    <div class="rule"><b>1. 買い</b>ゾーン＋反発確認なしに買わない。例外は半分サイズ以下でその場に記録</div>
-    <div class="rule"><b>2. 売り</b>損切りは終値で機械的に（-15%、高ボラ-20%）。例外は理由と新出口をその場で</div>
-    <div class="rule"><b>3. 過熱</b>MA25+40%では買わない。保有が+40%かつ買値+30%なら半分利確</div>
-    <div class="rule"><b>4. 織り込み</b>好材料に反応しなくなったら織り込み完了のサイン（ルール16）</div>
-    <div class="rule"><b>5. テーマ終了</b>主升浪が終わったテーマを慣性で追わない。1〜2年離れる覚悟（ルール17）</div>
-    <div class="rule"><b>目標</b>2027年末500万円・月10万円入金（つみたて5万＋成長枠5万）</div>
-  </div>
-</div>
-
-<details>
-  <summary>📂 畳んでおくもの（ウォッチ残り・ニュース・スクリーニング）</summary>
-  <div class="body">
-    ウォッチは現在57銘柄。本命（上の6銘柄＋野村総研¥6,900〜7,100）以外はアラートだけ置いて普段は見ない分類にする想定。
-    削除候補：NVDA（売却済み・買い戻さない）、ZS（ライン無効化）、NET（見送り決定）。
-    ニュース・セクター表・引け後スクリーニングはここに畳む。見たい時だけ開く。
-  </div>
-</details>
-
-<div class="foot">
-  これは見やすさの試作ページです。数字は小林ファンドの登録データと12/30終値から作成（HENNGE・OKTAは登録前につき手入力、OKTA終値は未確認）。
-  本番化する場合は小林ファンドのスペース自体をこの構成に作り替え、自動更新にします。
-</div>
-</div>
+<script>
+  document.querySelectorAll('[data-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.dataset.tab;
+      document.querySelectorAll('main > section').forEach(function (s) { s.hidden = s.id !== id; });
+      document.querySelectorAll('.tab').forEach(function (t) {
+        if (t.dataset.tab === id) t.setAttribute('aria-current', 'page');
+        else t.removeAttribute('aria-current');
+      });
+      window.scrollTo(0, 0);
+    });
+  });
+</script>
 </body>
 </html>
