@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投資フロー図｜土曜に考え、平日夜は照合する</title>
+<style>
+:root{
+  color-scheme:light;
+  --sat:#d97706; --sat-d:#92400e; --sat-bg:#fff4dc; --sat-line:#f3c77a;
+  --wk:#4f5bd5; --wk-d:#272f7a; --wk-bg:#232a63; --wk-soft:#e8eafc;
+  --ok:#15803d; --ok-bg:#e3f5e8; --ng:#c0312b; --ng-bg:#fde9e7;
+  --ink:#1f2430; --sub:#5b6270; --line:#e2e4ea; --page:#f5f5f2; --card:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 "Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;overflow-wrap:anywhere;word-break:auto-phrase}
+.wrap{max-width:620px;margin:0 auto;padding:20px 12px 56px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:23px;line-height:1.35}
+h2{font-size:19px;line-height:1.4;margin:40px 0 12px}
+.lead{color:var(--sub);font-size:14px;margin-top:6px}
+.an{color:#8a3ffc;font-weight:700;font-size:.86em}
+.undecided{color:var(--ng);font-weight:700;font-size:.86em}
+.note{font-size:12.5px;color:var(--sub);margin-top:8px}
+b.s{color:var(--sat-d)} b.w{color:var(--wk)}
+
+/* 全体図 */
+.map{background:var(--card);border-radius:18px;margin-top:16px;padding:8px 4px;border:1px solid var(--line)}
+.map svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
+.map text{font-family:inherit}
+.map a{cursor:pointer}
+.map a:focus-visible circle{stroke:#111;stroke-width:4}
+.lab{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.no{font-size:20px;font-weight:800;fill:#fff;text-anchor:middle}
+
+/* 守ること */
+.rule{border-radius:16px;padding:16px 14px;color:#fff;margin-top:12px}
+.rule.r1{background:#8f2a1c}
+.rule.r2{background:#14532d}
+.rule .k{font-size:12.5px;font-weight:700;opacity:.9}
+.rule .t{font-size:19px;font-weight:800;line-height:1.4}
+.rule .an{color:#fff}
+.rule .n{font-size:13px;margin-top:10px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
+.week li{background:rgba(255,255,255,.16);border-radius:8px;padding:6px 0;font-size:13px;line-height:1.4}
+.week .on{background:#ffd37a;color:#5a2a00;font-weight:800}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center;margin-top:12px;text-align:center;font-weight:700;font-size:14px;line-height:1.4}
+.pair span{background:rgba(255,255,255,.16);border-radius:10px;padding:10px 4px}
+.pair span.hot{background:#fff;color:#14532d}
+
+/* 時間バー */
+.bar{display:flex;gap:2px;border-radius:10px;overflow:hidden;text-align:center;font-size:12px;line-height:1.35;color:#fff;font-weight:700}
+.bar li{background:var(--sat-d);padding:8px 0;min-width:0}
+.bar li b{display:block;font-size:16px}
+.bar li:nth-child(even){background:#b45309}
+
+/* 輪のまとまり */
+.zone{border-radius:20px;padding:14px 10px}
+.zone.sat{background:var(--sat-bg);border:2px solid var(--sat-line)}
+.zone.wk{background:var(--wk-bg);border:2px solid var(--wk-bg)}
+.zh{display:flex;align-items:center;gap:10px;padding:0 4px 12px;line-height:1.35}
+.zh i{font-style:normal;font-size:26px}
+.zh b{font-size:18px;display:block}
+.zh span{font-size:13px}
+.wk .zh{color:#fff}
+.wk .zh .an{color:#d9c8ff}
+.sat .zh{color:var(--sat-d)}
+.down{display:block;margin:4px auto;color:var(--sat)}
+.wk .down{color:#a9b2ff}
+.hand{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13.5px;font-weight:700;padding:2px 0}
+.hand span{background:#fff;border:2px dashed #9aa0b4;border-radius:12px;padding:8px 14px;line-height:1.45}
+.hand small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+.hand svg{color:#8a90a5}
+
+/* ステップカード */
+.step{background:var(--card);border-radius:16px;padding:14px 12px;scroll-margin-top:12px}
+.step:target{outline:3px solid #ffb020;outline-offset:2px}
+.hd{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800;color:#fff;background:var(--sat)}
+.wk .num{background:var(--wk)}
+.step h3{font-size:17px;line-height:1.35}
+.do{font-size:14px;color:var(--sub);line-height:1.5}
+.viz{margin:12px 0}
+.meta{border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.meta div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.meta dt{font-weight:700;color:var(--sat-d);font-size:12.5px}
+.wk .meta dt{color:var(--wk)}
+details{margin-top:6px;font-size:13.5px}
+summary{cursor:pointer;font-weight:700;padding:10px 0 4px;min-height:40px;color:var(--sat-d)}
+.wk summary{color:var(--wk)}
+details li{padding:5px 0 5px 1.1em;position:relative;line-height:1.55}
+details li::before{content:"";position:absolute;left:.15em;top:1.05em;width:.4em;height:.4em;border-radius:50%;background:#b6bac6}
+details ol{counter-reset:c}
+details ol li{counter-increment:c;padding-left:1.8em}
+details ol li::before{content:counter(c);background:none;width:auto;height:auto;top:5px;left:0;font-weight:800;color:var(--wk)}
+
+/* 小さな図 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.box{background:#f3f4f7;border-radius:10px;padding:8px 5px;text-align:center;font-size:12.5px;line-height:1.4}
+.box b{display:block;font-size:14px}
+.box .e{display:block;font-size:20px;line-height:1.3}
+.ok{background:var(--ok-bg);color:#0f5a2b}
+.ng{background:var(--ng-bg);color:#8f231e}
+.mid{background:#fdf0d2;color:#7a4b00}
+.dk{background:#e4e5ea;color:#33363f}
+.bl{background:#e2eefc;color:#174a86}
+.cap{font-size:12.5px;font-weight:700;color:var(--sub);margin:10px 0 5px}
+.funnel li{margin:0 auto 4px;padding:8px;border-radius:8px;text-align:center;font-weight:700;font-size:13.5px;background:#fbe3b4;color:#6b3a00;line-height:1.4}
+.funnel li:nth-child(2){width:88%;background:#f8d28c}
+.funnel li:nth-child(3){width:76%;background:#f3bf62}
+.funnel li:nth-child(4){width:64%;background:var(--sat-d);color:#fff;margin-bottom:0}
+.pipe li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--wk-soft);border-radius:10px;padding:9px 10px;font-size:13.5px;font-weight:700;line-height:1.4;margin-bottom:5px}
+.pipe small{display:block;font-weight:400;font-size:12.5px}
+.pipe em{font-style:normal;font-size:12px;color:#8f231e;background:var(--ng-bg);border-radius:8px;padding:3px 7px}
+.pipe .go{background:var(--wk);color:#fff;display:block;text-align:center;font-size:15px;margin:0}
+.pri li{display:grid;grid-template-columns:1.7em minmax(0,1fr) auto;gap:8px;align-items:center;border-radius:10px;padding:8px;margin-bottom:5px;font-size:13.5px;line-height:1.4;background:#f3f4f7}
+.pri li>b{font-size:17px;text-align:center}
+.pri strong{display:block}
+.pri em{font-style:normal;font-size:12px;border-radius:8px;padding:3px 7px;background:#fff}
+.pri .a{background:var(--ng-bg)} .pri .b{background:var(--ok-bg)}
+.formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center;text-align:center;font-weight:700}
+.back{display:block;text-align:center;margin:12px 0 0;padding:12px;border-radius:12px;background:var(--sat-d);color:#fff;font-weight:700;text-decoration:none}
+
+/* Before → After */
+.chg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px;margin-top:14px}
+.chg h3{font-size:16.5px;line-height:1.4;margin-bottom:10px}
+.chg h3 span{color:var(--ok);margin-right:4px}
+.ba{border-radius:12px;padding:10px}
+.ba.bf{background:#ececef;color:#4a4e59}
+.ba.af{background:var(--ok-bg);border:2px solid #7cc794}
+.ba>p:first-child{font-size:12.5px;font-weight:800;margin-bottom:6px}
+.af>p:first-child{color:var(--ok)}
+.chg .down{color:var(--ok)}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13.5px;font-weight:700}
+.chain span{background:#fff;border-radius:8px;padding:6px 9px;line-height:1.4}
+.chain .hl{background:var(--ok);color:#fff}
+.chain .bad{background:var(--ng-bg);color:#8f231e}
+.why{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.55}
+.hb{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin-top:6px}
+.hb i{display:block;height:1.3em;border-radius:0 5px 5px 0;background:var(--ok)}
+.hb i.r{background:var(--ng)}
+.shares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.shares i{font-style:normal;background:#fff;border:2px solid #9aa0b4;border-radius:6px;padding:7px 2px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.3}
+.shares i.x{background:var(--ok);color:#fff;border-color:var(--ok)}
+.shares i.one{grid-column:1/-1;border-color:var(--ng);color:#8f231e}
+.open{background:var(--card);border:2px dashed #d59a96;border-radius:16px;padding:4px 14px 10px}
+.open li{border-bottom:1px solid var(--line);padding:10px 0;font-size:13.5px;line-height:1.55}
+.open li:last-child{border:0}
+.open b{display:block;font-size:14.5px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>投資フロー図<br>土曜に考え、平日夜は照合する</h1>
+  <p class="lead">番号をタップすると、そのステップへ移動します。<span class="an">【案】</span>は成績を検証していない提案値です。</p>
+</header>
+
+<section class="map" aria-label="投資フローの全体図">
+<svg viewBox="0 0 360 618" role="group" aria-labelledby="mt">
+  <title id="mt">土曜の輪（0→1→2→3、6→7→0）と平日夜の輪（4と5）が、条件カードと結果でつながる循環図</title>
+  <defs>
+    <marker id="as" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f5bd5"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7183"/></marker>
+  </defs>
+
+  <!-- 土曜の輪 -->
+  <circle cx="180" cy="180" r="118" fill="#fff4dc" stroke="#f8dfae" stroke-width="10"/>
+  <g fill="none" stroke="#d97706" stroke-width="5">
+    <path d="M147.5 66.6A118 118 0 0 1 208.5 65.5" marker-end="url(#as)"/>
+    <path d="M262 95.1A118 118 0 0 1 293.4 147.5" marker-end="url(#as)"/>
+    <path d="M294.5 208.5A118 118 0 0 1 264.9 262" marker-end="url(#as)"/>
+    <path d="M98 264.9A118 118 0 0 1 66.6 212.5" marker-end="url(#as)"/>
+    <path d="M65.5 151.5A118 118 0 0 1 95.1 98" marker-end="url(#as)"/>
+  </g>
+  <g text-anchor="middle" fill="#92400e">
+    <text x="180" y="146" font-size="14" font-weight="700">☀️ 土曜</text>
+    <text x="180" y="180" font-size="23" font-weight="800">考える</text>
+    <text x="180" y="204" font-size="14" font-weight="700">約20分</text>
+    <text x="180" y="222" font-size="12" font-weight="700" fill="#8a3ffc">【案】</text>
+  </g>
+
+  <!-- 平日夜の輪 -->
+  <circle cx="180" cy="500" r="82" fill="#e8eafc" stroke="#cfd4f8" stroke-width="10"/>
+  <g fill="none" stroke="#4f5bd5" stroke-width="5">
+    <path d="M257.5 526.7A82 82 0 0 1 104 530.7" marker-end="url(#aw)"/>
+    <path d="M102.5 473.3A82 82 0 0 1 256 469.3" marker-end="url(#aw)"/>
+  </g>
+  <g text-anchor="middle" fill="#272f7a">
+    <text x="180" y="472" font-size="14" font-weight="700">🌙 平日夜</text>
+    <text x="180" y="504" font-size="21" font-weight="800">照合する</text>
+    <text x="180" y="526" font-size="14" font-weight="700">約5分</text>
+    <text x="180" y="543" font-size="12" font-weight="700" fill="#8a3ffc">【案】</text>
+    <text x="180" y="608" font-size="12.5" font-weight="700">毎晩くり返す</text>
+  </g>
+
+  <!-- 受け渡し -->
+  <g fill="none" stroke="#6b7183" stroke-width="5">
+    <path d="M266 289C335 312 335 430 285 476" marker-end="url(#ag)"/>
+    <path d="M75 476C25 430 25 312 91 291" marker-end="url(#ag)"/>
+  </g>
+  <g text-anchor="middle" font-size="12.5" font-weight="700">
+    <rect x="273" y="366" width="84" height="30" rx="15" fill="#fff" stroke="#6b7183" stroke-width="2"/>
+    <text x="315" y="385.500">条件カード</text>
+    <rect x="12" y="366" width="60" height="30" rx="15" fill="#fff" stroke="#6b7183" stroke-width="2"/>
+    <text x="42" y="385.500">結果</text>
+    <text x="172" y="368" font-size="19">🔒</text>
+    <text x="172" y="389" fill="#8f2a1c">平日は条件を変えない</text>
+  </g>
+
+  <!-- 番号 -->
+  <a href="#s0"><circle cx="121" cy="77.800" r="24" fill="#d97706"/><text class="no" x="121" y="85">0</text><text class="lab" x="117" y="44" text-anchor="middle">地合いと資金</text></a>
+  <a href="#s1"><circle cx="239" cy="77.800" r="24" fill="#d97706"/><text class="no" x="239" y="85">1</text><text class="lab" x="239" y="44" text-anchor="middle">テーマ</text></a>
+  <a href="#s2"><circle cx="298" cy="180" r="24" fill="#d97706"/><text class="no" x="298" y="187">2</text><text class="lab" x="268" y="184" text-anchor="end">銘柄</text></a>
+  <a href="#s3"><circle cx="239" cy="282.200" r="24" fill="#d97706"/><text class="no" x="239" y="289">3</text><text class="lab" x="235" y="324" text-anchor="middle">買いと売りの条件</text></a>
+  <a href="#s4"><circle cx="262" cy="500" r="24" fill="#4f5bd5"/><text class="no" x="262" y="507">4</text><text class="lab" x="291" y="498">揃ったら</text><text class="lab" x="291" y="515">買う</text></a>
+  <a href="#s5"><circle cx="98" cy="500" r="24" fill="#4f5bd5"/><text class="no" x="98" y="507">5</text><text class="lab" x="69" y="498" text-anchor="end">決めた</text><text class="lab" x="69" y="515" text-anchor="end">条件で売る</text></a>
+  <a href="#s6"><circle cx="121" cy="282.200" r="24" fill="#d97706"/><text class="no" x="121" y="289">6</text><text class="lab" x="124" y="324" text-anchor="middle">乗るか移るか</text></a>
+  <a href="#s7"><circle cx="62" cy="180" r="24" fill="#d97706"/><text class="no" x="62" y="187">7</text><text class="lab" x="91" y="184">振り返り</text></a>
+</svg>
+</section>
+<p class="note">どのステップでも、条件を満たさなければ「何もしない」が正しい結果です。</p>
+
+<h2>守ること2つ</h2>
+<section class="rule r1">
+  <p class="k">守ること 1 <span class="an">【案】</span></p>
+  <p class="t">ゾーンを変えるのは土曜だけ</p>
+  <ul class="week" aria-label="変更できるのは土曜だけ">
+    <li>月<br>🔒</li><li>火<br>🔒</li><li>水<br>🔒</li><li>木<br>🔒</li><li>金<br>🔒</li><li class="on">土<br>✏️</li><li>日<br>🔒</li>
+  </ul>
+  <p class="n">指値上限も同じです。CSCを設計ゾーンの約46%上で買った失敗を防ぎます。</p>
+</section>
+<section class="rule r2">
+  <p class="k">守ること 2</p>
+  <p class="t">買い候補は「売る予定」とセットで並べる</p>
+  <div class="pair"><span>売る予定</span>→<span>空く資金</span>→<span class="hot">買い候補</span></div>
+  <p class="n">資金源は、入金・出口に触れた売却・予定された売却の3つだけ。次を買うために、出口に触れていない保有は売りません。</p>
+</section>
+
+<h2>時間の使い方 <span class="an">【案】</span></h2>
+<p class="cap">☀️ 土曜 約20分（7:40のレジームチェック後、左から順に）</p>
+<ol class="bar">
+  <li style="flex:5"><b>6</b>5分</li><li style="flex:3"><b>1</b>3分</li><li style="flex:5"><b>2</b>5分</li><li style="flex:5"><b>3</b>5分</li><li style="flex:2"><b>7</b>2分</li>
+</ol>
+<p class="note">時間が足りない週は、2の新規入替を翌週へ送ります。6と3は省きません。0の時間配分は元の設計にありません。</p>
+<p class="cap">🌙 平日夜 約5分（17:39のスクリーニング後、売りを先に見る）</p>
+<div class="g4">
+  <div class="box bl"><b>5</b>損切り割れ・期限切れ・約定</div>
+  <div class="box bl"><b>5</b>過熱の半分利確</div>
+  <div class="box bl"><b>4</b>レジームと買い条件</div>
+  <div class="box bl"><b>4・5</b>注文して記録</div>
+</div>
+
+<h2>ステップを順に見る</h2>
+
+<!-- 土曜 前半 -->
+<div class="zone sat">
+  <div class="zh"><i>☀️</i><div><b>土曜＝考える</b><span>探す・入れ替える・条件を書く</span></div></div>
+
+  <article class="step" id="s0">
+    <div class="hd"><span class="num">0</span><div><h3>地合いと資金</h3><p class="do">新規買いをしてよい週か、いくら使えるかを確認する</p></div></div>
+    <div class="viz">
+      <div class="g2"><div class="box ok"><span class="e">🟢</span><b>レジーム良好</b>新規買いを検討</div><div class="box ng"><span class="e">🛑</span><b>レジーム悪化</b>止めるのは新規買いだけ</div></div>
+      <p class="cap">書く数字は3つ</p>
+      <div class="g3"><div class="box mid"><span class="e">💴</span>現金残高</div><div class="box mid"><span class="e">🛡️</span>1銘柄の損失予算の残り</div><div class="box mid"><span class="e">📏</span>テーマ上限85%までの残り</div></div>
+    </div>
+    <dl class="meta">
+      <div><dt>判定基準</dt><dd>とぐろのレジームが新規買いを止めていないか</dd></div>
+      <div><dt>ツール</dt><dd>とぐろレジームチェック（自動）、小林ファンド</dd></div>
+      <div><dt>頻度</dt><dd>毎週土曜。新規買いの前にも確認</dd></div>
+    </dl>
+    <details><summary>詳しく見る</summary><ul>
+      <li>レジームが悪くても、損切りと利確は通常どおり行います。</li>
+      <li>止める範囲は<span class="undecided">未決</span>です。</li>
+      <li>現金残高は、元の資料のどこにも記録がありません。</li>
+      <li>最初の土曜は＋10分<span class="an">【案】</span>で、入金の行き先を確認し、5%と85%の金額を計算し直します。</li>
+    </ul></details>
+  </article>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+
+  <article class="step" id="s1">
+    <div class="hd"><span class="num">1</span><div><h3>テーマ</h3><p class="do">テーマが今どの段階にいるかを判定する</p></div></div>
+    <div class="viz">
+      <p class="cap">テーマの4段階 <span class="an">【案】</span></p>
+      <div class="g4">
+        <div class="box bl"><span class="e">🔵</span><b>初動</b>観察</div>
+        <div class="box ok"><span class="e">🟢</span><b>上昇</b>新規も買い増しも可</div>
+        <div class="box mid"><span class="e">🟠</span><b>過熱</b>本命をゾーンで待つ</div>
+        <div class="box dk"><span class="e">⚫</span><b>終了</b>新規も買い増しも停止</div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>判定基準</dt><dd>25日線の上にいる銘柄の割合と、MA25乖離+25%超の銘柄の割合<span class="an">【案】</span></dd></div>
+      <div><dt>ツール</dt><dd>モメンタムスクリーニング、セキュリティ銘柄ダッシュボード、スレッド保管庫。機械は新顔をテーマ別に集計</dd></div>
+      <div><dt>頻度</dt><dd>毎週土曜・約3分<span class="an">【案】</span></dd></div>
+    </dl>
+    <details><summary>詳しく見る</summary><ul>
+      <li>🔵 初動: 先導する1〜2銘柄だけがモメンタムに登場<span class="an">【案】</span></li>
+      <li>🟢 上昇: 過半が25日線の上。+25%超は半分未満<span class="an">【案】</span></li>
+      <li>🟠 過熱: +25%超が過半<span class="an">【案】</span></li>
+      <li>⚫ 終了: 過半が25日線を割り、先導株も好材料に反応しない<span class="an">【案】</span>。確定は本人が行います。</li>
+      <li>選ぶ数は、主力1・次の候補1・観察3まで<span class="an">【案】</span></li>
+      <li>入る条件: 買う理由を1文で言え、会社の開示で裏が取れる銘柄が2つ以上<span class="an">【案】</span></li>
+      <li>モメンタム画面は「銘柄の候補」ではなく「動き出したテーマの探知機」として使います。載った時点で、すでに大きく上がっているためです。</li>
+      <li>今の例: 日本のセキュリティは15銘柄中12銘柄が+25%超で🟠過熱。</li>
+    </ul></details>
+  </article>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+
+  <article class="step" id="s2">
+    <div class="hd"><span class="num">2</span><div><h3>銘柄（本命入替制）</h3><p class="do">3つの問いを通った銘柄だけ、1つ入れたら1つ外す</p></div></div>
+    <div class="viz">
+      <ol class="funnel"><li>上昇トレンドか</li><li>割安か</li><li>まだ織り込まれていないか</li><li>本命リスト<br>上限10【案】</li></ol>
+      <p class="cap">通った銘柄はMA25乖離で扱いを分ける</p>
+      <div class="g3">
+        <div class="box ok"><b>+25%未満</b>優先して枠を使う<br><span class="an">【案】</span></div>
+        <div class="box mid"><b>+25〜40%未満</b>押しを待つ<br><span class="an">【案】</span></div>
+        <div class="box ng"><b>+40%以上</b>買わない<br>（ルール3）</div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>判定基準</dt><dd>3問のうち1つでも「いいえ」なら本命に入れない</dd></div>
+      <div><dt>ツール</dt><dd>引け後スクリーニング、週次バリュー画面、ウォッチ銘柄チャート分析、決算早見表。機械は候補を3件に絞る</dd></div>
+      <div><dt>頻度</dt><dd>毎週土曜・約5分。入替候補は最大3件<span class="an">【案】</span></dd></div>
+    </dl>
+    <details><summary>詳しく見る</summary><ul>
+      <li>上昇トレンド: 25日線が上向きで株価がその上、押し安値が切り上がっている<span class="an">【案】</span></li>
+      <li>割安: 利益の伸びが鈍っておらず、通期予想と進捗率に株価がまだ反応しきっていない</li>
+      <li>織り込み: 直近の好決算・好材料に株価が上昇で反応した（ルール16）</li>
+      <li>カードには、テーマ・買う理由1行・買ってはいけない理由を書きます。</li>
+      <li>決算早見表は日本のセキュリティ15社だけです。他は株探で確認します。</li>
+    </ul></details>
+  </article>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+
+  <article class="step" id="s3">
+    <div class="hd"><span class="num">3</span><div><h3>買いと売りの条件を先に書く</h3><p class="do">買う前に、ゾーン・出口・株数を1枚のカードに書く</p></div></div>
+    <div class="viz">
+      <svg viewBox="0 0 320 200" style="display:block;width:100%;height:auto" role="img" aria-label="上に半分利確、中央に買いゾーン、下に損切りラインを置いた模式図">
+        <rect x="0" y="8" width="320" height="50" rx="8" fill="#e3f5e8"/>
+        <rect x="0" y="78" width="320" height="48" rx="8" fill="#fbe3b4"/>
+        <rect x="0" y="146" width="320" height="48" rx="8" fill="#fde9e7"/>
+        <path d="M0 146H320" stroke="#c0312b" stroke-width="3" stroke-dasharray="7 5"/>
+        <path d="M8 62L20 74 30 68 44 96 54 112 64 100 76 84 86 88 98 58 112 32" fill="none" stroke="#1f2430" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="76" cy="84" r="6" fill="#4f5bd5" stroke="#fff" stroke-width="2"/>
+        <circle cx="112" cy="32" r="6" fill="#15803d" stroke="#fff" stroke-width="2"/>
+        <g font-size="13" fill="#1f2430">
+          <text x="130" y="29" font-weight="700">半分利確</text><text x="130" y="47">MA25乖離+40%かつ買値+30%</text>
+          <text x="130" y="98" font-weight="700">買いゾーン</text><text x="130" y="116">25日線か切り上がる押し安値</text>
+          <text x="130" y="167" font-weight="700">損切り（終値で判定）</text><text x="130" y="185">-15%、高ボラは-20%</text>
+        </g>
+      </svg>
+      <p class="note">模式図です。青い点＝反発確認の後に買う、緑の点＝過熱で利確。</p>
+      <p class="cap">株数の上限を逆算する</p>
+      <div class="formula"><div class="box mid">損失予算<br>資産×5%</div>÷<div class="box mid">1株あたりの損切り幅</div>＝<div class="box ok">株数の上限</div></div>
+    </div>
+    <dl class="meta">
+      <div><dt>判定基準</dt><dd>★が1つでも空欄なら4に進めない</dd></div>
+      <div><dt>ツール</dt><dd>ウォッチ銘柄チャート分析、小林ファンド。機械はゾーン候補と株数を計算し、空欄を警告</dd></div>
+      <div><dt>頻度</dt><dd>毎週土曜・約5分<span class="an">【案】</span></dd></div>
+    </dl>
+    <details><summary>条件カードの★を見る</summary><ul>
+      <li>★ ゾーン ／ ★ 指値上限 ／ ★ 見送り条件</li>
+      <li>★ 損切りライン ／ ★ 仮説が外れた条件（1文と期限）</li>
+      <li>★ 株数と想定損失額 ／ ★ 過熱時の売り方</li>
+      <li>★ 口座（NISAか特定）。カードは4週間で失効<span class="an">【案】</span></li>
+      <li>1段目は損失予算の半分。含み益が出て次の反発確認が出たら2段目<span class="an">【案】</span></li>
+      <li>ゾーンが損切り幅（15〜20%）より遠い銘柄は、毎週「維持・引き直し・外す」を選びます<span class="an">【案】</span>。</li>
+      <li>引き直しは、新しい押し安値か25日線を根拠に書ける時だけ。「上がったから上げる」は不可です。</li>
+    </ul></details>
+  </article>
+</div>
+
+<div class="hand">
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+  <span>📇 条件カードを平日へ渡す<small>★が全部埋まったものだけ</small></span>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+</div>
+
+<!-- 平日夜 -->
+<div class="zone wk">
+  <div class="zh"><i>🌙</i><div><b>平日夜＝照合する</b><span>新しい銘柄は探さない。気づきはメモして土曜へ</span></div></div>
+
+  <article class="step" id="s4">
+    <div class="hd"><span class="num">4</span><div><h3>条件が揃ったら買う</h3><p class="do">カードと終値を上から照らし、「いいえ」が出たら終わり</p></div></div>
+    <div class="viz">
+      <ol class="pipe">
+        <li><span>地合いとテーマは止まっていないか</span><em>いいえ→終わり</em></li>
+        <li><span>終値までにゾーンへ入ったか</span><em>いいえ→待つ</em></li>
+        <li><span>反発確認が出たか<small>終値が前日高値超え＋5日線回復</small></span><em>いいえ→待つ</em></li>
+        <li><span>MA25乖離は+40%未満か</span><em>いいえ→終わり</em></li>
+        <li><span>★は全部埋まり、85%と5%に収まるか</span><em>いいえ→終わり</em></li>
+        <li class="go">指値で注文</li>
+      </ol>
+    </div>
+    <dl class="meta">
+      <div><dt>判定基準</dt><dd>ゾーン到達＋反発確認（ルール1）</dd></div>
+      <div><dt>ツール</dt><dd>ゾーン到達アラート、とぐろレジームチェック、反省ノートのチェックリスト。機械は該当だけ通知し、注文は本人</dd></div>
+      <div><dt>頻度</dt><dd>平日の毎晩。5の後に見る</dd></div>
+    </dl>
+    <details><summary>照合する7項目を見る</summary><ol>
+      <li>レジームは新規買いを止めていないか</li>
+      <li>テーマが「終了」になっていないか（ルール17）</li>
+      <li>終値までにゾーンへ入ったか</li>
+      <li>反発確認が出たか</li>
+      <li>MA25乖離は+40%未満か</li>
+      <li>★は全部埋まり、テーマ85%・損失予算5%に収まるか</li>
+      <li>指値上限と見送り条件を前日のうちに固定したか。寄り付き成行にしない（ルール15）</li>
+    </ol><ul>
+      <li>反発確認の有効期限は、ゾーン到達から10営業日以内<span class="an">【案】</span></li>
+      <li>反発した日に指値上限を超えていたら見送ります。</li>
+      <li>反発確認の前に買うのは例外です。半分サイズ以下で、その場に理由を記録します。</li>
+    </ul></details>
+  </article>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+
+  <article class="step" id="s5">
+    <div class="hd"><span class="num">5</span><div><h3>決めた条件で売る</h3><p class="do">保有中は新しく考えず、書いた条件に触れたかだけを見る</p></div></div>
+    <div class="viz">
+      <p class="cap">優先順位の高い順</p>
+      <ol class="pri">
+        <li class="a"><b>1</b><span><strong>損切りライン割れ</strong>終値で-15%、高ボラ-20% → 次の取引で売る</span><em>機械</em></li>
+        <li class="a"><b>2</b><span><strong>仮説が外れた</strong>カードに書いた条件に該当 → 売る</span><em>本人</em></li>
+        <li class="b"><b>3</b><span><strong>過熱</strong>MA25乖離+40%かつ買値+30% → 翌営業日に半分利確</span><em>機械</em></li>
+        <li><b>4</b><span><strong>好材料に反応しない</strong>土曜に売却を検討 <span class="an">【案】</span></span><em>本人</em></li>
+        <li><b>5</b><span><strong>テーマが終了</strong>買い増し停止。売るのは1〜4の条件で</span><em>本人</em></li>
+      </ol>
+    </div>
+    <dl class="meta">
+      <div><dt>判定基準</dt><dd>上の5条件に触れたか。なければ「なし」で終わり</dd></div>
+      <div><dt>ツール</dt><dd>損切り接近アラート、小林ファンド。過熱の利確判定と「終値で割れた」通知は<b>追加が必要</b></dd></div>
+      <div><dt>頻度</dt><dd>平日の毎晩。いちばん先に見る</dd></div>
+    </dl>
+    <details><summary>詳しく見る</summary><ul>
+      <li>損切り割れは「1日3件まで」の通知上限に数えず、必ず全件出します<span class="an">【案】</span>。</li>
+      <li>「まとめて整理」では売りません。古河電工を根拠なく売り、翌日の急伸を逃したためです。</li>
+      <li>例外にする時は、理由・新しい出口・期限をその場で記録します。</li>
+      <li>含み益が損切り幅と同じ率（+15%、高ボラは+20%）に達したら出口を買値へ上げる案があります<span class="an">【案】</span>。早売りが増えるおそれがあるため、採用はバックテスト後に決めます。</li>
+    </ul></details>
+  </article>
+</div>
+
+<div class="hand">
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+  <span>📝 結果を土曜へ返す<small>約定・見送り・例外の記録、気づきのメモ</small></span>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+</div>
+
+<!-- 土曜 後半 -->
+<div class="zone sat">
+  <div class="zh"><i>☀️</i><div><b>土曜＝考える</b><span>保有を見直し、次の1週間へつなぐ</span></div></div>
+
+  <article class="step" id="s6">
+    <div class="hd"><span class="num">6</span><div><h3>乗り続けるか、移るか</h3><p class="do">保有ごとに、伸ばす・足す・移るを選ぶ</p></div></div>
+    <div class="viz">
+      <p class="cap">空いた資金の行き先は、テーマの段階で決まる <span class="an">【案】</span></p>
+      <div class="g3">
+        <div class="box ok"><span class="e">🟢</span><b>上昇</b>↓<br>今のテーマの買い増しを優先</div>
+        <div class="box mid"><span class="e">🟠</span><b>過熱</b>↓<br>次の候補か現金へ</div>
+        <div class="box dk"><span class="e">⚫</span><b>終了</b>↓<br>全て次の候補か現金へ</div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>判定基準</dt><dd>出口に触れていないか、テーマはどの段階か。足す時も移る時も4の照合を通す</dd></div>
+      <div><dt>ツール</dt><dd>小林ファンド、トレード反省ノート。機械はテーマの偏りと空き資金を計算</dd></div>
+      <div><dt>頻度</dt><dd>毎週土曜・約5分<span class="an">【案】</span>。土曜の最初にやる</dd></div>
+    </dl>
+    <details><summary>詳しく見る</summary><ul>
+      <li>先に、出口が空欄・例外・期限切れの保有を片付けます。</li>
+      <li>買い増しの条件: 含み益がある、テーマが🟢上昇、新しい押し目で反発確認<span class="an">【案】</span>。既存分と合わせて損失予算5%以内。</li>
+      <li>次の候補がなければ現金で待ちます。無理に埋めません。</li>
+      <li>「全部損切りになったらいくら減るか」を毎週1行で出します<span class="an">【案】</span>。85%は目標ではなく天井です。</li>
+    </ul></details>
+  </article>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+
+  <article class="step" id="s7">
+    <div class="hd"><span class="num">7</span><div><h3>振り返り</h3><p class="do">売買ごとに1行だけ残し、つまずいた段階を見つける</p></div></div>
+    <div class="viz">
+      <p class="cap">1行に書くのは3つ</p>
+      <div class="g3"><div class="box mid"><span class="e">📍</span>どの段階か</div><div class="box mid"><span class="e">✅</span>ルールどおりか</div><div class="box mid"><span class="e">📈</span>結果はどうか</div></div>
+      <p class="cap">過去の反省を段階に当てはめると</p>
+      <div class="g3">
+        <div class="box"><b>2 銘柄</b>サンリオ</div>
+        <div class="box"><b>3・4 買い時</b>CSC、CRWD、ZS、GMOグローバルサイン</div>
+        <div class="box"><b>3・5 出口</b>サンリオ、NVDA、サイバートラスト、古河電工</div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>判定基準</dt><dd>損益ではなく、ルールを守れたか</dd></div>
+      <div><dt>ツール</dt><dd>トレード反省ノート。自動化の分担は元の設計に記載なし</dd></div>
+      <div><dt>頻度</dt><dd>毎週土曜・約2分<span class="an">【案】</span>。実際の作業では土曜の最後</dd></div>
+    </dl>
+    <details><summary>詳しく見る</summary><ul>
+      <li>今週、ルール外の売買があったかを数え、平日のメモを採用するか決めます。</li>
+      <li>毎月、平均利益と平均損失を並べます。勝率は件数が少ないうちは見ません。</li>
+    </ul></details>
+  </article>
+  <a class="back" href="#s0">↺ 0「地合いと資金」へ戻る</a>
+</div>
+
+<h2>元のフローから変えた5つ</h2>
+
+<section class="chg">
+  <h3><span>1</span>売り時を、買う前へ</h3>
+  <div class="ba bf"><p>Before</p><div class="chain"><span>買い時</span>→<span>買う</span>→<span class="bad">売り時を考える</span></div></div>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+  <div class="ba af"><p>After</p><div class="chain"><span>買い時</span>＋<span class="hl">売り時を書く</span>→<span>買う</span>→<span>条件で売る</span></div></div>
+  <p class="why">出口がない保有が今3銘柄あります（サンリオ、ソニーG、ゴールド投信）。</p>
+</section>
+
+<section class="chg">
+  <h3><span>2</span>「何株買うか」を新設</h3>
+  <div class="ba bf"><p>Before</p><div class="chain"><span>買い時</span>→<span class="bad">株数は？</span>→<span>買う</span></div></div>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+  <div class="ba af"><p>After</p><div class="chain"><span>買い時</span>→<span class="hl">損失予算5%から株数を逆算</span>→<span>買う</span></div>
+    <p class="cap">例: 野村総研を¥7,100で100株、-15%で損切り</p>
+    <div class="hb"><span>予算 5%</span><i style="width:80%"></i></div>
+    <div class="hb"><span>損失 5.9%</span><i class="r" style="width:94.4%"></i></div>
+  </div>
+  <p class="why">100株では予算を超えます。ただし資産の分母が<span class="undecided">未決</span>で、未反映分を足すと予算内に入ります。</p>
+</section>
+
+<section class="chg">
+  <h3><span>3</span>「割安」と「出遅れ」を分ける</h3>
+  <div class="ba bf"><p>Before</p><div class="chain"><span class="bad">上がっていない＝割安</span>→<span>買う</span></div></div>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+  <div class="ba af"><p>After</p>
+    <div class="g2"><div class="box" style="background:#fff"><span class="e">⭕</span><b>割安</b>利益の伸びが鈍らず、株価が反応しきっていない</div><div class="box ng"><span class="e">✋</span><b>出遅れ</b>上がっていないだけ。理由を確認するまで候補外</div></div>
+    <p class="cap">例: サンリオの営業利益の伸び</p>
+    <div class="hb"><span>以前 +44%</span><i style="width:100%"></i></div>
+    <div class="hb"><span>鈍化 +8%</span><i class="r" style="width:18.2%"></i></div>
+  </div>
+  <p class="why">この鈍化を見落とし、「出遅れ＝割安」と見て買った結果が-19.5%です。</p>
+</section>
+
+<section class="chg">
+  <h3><span>4</span>「半分利確」を実行できる形にする</h3>
+  <div class="ba bf"><p>Before　過熱したら半分売る</p>
+    <div class="g2">
+      <div><div class="shares"><i class="x">100株<br>売る</i><i>100株<br>残す</i></div><p class="note">200株なら半分にできる</p></div>
+      <div><div class="shares"><i class="one">100株<br>分けられない</i></div><p class="note">HENNGE・CSCは通常の単元売買では不可</p></div>
+    </div>
+  </div>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+  <div class="ba af"><p>After　買う前に売り方を決めておく <span class="an">【案】</span></p>
+    <div class="chain"><span>50株だけ売れる？</span>→<span class="hl">はい: 50株売る</span></div>
+    <p class="cap">いいえの場合は、どちらかを選ぶ <span class="undecided">未決</span></p>
+    <div class="g2"><div class="box" style="background:#fff"><b>出口を上げる</b>買値とその日の終値の中間へ</div><div class="box" style="background:#fff"><b>全株売る</b>利益を確定する</div></div>
+  </div>
+  <p class="why">50株だけ売れるかは証券会社により、まだ確認できていません。</p>
+</section>
+
+<section class="chg">
+  <h3><span>5</span>「さらに利益を」を3つの行動に分ける</h3>
+  <div class="ba bf"><p>Before</p><div class="chain"><span class="bad">今のテーマでもっと利益を取れないか？</span></div><p class="note">基準がなく、高値追いの入口になりやすい</p></div>
+  <svg class="down" width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M10 0h8v12h9L14 26 1 12h9z" fill="currentColor"/></svg>
+  <div class="ba af"><p>After　条件とNGをセットにする <span class="an">【案】</span></p>
+    <div class="g3">
+      <div class="box" style="background:#fff"><span class="e">🌱</span><b>伸ばす</b>出口に触れず、ルール16・17にも当たらない</div>
+      <div class="box" style="background:#fff"><span class="e">➕</span><b>足す</b>含み益の銘柄だけ。新規買いとしてやり直す</div>
+      <div class="box" style="background:#fff"><span class="e">➡️</span><b>移る</b>1と2を通り、資金がある</div>
+      <div class="box ng"><b>NG</b>理由なく「まとめ整理」</div>
+      <div class="box ng"><b>NG</b>含み損の買い下がり</div>
+      <div class="box ng"><b>NG</b>出口に触れていない保有を売る</div>
+    </div>
+  </div>
+</section>
+
+<h2>まだ決まっていないこと</h2>
+<ul class="open">
+  <li><b>5%と85%の分母</b>現金や未反映の保有を含めるか。株数の上限がすべて変わります。</li>
+  <li><b>100株が過熱した時の売り方</b>50株だけ売れない場合に、出口を上げるか全株売るか。</li>
+  <li><b>「好材料に反応しない」の数え方</b>3営業日目の終値で見る案と、翌営業日の終値で数えて2回続いたら検討する案があります<span class="an">【案】</span>。</li>
+  <li><b>レジーム悪化で止める範囲</b>新規買いのうち、どこまで止めるか。</li>
+</ul>
+<p class="note">2026-12-31作成。元資料: process-1.md（定石照合）、process-2.md（フロー設計）。【案】の基準は、どれも成績を検証していません。</p>
+
+</div>
+<script>
+// 図の番号や戻るリンクから来たら、そのカードの詳細を開く
+function openTarget(){
+  var el = /^#s\d$/.test(location.hash) && document.querySelector(location.hash + ' details');
+  if (el) el.open = true;
+}
+addEventListener('hashchange', openTarget);
+openTarget();
+</script>
+</body>
+</html>
