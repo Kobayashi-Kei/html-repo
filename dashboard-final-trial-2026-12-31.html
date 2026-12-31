@@ -179,10 +179,98 @@ details[open] summary::after{content:"閉じる"}
 .case b{font-size:14.5px}
 .case p{margin-top:2px}
 
+/* ウォッチ・セクター */
+.ud{display:flex;gap:2px;height:12px;margin-bottom:6px}
+.ud i{flex:1 1 0;min-width:3px;border-radius:3px}
+.ud .up,.c-up,.tr .up{background:#16883f}
+.ud .dn,.c-dn,.tr .dn{background:#d03a34}
+.ud .fl,.c-fl{background:#98a0b0}
+.ud .ex,.c-ex{background:#d3d7e0}
+.jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.jump a{display:flex;justify-content:space-between;align-items:center;gap:4px;min-height:46px;padding:5px 8px;border-radius:10px;background:var(--wk-soft);color:#2c369b;font-size:12px;font-weight:700;line-height:1.35;text-decoration:none}
+.jump b{flex:none;font-size:15px}
+.wl{margin-top:6px}
+.wl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.wl li:last-child{padding-bottom:0}
+.wl .small{margin-top:2px}
+.cd{font-size:12px;color:var(--sub)}
+.px{text-align:right}
+.px>b{display:block}
+.ch{display:inline-block;border-radius:7px;padding:1px 7px;font-size:12.5px;font-weight:800;line-height:1.5}
+.ch.up{background:var(--ok-soft);color:#0f5a2b}
+.ch.dn{background:var(--ng-soft);color:#8f1d1d}
+.ch.fl{background:#e9ebf0;color:#4a5160}
+.bds{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.bd{display:inline-block;border-radius:6px;padding:0 7px;font-size:11.5px;font-weight:800;line-height:1.75}
+.bd.hon{background:var(--wk);color:#fff}
+.bd.have{background:#3a4152;color:#fff}
+.bd.zone{background:#dfeafe;color:#1e429f}
+.bd.alert{background:#6d28d9;color:#fff}
+.bd.wait{background:var(--warn-soft);color:var(--warn)}
+.bd.no{background:var(--ng-soft);color:#8f1d1d}
+.bd.chk{border:1px dashed #8a90a0;background:#fff;color:#4a5160}
+.dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dir>div{border-radius:12px;padding:10px 12px}
+.dir .in{background:var(--ok-soft);color:#0f5a2b}
+.dir .ot{background:var(--ng-soft);color:#8f1d1d}
+.dir p{font-size:13px;font-weight:800}
+.dir span{display:block;margin-top:6px;font-size:13.5px;line-height:1.4}
+.dir span b{display:block;color:var(--ink)}
+.dir em{font-style:normal;font-weight:800;font-size:16px}
+/* 横棒：左端-0.5%、20%の位置が0%、右端+2.0% */
+.sb a,.sb .ax{display:grid;grid-template-columns:6.4em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:13px;line-height:1.3;color:inherit;text-decoration:none}
+.sb a{min-height:38px}
+.sb a>b{text-align:right}
+.tr{position:relative;align-self:stretch}
+.tr::before{content:"";position:absolute;left:20%;top:0;bottom:0;border-left:1px solid #8a90a0}
+.tr i{position:absolute;top:50%;height:16px;margin-top:-8px}
+.tr .up{border-radius:0 4px 4px 0}
+.tr .dn{border-radius:4px 0 0 4px}
+.tk{position:relative;height:18px;font-size:11.5px;color:var(--sub)}
+.tk i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.sec{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;scroll-margin-top:10px}
+.sec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sec h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px}
+.sec h3 .ch{flex:none}
+.sec ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.sec li{border-radius:10px;padding:8px 4px 9px;background:var(--soft);text-align:center;font-size:12.5px;line-height:1.4}
+.sec li>b,.sec li>span{display:block}
+.sec li .ch{width:fit-content;margin:3px auto 0}
+.sec li .kt{margin:7px 0 0}
+
+/* テーマ地図：灰＝過去の山、橙＝今、緑＝次、青＝早すぎ。藍の枠＝主戦場 */
+.tm .w{fill:#fff}
+.tm-ax{display:flex;justify-content:space-between;gap:12px;max-width:460px;margin:4px auto 0;font-size:12px;font-weight:700;color:var(--sub);line-height:1.4}
+.tm-ax span:last-child{text-align:right}
+.stg{border-radius:14px;padding:12px;margin-top:10px}
+.stg.pa{background:#eceef2;--c:#5b6270}
+.stg.nw{background:#fdeedd;--c:#c2410c}
+.stg.nx{background:#e4f5e9;--c:#15803d}
+.stg.ea{background:#e6f0fd;--c:#2563eb}
+.card .stg h3{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;margin:0 0 8px;font-size:16.5px}
+.stg h3 span{font-size:12.5px;font-weight:700;color:#4a5160}
+.stg h3 .c{margin-left:auto}
+.tcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tcs li{background:#fff;border-radius:11px;padding:9px 10px;border-top:4px solid var(--c);font-size:13.5px;line-height:1.4}
+.tcs .wide{grid-column:1/-1}
+.tcs .nm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;font-weight:800}
+.tcs .nm i{display:grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:11.5px;line-height:1}
+.tcs .small{margin-top:4px;line-height:1.45}
+.tcs .ch{margin-top:5px}
+.tcs .na{margin-top:5px}
+.front{border:3px solid var(--wk-d);border-radius:17px;overflow:hidden;margin-top:10px;box-shadow:0 0 0 4px var(--wk-soft)}
+.front .stg{border-radius:0;margin-top:0}
+.fr-h{background:var(--wk-d);color:#fff;padding:12px;text-align:center}
+.fr-h>b{display:block;font-size:17px;line-height:1.4}
+.fr-h div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.fr-h div span{border-radius:10px;padding:7px 8px;font-size:12.5px;line-height:1.45;color:var(--ink);background:#fdeedd}
+.fr-h div span+span{background:#e4f5e9}
+.fr-h div b{display:block;font-size:13.5px}
+
 /* 下部タブバー */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid #d9dce5;padding-bottom:env(safe-area-inset-bottom)}
-.tabs div{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.5fr;max-width:640px;margin:0 auto}
-.tab{min-width:0;min-height:60px;padding:5px 2px 6px;border:0;border-top:3px solid transparent;background:none;color:var(--sub);font:inherit;font-size:12.5px;font-weight:700;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabs div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:640px;margin:0 auto}
+.tab{min-width:0;min-height:60px;padding:5px 0 6px;border:0;border-top:3px solid transparent;background:none;color:var(--sub);font:inherit;font-size:clamp(10px,3vw,12.5px);font-weight:700;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tab svg{display:block;width:1.75em;height:1.75em;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-current]{color:var(--wk);border-top-color:var(--wk);background:var(--wk-soft)}
 .tab.s[aria-current]{color:var(--sat-d);border-top-color:var(--sat);background:var(--sat-soft)}
@@ -564,6 +652,369 @@ details[open] summary::after{content:"閉じる"}
   <p class="note">25日線と乖離率は、元データの終値から計算しました。損失予算は約9.1万円（評価額181.7万円の5%）で、分母の決め方は未決です。損失はゾーン上限で買った場合の額で、野村総研は-15%、ほかは厳しい方の-20%を仮に使っています。</p>
 </section>
 
+<!-- ================= ウォッチ ================= -->
+<section id="watch" aria-label="ウォッチ" hidden>
+  <div class="hero">
+    <h1>ウォッチ57銘柄、上昇は39</h1>
+    <p>上げの中心はセキュリティで、集計した23銘柄のうち22が上昇。防衛・重工は3銘柄とも下落しました。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="t">件数サマリー</span><span class="m">57件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:39"></i><i class="fl" style="flex-grow:1"></i><i class="dn" style="flex-grow:15"></i><i class="ex" style="flex-grow:2"></i></div>
+    <div class="key"><span><i class="c-up"></i>上昇 39</span><span><i class="c-fl"></i>変わらず 1</span><span><i class="c-dn"></i>下落 15</span><span><i class="c-ex"></i>集計外 2</span></div>
+    <div class="tri" style="margin-top:12px"><div><b>10</b>ゾーン・買いライン</div><div><b>10</b>本命</div><div><b>5</b>保有</div></div>
+    <p class="small" style="margin-top:8px">集計外は、値が古いSentinelOneと、前日比がないSEALSQです。</p>
+    <nav class="jump" aria-label="テーマへ移動">
+      <a href="#g-jsec"><span>セキュリティ日本</span><b>13</b></a>
+      <a href="#g-usec"><span>セキュリティ米国</span><b>12</b></a>
+      <a href="#g-def"><span>防衛・重工</span><b>3</b></a>
+      <a href="#g-next"><span>次セクター</span><b>4</b></a>
+      <a href="#g-ai"><span>半導体・光</span><b>6</b></a>
+      <a href="#g-med"><span>医薬・バイオ</span><b>6</b></a>
+      <a href="#g-cons"><span>小売・外食</span><b>6</b></a>
+      <a href="#g-fin"><span>金融・商社</span><b>3</b></a>
+      <a href="#g-etc"><span>その他</span><b>4</b></a>
+    </nav>
+  </div>
+
+  <div class="card">
+    <h2><span class="t">先に見る3銘柄</span></h2>
+    <ul class="out">
+      <li><span class="bd no">損切り割れ</span> <b>NVIDIA</b>　$136.67は、メモの損切り$138.56より下。まだ保有しているかを確認する</li>
+      <li><span class="bd zone">ゾーン付近</span> <b>エーザイ</b><a class="kt" href="https://kabutan.jp/stock/?code=4523" target="_blank" rel="noopener" aria-label="エーザイを株探で開く">株探</a>　¥5,252で、ゾーン¥5,280前後に来ている。反発確認は <span class="na">未取得</span></li>
+      <li><span class="bd zone">ゾーンに近い</span> <b>双日</b><a class="kt" href="https://kabutan.jp/stock/?code=2768" target="_blank" rel="noopener" aria-label="双日を株探で開く">株探</a>　¥5,381。ゾーン¥4,946〜5,274まであと-2.0%</li>
+    </ul>
+    <p class="small" style="margin-top:8px">ゾーンと損切りは、メモに書いた時点の数字です。</p>
+  </div>
+
+  <div class="card" id="g-jsec">
+    <h2><span class="t">セキュリティ・PQC（日本）</span><span class="m">13件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:13"></i></div>
+    <p class="small">上昇13・下落0。PQCは、量子コンピューターでも破られにくい暗号のこと</p>
+    <ul class="wl">
+      <li><div><b>アズジェント</b> <span class="cd">4288</span><a class="kt" href="https://kabutan.jp/stock/?code=4288" target="_blank" rel="noopener" aria-label="アズジェントを株探で開く">株探</a><div class="bds"><span class="bd no">過熱・追随禁止</span><span class="bd wait">押し目待ち</span></div><p class="small">セキュリティ製品販売・SOC。12/25時点で25日線から+43.4%</p></div><div class="px num"><b>¥1,325</b><span class="ch up">+23.60%</span></div></li>
+      <li><div><b>サイバートラスト</b> <span class="cd">4498</span><a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く">株探</a><div class="bds"><span class="bd hon">本命</span></div><p class="small">国内の認証局。証明書の有効期間短縮テーマ</p></div><div class="px num"><b>¥4,215</b><span class="ch up">+11.66%</span></div></li>
+      <li><div><b>ユビキタスAI</b> <span class="cd">3858</span><a class="kt" href="https://kabutan.jp/stock/?code=3858" target="_blank" rel="noopener" aria-label="ユビキタスAIを株探で開く">株探</a><div class="bds"><span class="bd no">過熱・追随禁止</span><span class="bd wait">押し目待ち</span></div><p class="small">組込みセキュリティ。12/25時点で25日線から+65.9%</p></div><div class="px num"><b>¥1,196</b><span class="ch up">+9.72%</span></div></li>
+      <li><div><b>GMOグローバルサインHD</b> <span class="cd">3788</span><a class="kt" href="https://kabutan.jp/stock/?code=3788" target="_blank" rel="noopener" aria-label="GMOグローバルサインHDを株探で開く">株探</a><div class="bds"><span class="bd hon">本命</span></div><p class="small">電子認証局の本体。証明書の期間短縮とPQC</p></div><div class="px num"><b>¥3,460</b><span class="ch up">+9.67%</span></div></li>
+      <li><div><b>HENNGE</b> <span class="cd">4475</span><a class="kt" href="https://kabutan.jp/stock/?code=4475" target="_blank" rel="noopener" aria-label="HENNGEを株探で開く">株探</a><div class="bds"><span class="bd have">保有</span><span class="bd zone">ゾーン ¥3,100〜3,300</span></div><p class="small">クラウドセキュリティ・ID管理。ゾーンまで-19.9%</p></div><div class="px num"><b>¥4,120</b><span class="ch up">+5.91%</span></div></li>
+      <li><div><b>THE WHY HOW DO COMPANY</b> <span class="cd">3823</span><a class="kt" href="https://kabutan.jp/stock/?code=3823" target="_blank" rel="noopener" aria-label="THE WHY HOW DO COMPANYを株探で開く">株探</a><p class="small">低位株。子会社がTRUST SECURITY PACKを開始</p></div><div class="px num"><b>¥59</b><span class="ch up">+5.36%</span></div></li>
+      <li><div><b>セグエグループ</b> <span class="cd">3968</span><a class="kt" href="https://kabutan.jp/stock/?code=3968" target="_blank" rel="noopener" aria-label="セグエグループを株探で開く">株探</a><div class="bds"><span class="bd hon">本命</span><span class="bd zone">ゾーンあり</span></div><p class="small">PQC連想・業績枠</p></div><div class="px num"><b>¥1,193</b><span class="ch up">+5.30%</span></div></li>
+      <li><div><b>ソリトンシステムズ</b> <span class="cd">3040</span><a class="kt" href="https://kabutan.jp/stock/?code=3040" target="_blank" rel="noopener" aria-label="ソリトンシステムズを株探で開く">株探</a><div class="bds"><span class="bd hon">本命</span><span class="bd zone">ゾーンあり</span></div><p class="small">PQC周辺・業績枠</p></div><div class="px num"><b>¥4,215</b><span class="ch up">+4.59%</span></div></li>
+      <li><div><b>FFRIセキュリティ</b> <span class="cd">3692</span><a class="kt" href="https://kabutan.jp/stock/?code=3692" target="_blank" rel="noopener" aria-label="FFRIセキュリティを株探で開く">株探</a><p class="small">セキュリティ銘柄として監視</p></div><div class="px num"><b>¥9,760</b><span class="ch up">+3.94%</span></div></li>
+      <li><div><b>野村総合研究所</b> <span class="cd">4307</span><a class="kt" href="https://kabutan.jp/stock/?code=4307" target="_blank" rel="noopener" aria-label="野村総合研究所を株探で開く">株探</a><div class="bds"><span class="bd hon">本命</span><span class="bd zone">ゾーンあり</span></div><p class="small">子会社がPQC移行支援を販売中</p></div><div class="px num"><b>¥7,753</b><span class="ch up">+2.49%</span></div></li>
+      <li><div><b>トレンドマイクロ</b> <span class="cd">4704</span><a class="kt" href="https://kabutan.jp/stock/?code=4704" target="_blank" rel="noopener" aria-label="トレンドマイクロを株探で開く">株探</a><p class="small">セキュリティ銘柄として監視</p></div><div class="px num"><b>¥8,404</b><span class="ch up">+2.10%</span></div></li>
+      <li><div><b>GMOインターネットグループ</b> <span class="cd">9449</span><a class="kt" href="https://kabutan.jp/stock/?code=9449" target="_blank" rel="noopener" aria-label="GMOインターネットグループを株探で開く">株探</a><p class="small">傘下のGMOグローバルサインが大手認証局</p></div><div class="px num"><b>¥3,552</b><span class="ch up">+0.94%</span></div></li>
+      <li><div><b>サイバーセキュリティクラウド</b> <span class="cd">4493</span><a class="kt" href="https://kabutan.jp/stock/?code=4493" target="_blank" rel="noopener" aria-label="サイバーセキュリティクラウドを株探で開く">株探</a><div class="bds"><span class="bd have">保有</span><span class="bd zone">買いライン作り直し</span></div><p class="small">逆張り枠。12/6に旧ラインを破棄</p></div><div class="px num"><b>¥2,929</b><span class="ch up">+0.58%</span></div></li>
+    </ul>
+  </div>
+
+  <div class="card" id="g-usec">
+    <h2><span class="t">セキュリティ・PQC（米国）</span><span class="m">12件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:9"></i><i class="dn" style="flex-grow:1"></i><i class="ex" style="flex-grow:2"></i></div>
+    <p class="small">上昇9・下落1・集計外2</p>
+    <ul class="wl">
+      <li><div><b>ルーブリック</b> <span class="cd">RBRK</span><p class="small">データセキュリティ・バックアップ</p></div><div class="px num"><b>$164.62</b><span class="ch up">+10.17%</span></div></li>
+      <li><div><b>ネットスコープ</b> <span class="cd">NTSK</span><p class="small">SASE・クラウドセキュリティ</p></div><div class="px num"><b>$44.88</b><span class="ch up">+8.17%</span></div></li>
+      <li><div><b>Cloudflare</b> <span class="cd">NET</span><div class="bds"><span class="bd no">見送り継続</span></div><p class="small">買いラインは設定しない</p></div><div class="px num"><b>$417.01</b><span class="ch up">+4.90%</span></div></li>
+      <li><div><b>セイルポイント</b> <span class="cd">SAIL</span><p class="small">IDセキュリティ</p></div><div class="px num"><b>$29.48</b><span class="ch up">+4.46%</span></div></li>
+      <li><div><b>Zscaler</b> <span class="cd">ZS</span><div class="bds"><span class="bd no">買いライン無効</span></div><p class="small">CRWDによる全株取得が発表済みで、株価は交換比率に連動</p></div><div class="px num"><b>$304.39</b><span class="ch up">+3.64%</span></div></li>
+      <li><div><b>CrowdStrike</b> <span class="cd">CRWD</span><div class="bds"><span class="bd have">保有</span><span class="bd zone">2段目ゾーン $230〜238</span></div><p class="small">2段目のゾーンまで-12.5%</p></div><div class="px num"><b>$272.10</b><span class="ch up">+3.41%</span></div></li>
+      <li><div><b>サイバーセキュリティETF</b> <span class="cd">CIBR</span><div class="bds"><span class="bd hon">本命</span><span class="bd zone">ゾーン $105〜108</span><span class="bd alert">アラート</span></div><p class="small">米国終値$108以下で通知。ゾーンまで-13.1%</p></div><div class="px num"><b>$124.30</b><span class="ch up">+3.03%</span></div></li>
+      <li><div><b>Palo Alto Networks</b> <span class="cd">PANW</span><p class="small">米国セキュリティの中心候補。12/9に買いラインを再整理</p></div><div class="px num"><b>$522.92</b><span class="ch up">+3.00%</span></div></li>
+      <li><div><b>Akamai</b> <span class="cd">AKAM</span><div class="bds"><span class="bd have">保有</span></div><p class="small">CDN・セキュリティの出遅れ候補</p></div><div class="px num"><b>$125.32</b><span class="ch up">+2.72%</span></div></li>
+      <li><div><b>Clear Secure</b> <span class="cd">YOU</span><div class="bds"><span class="bd hon">本命</span><span class="bd wait">押し目待ち</span></div><p class="small">デジタル本人確認（空港の顔認証）</p></div><div class="px num"><b>$58.24</b><span class="ch dn">-2.54%</span></div></li>
+      <li><div><b>SentinelOne</b> <span class="cd">S</span><div class="bds"><span class="bd hon">本命</span><span class="bd chk">古い値</span></div><p class="small">AIエンドポイントセキュリティ。この価格は12/30終値ではない。12/30終値は今日・本命タブを見る</p></div><div class="px num"><b>$34.02</b><span class="ch fl">集計外</span></div></li>
+      <li><div><b>SEALSQ</b> <span class="cd">LAES</span><div class="bds"><span class="bd wait">反発確認待ち</span></div><p class="small">PQCチップ専業。下降トレンド中</p></div><div class="px num"><b>$2.07</b><span class="ch fl">未取得</span></div></li>
+    </ul>
+  </div>
+
+  <div class="card" id="g-def">
+    <h2><span class="t">防衛・重工</span><span class="m">3件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="dn" style="flex-grow:3"></i></div>
+    <p class="small">上昇0・下落3</p>
+    <ul class="wl">
+      <li><div><b>川崎重工業</b> <span class="cd">7012</span><a class="kt" href="https://kabutan.jp/stock/?code=7012" target="_blank" rel="noopener" aria-label="川崎重工業を株探で開く">株探</a><p class="small">重工系として監視</p></div><div class="px num"><b>¥2,047</b><span class="ch dn">-0.15%</span></div></li>
+      <li><div><b>三菱重工業</b> <span class="cd">7011</span><a class="kt" href="https://kabutan.jp/stock/?code=7011" target="_blank" rel="noopener" aria-label="三菱重工業を株探で開く">株探</a><p class="small">重工系として監視</p></div><div class="px num"><b>¥3,541</b><span class="ch dn">-0.59%</span></div></li>
+      <li><div><b>IHI</b> <span class="cd">7013</span><a class="kt" href="https://kabutan.jp/stock/?code=7013" target="_blank" rel="noopener" aria-label="IHIを株探で開く">株探</a><div class="bds"><span class="bd hon">本命</span></div><p class="small">重工系として監視</p></div><div class="px num"><b>¥2,856.5</b><span class="ch dn">-0.63%</span></div></li>
+    </ul>
+  </div>
+
+  <div class="card" id="g-next">
+    <h2><span class="t">次セクター（電力・設備・国土）</span><span class="m">4件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:2"></i><i class="dn" style="flex-grow:2"></i></div>
+    <p class="small">上昇2・下落2</p>
+    <ul class="wl">
+      <li><div><b>日東工業</b> <span class="cd">6651</span><a class="kt" href="https://kabutan.jp/stock/?code=6651" target="_blank" rel="noopener" aria-label="日東工業を株探で開く">株探</a><p class="small">データセンター設備</p></div><div class="px num"><b>¥4,645</b><span class="ch up">+0.76%</span></div></li>
+      <li><div><b>INFRONEER</b> <span class="cd">5076</span><a class="kt" href="https://kabutan.jp/stock/?code=5076" target="_blank" rel="noopener" aria-label="INFRONEERを株探で開く">株探</a><p class="small">国土強靭化</p></div><div class="px num"><b>¥2,475</b><span class="ch up">+0.04%</span></div></li>
+      <li><div><b>デジタルグリッド</b> <span class="cd">350A</span><a class="kt" href="https://kabutan.jp/stock/?code=350A" target="_blank" rel="noopener" aria-label="デジタルグリッドを株探で開く">株探</a><p class="small">電力取引・蓄電池</p></div><div class="px num"><b>¥540</b><span class="ch dn">-1.46%</span></div></li>
+      <li><div><b>ダイヘン</b> <span class="cd">6622</span><a class="kt" href="https://kabutan.jp/stock/?code=6622" target="_blank" rel="noopener" aria-label="ダイヘンを株探で開く">株探</a><p class="small">電力送配電・DC電源</p></div><div class="px num"><b>¥2,522</b><span class="ch dn">-2.25%</span></div></li>
+    </ul>
+  </div>
+
+  <div class="card" id="g-ai">
+    <h2><span class="t">半導体・光・AIインフラ</span><span class="m">6件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:1"></i><i class="dn" style="flex-grow:5"></i></div>
+    <p class="small">上昇1・下落5</p>
+    <ul class="wl">
+      <li><div><b>JX金属</b> <span class="cd">5016</span><a class="kt" href="https://kabutan.jp/stock/?code=5016" target="_blank" rel="noopener" aria-label="JX金属を株探で開く">株探</a><p class="small">好決算と通期予想の上方修正</p></div><div class="px num"><b>¥2,032.5</b><span class="ch up">+1.93%</span></div></li>
+      <li><div><b>住友電気工業</b> <span class="cd">5802</span><a class="kt" href="https://kabutan.jp/stock/?code=5802" target="_blank" rel="noopener" aria-label="住友電気工業を株探で開く">株探</a><p class="small">CWレーザー枠。光源を量産</p></div><div class="px num"><b>¥1,589</b><span class="ch dn">-0.44%</span></div></li>
+      <li><div><b>古河電工</b> <span class="cd">5801</span><a class="kt" href="https://kabutan.jp/stock/?code=5801" target="_blank" rel="noopener" aria-label="古河電工を株探で開く">株探</a><div class="bds"><span class="bd hon">本命</span></div><p class="small">CWレーザー枠。レーザーチップを量産</p></div><div class="px num"><b>¥2,083</b><span class="ch dn">-0.69%</span></div></li>
+      <li><div><b>東京エレクトロン</b> <span class="cd">8035</span><a class="kt" href="https://kabutan.jp/stock/?code=8035" target="_blank" rel="noopener" aria-label="東京エレクトロンを株探で開く">株探</a><p class="small">半導体・AIインフラの押し目候補</p></div><div class="px num"><b>¥8,136</b><span class="ch dn">-1.02%</span></div></li>
+      <li><div><b>三菱電機</b> <span class="cd">6503</span><a class="kt" href="https://kabutan.jp/stock/?code=6503" target="_blank" rel="noopener" aria-label="三菱電機を株探で開く">株探</a><p class="small">CWレーザー枠。EMLシェア1位</p></div><div class="px num"><b>¥5,364</b><span class="ch dn">-1.11%</span></div></li>
+      <li><div><b>NVIDIA</b> <span class="cd">NVDA</span><div class="bds"><span class="bd no">損切り $138.56 割れ</span><span class="bd chk">保有は要確認</span></div><p class="small">メモは「保有中」だが、保有タブの13銘柄にない</p></div><div class="px num"><b>$136.67</b><span class="ch dn">-2.46%</span></div></li>
+    </ul>
+  </div>
+
+  <div class="card" id="g-med">
+    <h2><span class="t">医薬・バイオ</span><span class="m">6件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:4"></i><i class="dn" style="flex-grow:2"></i></div>
+    <p class="small">上昇4・下落2</p>
+    <ul class="wl">
+      <li><div><b>武田薬品工業</b> <span class="cd">4502</span><a class="kt" href="https://kabutan.jp/stock/?code=4502" target="_blank" rel="noopener" aria-label="武田薬品工業を株探で開く">株探</a><div class="bds"><span class="bd wait">押し目監視</span></div><p class="small">出来高を伴って52週高値圏へ（12/6時点）</p></div><div class="px num"><b>¥7,078</b><span class="ch up">+1.17%</span></div></li>
+      <li><div><b>塩野義製薬</b> <span class="cd">4507</span><a class="kt" href="https://kabutan.jp/stock/?code=4507" target="_blank" rel="noopener" aria-label="塩野義製薬を株探で開く">株探</a><div class="bds"><span class="bd zone">ゾーンあり</span></div><p class="small">25日線の押し目を監視</p></div><div class="px num"><b>¥3,335</b><span class="ch up">+1.06%</span></div></li>
+      <li><div><b>エーザイ</b> <span class="cd">4523</span><a class="kt" href="https://kabutan.jp/stock/?code=4523" target="_blank" rel="noopener" aria-label="エーザイを株探で開く">株探</a><div class="bds"><span class="bd zone">ゾーン ¥5,280前後</span></div><p class="small">反発確認が条件。または終値で¥5,728超え</p></div><div class="px num"><b>¥5,252</b><span class="ch up">+0.32%</span></div></li>
+      <li><div><b>Guardant Health</b> <span class="cd">GH</span><p class="small">バイオの出遅れ候補</p></div><div class="px num"><b>$173.77</b><span class="ch up">+0.13%</span></div></li>
+      <li><div><b>中外製薬</b> <span class="cd">4519</span><a class="kt" href="https://kabutan.jp/stock/?code=4519" target="_blank" rel="noopener" aria-label="中外製薬を株探で開く">株探</a><div class="bds"><span class="bd wait">200日線の回復待ち</span></div><p class="small">押し目買いの対象外</p></div><div class="px num"><b>¥7,101</b><span class="ch dn">-0.17%</span></div></li>
+      <li><div><b>バイオテックETF</b> <span class="cd">XBI</span><p class="small">バイオへの資金移動の受け皿</p></div><div class="px num"><b>$152.63</b><span class="ch dn">-1.35%</span></div></li>
+    </ul>
+  </div>
+
+  <div class="card" id="g-cons">
+    <h2><span class="t">小売・外食・消費</span><span class="m">6件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:4"></i><i class="dn" style="flex-grow:2"></i></div>
+    <p class="small">上昇4・下落2</p>
+    <ul class="wl">
+      <li><div><b>丸千代山岡家</b> <span class="cd">3399</span><a class="kt" href="https://kabutan.jp/stock/?code=3399" target="_blank" rel="noopener" aria-label="丸千代山岡家を株探で開く">株探</a><div class="bds"><span class="bd wait">押し目監視</span><span class="bd wait">決算通過待ち</span></div><p class="small">ラーメン山岡家</p></div><div class="px num"><b>¥4,665</b><span class="ch up">+1.97%</span></div></li>
+      <li><div><b>良品計画</b> <span class="cd">7453</span><a class="kt" href="https://kabutan.jp/stock/?code=7453" target="_blank" rel="noopener" aria-label="良品計画を株探で開く">株探</a><div class="bds"><span class="bd wait">押し目監視</span></div><p class="small">11/5の高値から調整。要因は業績悪化ではない</p></div><div class="px num"><b>¥4,680</b><span class="ch up">+1.45%</span></div></li>
+      <li><div><b>イオン</b> <span class="cd">8267</span><a class="kt" href="https://kabutan.jp/stock/?code=8267" target="_blank" rel="noopener" aria-label="イオンを株探で開く">株探</a><p class="small">食料品減税の連想。割安株枠</p></div><div class="px num"><b>¥1,184</b><span class="ch up">+0.51%</span></div></li>
+      <li><div><b>アシックス</b> <span class="cd">7936</span><a class="kt" href="https://kabutan.jp/stock/?code=7936" target="_blank" rel="noopener" aria-label="アシックスを株探で開く">株探</a><p class="small">逆張り枠</p></div><div class="px num"><b>¥3,920</b><span class="ch up">+0.05%</span></div></li>
+      <li><div><b>物語コーポレーション</b> <span class="cd">3097</span><a class="kt" href="https://kabutan.jp/stock/?code=3097" target="_blank" rel="noopener" aria-label="物語コーポレーションを株探で開く">株探</a><div class="bds"><span class="bd wait">押し目監視</span></div><p class="small">焼肉きんぐ・丸源ラーメン</p></div><div class="px num"><b>¥5,160</b><span class="ch dn">-0.19%</span></div></li>
+      <li><div><b>トライアルHD</b> <span class="cd">141A</span><a class="kt" href="https://kabutan.jp/stock/?code=141A" target="_blank" rel="noopener" aria-label="トライアルHDを株探で開く">株探</a><p class="small">食料品減税の連想</p></div><div class="px num"><b>¥3,690</b><span class="ch dn">-1.47%</span></div></li>
+    </ul>
+  </div>
+
+  <div class="card" id="g-fin">
+    <h2><span class="t">金融・商社</span><span class="m">3件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:2"></i><i class="fl" style="flex-grow:1"></i></div>
+    <p class="small">上昇2・下落0・変わらず1</p>
+    <ul class="wl">
+      <li><div><b>三菱商事</b> <span class="cd">8058</span><a class="kt" href="https://kabutan.jp/stock/?code=8058" target="_blank" rel="noopener" aria-label="三菱商事を株探で開く">株探</a><p class="small">割安株の代表候補</p></div><div class="px num"><b>¥5,283</b><span class="ch up">+1.75%</span></div></li>
+      <li><div><b>双日</b> <span class="cd">2768</span><a class="kt" href="https://kabutan.jp/stock/?code=2768" target="_blank" rel="noopener" aria-label="双日を株探で開く">株探</a><div class="bds"><span class="bd zone">ゾーン ¥4,946〜5,274</span></div><p class="small">25日線〜75日線の押し目。ゾーンまで-2.0%</p></div><div class="px num"><b>¥5,381</b><span class="ch up">+0.98%</span></div></li>
+      <li><div><b>三菱UFJ</b> <span class="cd">8306</span><a class="kt" href="https://kabutan.jp/stock/?code=8306" target="_blank" rel="noopener" aria-label="三菱UFJを株探で開く">株探</a><p class="small">金利上昇局面のヘッジ候補</p></div><div class="px num"><b>¥3,100</b><span class="ch fl">0.00%</span></div></li>
+    </ul>
+  </div>
+
+  <div class="card" id="g-etc">
+    <h2><span class="t">その他</span><span class="m">4件</span></h2>
+    <div class="ud" aria-hidden="true"><i class="up" style="flex-grow:4"></i></div>
+    <p class="small">上昇4・下落0</p>
+    <ul class="wl">
+      <li><div><b>IonQ</b> <span class="cd">IONQ</span><div class="bds"><span class="bd chk">保有は要確認</span></div><p class="small">11/17のメモは30株保有だが、保有タブの13銘柄にない</p></div><div class="px num"><b>$33.92</b><span class="ch up">+5.83%</span></div></li>
+      <li><div><b>PagerDuty</b> <span class="cd">PD</span><div class="bds"><span class="bd have">保有</span></div><p class="small">インシデント管理・継続課金</p></div><div class="px num"><b>$17.48</b><span class="ch up">+1.45%</span></div></li>
+      <li><div><b>ノムラシステム</b> <span class="cd">3940</span><a class="kt" href="https://kabutan.jp/stock/?code=3940" target="_blank" rel="noopener" aria-label="ノムラシステムコーポレーションを株探で開く">株探</a><p class="small">SAPの2027年問題。割安株枠</p></div><div class="px num"><b>¥123</b><span class="ch up">+0.82%</span></div></li>
+      <li><div><b>ティアフォー</b> <span class="cd">593A</span><a class="kt" href="https://kabutan.jp/stock/?code=593A" target="_blank" rel="noopener" aria-label="ティアフォーを株探で開く">株探</a><p class="small">自動運転OS「Autoware」</p></div><div class="px num"><b>¥1,870</b><span class="ch up">+0.81%</span></div></li>
+    </ul>
+  </div>
+
+  <p class="note">分類は、メモの内容をもとにこのページで付けたもの。各テーマの中は前日比の高い順です。「ゾーンあり」は、元データのメモが途中で切れていて、価格を最後まで読めない銘柄です。本命のゾーンは本命タブにあります。</p>
+</section>
+
+<!-- ================= セクター ================= -->
+<section id="sector" aria-label="セクター" hidden>
+  <div class="hero">
+    <h1>強いのはゲーム・エンタメと自動車</h1>
+    <p>12/30は10セクターのうち7つが上昇、3つが下落。重工業・防衛、半導体・電機、銀行・金融が弱めです。</p>
+  </div>
+
+  <div class="card hill tm" id="theme-map">
+    <h2><span class="t">テーマ地図</span><span class="m">14テーマ</span></h2>
+    <svg viewBox="0 0 320 224" role="img" aria-label="テーマ地図。山型の曲線の左から、過去の山（個別テーマは未取得）、今の5テーマ、次の7テーマ、早すぎの2テーマ。今と次の境目が投資判断の主戦場">
+      <defs>
+        <linearGradient id="tmHill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#b4bac6"/><stop offset=".12" stop-color="#c9bdb2"/><stop offset=".32" stop-color="#f5a55a"/><stop offset=".48" stop-color="#d9c27a"/><stop offset=".66" stop-color="#7fcb97"/><stop offset=".84" stop-color="#8cc4c4"/><stop offset="1" stop-color="#8fb6f5"/></linearGradient>
+        <linearGradient id="tmFront" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4450c4" stop-opacity="0"/><stop offset=".5" stop-color="#4450c4" stop-opacity=".34"/><stop offset="1" stop-color="#4450c4" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect x="0" y="40" width="49" height="146" rx="6" fill="#eceef2"/><rect x="51" y="40" width="102" height="146" rx="6" fill="#fdeedd"/><rect x="155" y="40" width="116" height="146" rx="6" fill="#e4f5e9"/><rect x="273" y="40" width="47" height="146" rx="6" fill="#e6f0fd"/>
+      <path d="M0 170C8.300 165.900 16.700 159.700 25 150.600C33.300 141.500 41.700 129.400 50 116.300C58.300 103.200 66.700 89.300 75 78.900C83.300 68.500 91.700 62 100 62C108.300 62 116.700 63.800 125 67C133.300 70.200 141.700 75 150 80.700C161.700 88.700 173.300 98.600 185 108.400C196.700 118.200 208.300 128 220 136.400C231.700 144.800 243.300 152 255 157.600C266.700 163.200 278.300 167.300 290 170.300C300 172.900 310 174.700 320 175.900V186H0Z" fill="url(#tmHill)"/>
+      <rect x="104" y="36" width="100" height="150" fill="url(#tmFront)"/>
+      <path d="M154 34V186" fill="none" stroke="#232a63" stroke-width="2.500" stroke-dasharray="5 4"/>
+      <path d="M100 4H208A6 6 0 0 1 214 10V22A6 6 0 0 1 208 28H161L154 37L147 28H100A6 6 0 0 1 94 22V10A6 6 0 0 1 100 4Z" fill="#232a63"/>
+      <text class="w" x="154" y="21" font-size="13" font-weight="800" text-anchor="middle">投資判断の主戦場</text>
+      <g font-size="12" font-weight="700" text-anchor="middle"><text x="25" y="98">個別は</text><text x="25" y="113">未取得</text></g>
+      <g stroke="#fff" stroke-width="1">
+        <g fill="#c2410c"><circle cx="62" cy="97.400" r="8"/><circle cx="82" cy="71.100" r="8"/><circle cx="102" cy="62" r="8"/><circle cx="122" cy="65.900" r="8"/><circle cx="142" cy="75.600" r="8"/></g>
+        <g fill="#15803d"><circle cx="167" cy="93.500" r="8"/><circle cx="182.300" cy="106.200" r="8"/><circle cx="197.700" cy="119" r="8"/><circle cx="213" cy="131.200" r="8"/><circle cx="228.300" cy="142.200" r="8"/><circle cx="243.700" cy="151.700" r="8"/><circle cx="259" cy="159.500" r="8"/></g>
+        <g fill="#2563eb"><circle cx="286" cy="169.200" r="8"/><circle cx="307" cy="173.900" r="8"/></g>
+      </g>
+      <g font-size="11" font-weight="800" text-anchor="middle">
+        <text class="w" x="62" y="101.400">1</text><text class="w" x="82" y="75.100">2</text><text class="w" x="102" y="66">3</text><text class="w" x="122" y="69.900">4</text><text class="w" x="142" y="79.600">5</text>
+        <text class="w" x="167" y="97.500">6</text><text class="w" x="182.300" y="110.200">7</text><text class="w" x="197.700" y="123">8</text><text class="w" x="213" y="135.200">9</text><text class="w" x="228.300" y="146.200">10</text><text class="w" x="243.700" y="155.700">11</text><text class="w" x="259" y="163.500">12</text>
+        <text class="w" x="286" y="173.200">13</text><text class="w" x="307" y="177.900">14</text>
+      </g>
+      <g font-weight="800" text-anchor="middle"><text x="25" y="203" font-size="12">過去の山</text><text x="102" y="204" font-size="15">今</text><text x="213" y="204" font-size="15">次</text><text x="296" y="203" font-size="12">早すぎ</text></g>
+      <g font-size="12" text-anchor="middle"><text x="25" y="219">過ぎた</text><text x="102" y="219">資金が入っている</text><text x="213" y="219">これから来る候補</text><text x="296" y="219">まだ先</text></g>
+    </svg>
+    <p class="tm-ax"><span>← 成熟が進んでいる</span><span>まだ若い →</span></p>
+    <p class="small" style="margin-top:8px">丸の番号は下のカードと同じです。意味があるのは4つの段階だけで、同じ段階の中の並び順と高さに意味はありません。土曜タブの成熟度の図とは左右が逆で、こちらは左ほど成熟しています。</p>
+
+    <div class="stg pa">
+      <h3>過去の山<span>終わった・過ぎた</span></h3>
+      <p class="small"><span class="na">個別テーマ 未取得</span> 分類の枠だけを示しています。</p>
+    </div>
+
+    <div class="front">
+      <div class="stg nw">
+        <h3>今<span>資金が入っている</span><span class="c">5テーマ</span></h3>
+        <ul class="tcs">
+          <li class="wide"><div class="nm"><i>1</i><span>セキュリティ</span></div><div class="bds"><span class="bd no">過熱気味</span><span class="bd wait">押し目待ち</span></div><p class="small">25日線からの乖離が+25%を超える銘柄が多数</p></li>
+          <li><div class="nm"><i>2</i><span>防衛</span></div><div class="bds"><span class="bd zone">75日線を回復済み</span></div><p class="small">三菱重工・川崎重工・TDK</p></li>
+          <li><div class="nm"><i>3</i><span>海運</span></div><span class="ch up num">+9.17%</span><p class="small">12/28〜30。川崎汽船など</p></li>
+          <li><div class="nm"><i>4</i><span>レアアース・重要鉱物</span></div><span class="ch up num">+11.01%</span><p class="small">12/28〜30</p></li>
+          <li><div class="nm"><i>5</i><span>AIインフラ・電線</span></div><span class="ch up num">+6.12%</span><p class="small">12/28〜30。フジクラなど</p></li>
+        </ul>
+      </div>
+      <div class="fr-h">
+        <b>ここが投資判断の主戦場</b>
+        <div><span><b>↑ 今</b>過熱していないか。押し目を待てるか</span><span><b>↓ 次</b>業績への寄与が見えるか。先に入るか</span></div>
+      </div>
+      <div class="stg nx">
+        <h3>次<span>これから来る候補</span><span class="c">7テーマ</span></h3>
+        <ul class="tcs">
+          <li class="wide"><div class="nm"><i>6</i><span>PQC・耐量子暗号</span></div><div class="bds"><span class="bd no">急騰</span><span class="bd wait">押し目本命</span><span class="bd chk">業績寄与は未開示</span></div><span class="ch up num">+61.05%</span><p class="small">12/28〜30</p></li>
+          <li><div class="nm"><i>7</i><span>GX・電力</span></div><span class="na">状態メモなし</span></li>
+          <li><div class="nm"><i>8</i><span>SAP 2027</span></div><p class="small">2027年の保守終了による強制移行</p></li>
+          <li><div class="nm"><i>9</i><span>OTセキュリティ</span></div><span class="na">状態メモなし</span></li>
+          <li><div class="nm"><i>10</i><span>AIエージェント・アイデンティティ</span></div><span class="na">状態メモなし</span></li>
+          <li><div class="nm"><i>11</i><span>CWレーザー</span></div><p class="small">光ファイバー利益が本筋</p></li>
+          <li><div class="nm"><i>12</i><span>フィジカルAI</span></div><span class="ch up num">+3.85%</span><p class="small">12/28〜30</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stg ea">
+      <h3>早すぎ<span>まだ先</span><span class="c">2テーマ</span></h3>
+      <ul class="tcs">
+        <li class="wide"><div class="nm"><i>13</i><span>量子コンピュータ本体</span></div><div class="bds"><span class="bd chk">10年超（Gartner）</span></div><p class="small">日本の上場銘柄で、売上の過半を占めるという開示はなし</p></li>
+        <li class="wide"><div class="nm"><i>14</i><span>AIガバナンス</span></div><span class="na">状態メモなし</span></li>
+      </ul>
+    </div>
+
+    <p class="note">段階は弐億貯男さんの48テーマ分類と、12/31時点のテーマの状態をもとにしています。ここに載せたのは、手元のデータで名前が分かる14テーマです。騰落率は、データのある5テーマだけに付けました。主戦場の2つの問いは<span class="an">【案】</span>です。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="t">資金の向き</span></h2>
+    <div class="dir">
+      <div class="in"><p>↑ 買われた上位3</p><span><b>ゲーム・エンタメ</b><em class="num">+1.91%</em></span><span><b>自動車</b><em class="num">+1.77%</em></span><span><b>通信</b><em class="num">+1.60%</em></span></div>
+      <div class="ot"><p>↓ 売られた3</p><span><b>重工業・防衛</b><em class="num">-0.45%</em></span><span><b>半導体・電機</b><em class="num">-0.37%</em></span><span><b>銀行・金融</b><em class="num">-0.10%</em></span></div>
+    </div>
+    <p class="small" style="margin-top:8px">代表3銘柄の株価の動きから見た目安です。売買代金や資金の流入額は <span class="na">未取得</span></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="t">セクター平均騰落率</span><span class="m">強い順</span></h2>
+    <div class="sb num">
+      <a href="#s1"><span>ゲーム・エンタメ</span><span class="tr"><i class="up" style="left:20%;width:76.4%"></i></span><b>+1.91%</b></a>
+      <a href="#s2"><span>自動車</span><span class="tr"><i class="up" style="left:20%;width:70.8%"></i></span><b>+1.77%</b></a>
+      <a href="#s3"><span>通信</span><span class="tr"><i class="up" style="left:20%;width:64%"></i></span><b>+1.60%</b></a>
+      <a href="#s4"><span>商社</span><span class="tr"><i class="up" style="left:20%;width:60.8%"></i></span><b>+1.52%</b></a>
+      <a href="#s5"><span>鉄道</span><span class="tr"><i class="up" style="left:20%;width:46.8%"></i></span><b>+1.17%</b></a>
+      <a href="#s6"><span>医薬品</span><span class="tr"><i class="up" style="left:20%;width:36.4%"></i></span><b>+0.91%</b></a>
+      <a href="#s7"><span>小売・消費</span><span class="tr"><i class="up" style="left:20%;width:32.4%"></i></span><b>+0.81%</b></a>
+      <a href="#s8"><span>銀行・金融</span><span class="tr"><i class="dn" style="left:16%;width:4%"></i></span><b>-0.10%</b></a>
+      <a href="#s9"><span>半導体・電機</span><span class="tr"><i class="dn" style="left:5.2%;width:14.8%"></i></span><b>-0.37%</b></a>
+      <a href="#s10"><span>重工業・防衛</span><span class="tr"><i class="dn" style="left:2%;width:18%"></i></span><b>-0.45%</b></a>
+      <div class="ax" aria-hidden="true"><span></span><span class="tk"><i style="left:20%">0%</i><i style="left:60%">+1%</i><i style="left:100%">+2%</i></span><span></span></div>
+    </div>
+    <p class="note"><b>各セクターの代表3銘柄を単純平均した値です。</b>業種別指数ではないので、1銘柄の動きで大きく変わります。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="t">代表3銘柄</span><span class="m">強い順</span></h2>
+    <div class="sec" id="s1">
+      <h3><span>1　ゲーム・エンタメ</span><span class="ch up num">平均 +1.91%</span></h3>
+      <ul>
+        <li><b>サンリオ</b><span class="num">¥973.8</span><span class="ch up num">+2.06%</span><a class="kt" href="https://kabutan.jp/stock/?code=8136" target="_blank" rel="noopener" aria-label="サンリオを株探で開く">株探</a></li>
+        <li><b>バンダイナムコ</b><span class="num">¥7,293</span><span class="ch up num">+2.01%</span></li>
+        <li><b>任天堂</b><span class="num">¥9,707</span><span class="ch up num">+1.67%</span></li>
+      </ul>
+    </div>
+    <div class="sec" id="s2">
+      <h3><span>2　自動車</span><span class="ch up num">平均 +1.77%</span></h3>
+      <ul>
+        <li><b>トヨタ</b><span class="num">¥3,627</span><span class="ch up num">+2.05%</span></li>
+        <li><b>ホンダ</b><span class="num">¥1,928</span><span class="ch up num">+1.93%</span></li>
+        <li><b>デンソー</b><span class="num">¥2,115.5</span><span class="ch up num">+1.32%</span></li>
+      </ul>
+    </div>
+    <div class="sec" id="s3">
+      <h3><span>3　通信</span><span class="ch up num">平均 +1.60%</span></h3>
+      <ul>
+        <li><b>NTT</b><span class="num">¥187.5</span><span class="ch up num">+2.80%</span></li>
+        <li><b>KDDI</b><span class="num">¥2,940</span><span class="ch up num">+1.78%</span></li>
+        <li><b>ソフトバンクG</b><span class="num">¥4,387</span><span class="ch up num">+0.23%</span></li>
+      </ul>
+    </div>
+    <div class="sec" id="s4">
+      <h3><span>4　商社</span><span class="ch up num">平均 +1.52%</span></h3>
+      <ul>
+        <li><b>三井物産</b><span class="num">¥4,966</span><span class="ch up num">+1.87%</span></li>
+        <li><b>三菱商事</b><span class="num">¥5,283</span><span class="ch up num">+1.75%</span><a class="kt" href="https://kabutan.jp/stock/?code=8058" target="_blank" rel="noopener" aria-label="三菱商事を株探で開く">株探</a></li>
+        <li><b>伊藤忠商事</b><span class="num">¥2,393</span><span class="ch up num">+0.95%</span></li>
+      </ul>
+    </div>
+    <div class="sec" id="s5">
+      <h3><span>5　鉄道</span><span class="ch up num">平均 +1.17%</span></h3>
+      <ul>
+        <li><b>JR東日本</b><span class="num">¥4,111</span><span class="ch up num">+1.26%</span></li>
+        <li><b>JR西日本</b><span class="num">¥3,389</span><span class="ch up num">+1.22%</span></li>
+        <li><b>JR東海</b><span class="num">¥4,485</span><span class="ch up num">+1.04%</span></li>
+      </ul>
+    </div>
+    <div class="sec" id="s6">
+      <h3><span>6　医薬品</span><span class="ch up num">平均 +0.91%</span></h3>
+      <ul>
+        <li><b>第一三共</b><span class="num">¥3,067</span><span class="ch up num">+1.72%</span></li>
+        <li><b>武田薬品</b><span class="num">¥7,078</span><span class="ch up num">+1.17%</span><a class="kt" href="https://kabutan.jp/stock/?code=4502" target="_blank" rel="noopener" aria-label="武田薬品を株探で開く">株探</a></li>
+        <li><b>中外製薬</b><span class="num">¥7,101</span><span class="ch dn num">-0.17%</span><a class="kt" href="https://kabutan.jp/stock/?code=4519" target="_blank" rel="noopener" aria-label="中外製薬を株探で開く">株探</a></li>
+      </ul>
+    </div>
+    <div class="sec" id="s7">
+      <h3><span>7　小売・消費</span><span class="ch up num">平均 +0.81%</span></h3>
+      <ul>
+        <li><b>セブン&amp;アイ</b><span class="num">¥2,314.5</span><span class="ch up num">+1.40%</span></li>
+        <li><b>ファーストリテイリング</b><span class="num">¥76,500</span><span class="ch up num">+0.51%</span></li>
+        <li><b>イオン</b><span class="num">¥1,184</span><span class="ch up num">+0.51%</span><a class="kt" href="https://kabutan.jp/stock/?code=8267" target="_blank" rel="noopener" aria-label="イオンを株探で開く">株探</a></li>
+      </ul>
+    </div>
+    <div class="sec" id="s8">
+      <h3><span>8　銀行・金融</span><span class="ch dn num">平均 -0.10%</span></h3>
+      <ul>
+        <li><b>三井住友FG</b><span class="num">¥2,999</span><span class="ch up num">+0.02%</span></li>
+        <li><b>三菱UFJ</b><span class="num">¥3,100</span><span class="ch fl num">0.00%</span><a class="kt" href="https://kabutan.jp/stock/?code=8306" target="_blank" rel="noopener" aria-label="三菱UFJを株探で開く">株探</a></li>
+        <li><b>みずほFG</b><span class="num">¥7,630</span><span class="ch dn num">-0.33%</span></li>
+      </ul>
+    </div>
+    <div class="sec" id="s9">
+      <h3><span>9　半導体・電機</span><span class="ch dn num">平均 -0.37%</span></h3>
+      <ul>
+        <li><b>ソニーG</b><span class="num">¥4,284</span><span class="ch up num">+0.54%</span><a class="kt" href="https://kabutan.jp/stock/?code=6758" target="_blank" rel="noopener" aria-label="ソニーGを株探で開く">株探</a></li>
+        <li><b>村田製作所</b><span class="num">¥5,291</span><span class="ch dn num">-0.62%</span></li>
+        <li><b>東京エレクトロン</b><span class="num">¥8,136</span><span class="ch dn num">-1.02%</span><a class="kt" href="https://kabutan.jp/stock/?code=8035" target="_blank" rel="noopener" aria-label="東京エレクトロンを株探で開く">株探</a></li>
+      </ul>
+    </div>
+    <div class="sec" id="s10">
+      <h3><span>10　重工業・防衛</span><span class="ch dn num">平均 -0.45%</span></h3>
+      <ul>
+        <li><b>川崎重工業</b><span class="num">¥2,047</span><span class="ch dn num">-0.15%</span><a class="kt" href="https://kabutan.jp/stock/?code=7012" target="_blank" rel="noopener" aria-label="川崎重工業を株探で開く">株探</a></li>
+        <li><b>三菱重工業</b><span class="num">¥3,541</span><span class="ch dn num">-0.59%</span><a class="kt" href="https://kabutan.jp/stock/?code=7011" target="_blank" rel="noopener" aria-label="三菱重工業を株探で開く">株探</a></li>
+        <li><b>IHI</b><span class="num">¥2,856.5</span><span class="ch dn num">-0.63%</span><a class="kt" href="https://kabutan.jp/stock/?code=7013" target="_blank" rel="noopener" aria-label="IHIを株探で開く">株探</a></li>
+      </ul>
+    </div>
+    <p class="small" style="margin-top:12px">株探リンクは、証券コードを手元のデータで確認できた11銘柄だけに付けています。</p>
+  </div>
+</section>
+
 <!-- ================= ルール・反省 ================= -->
 <section id="rules" aria-label="ルール・反省" hidden>
   <div class="hero">
@@ -658,7 +1109,9 @@ details[open] summary::after{content:"閉じる"}
     <button type="button" class="tab s" data-tab="sat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg>土曜</button>
     <button type="button" class="tab" data-tab="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg>保有</button>
     <button type="button" class="tab" data-tab="aim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg>本命</button>
-    <button type="button" class="tab" data-tab="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8.500 9l1.500 1.500L12.500 8M8.500 15l1.500 1.500 2.500-2.500M15 10h1.500M15 16h1.500"/></svg>ルール・反省</button>
+    <button type="button" class="tab" data-tab="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg>ウォッチ</button>
+    <button type="button" class="tab" data-tab="sector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M4 7h15M4 12h10M4 17h6"/></svg>セクター</button>
+    <button type="button" class="tab" data-tab="rules" aria-label="ルール・反省"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8.500 9l1.500 1.500L12.500 8M8.500 15l1.500 1.500 2.500-2.500M15 10h1.500M15 16h1.500"/></svg>ルール</button>
   </div>
 </nav>
 
