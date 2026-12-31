@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C案試作：買い場ランプ（2026-12-31）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; margin: 0; background: #f3f5f9; color: #1f2430; line-height: 1.55; -webkit-text-size-adjust: 100%; overflow-wrap: anywhere; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px 14px calc(88px + env(safe-area-inset-bottom)); }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p, ul { margin: 0; }
+
+  /* 冒頭 */
+  .head { margin-bottom: 14px; }
+  .head h1 { font-size: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .trial { background: #1e3a8a; color: #fff; border-radius: 6px; padding: 1px 9px; font-size: 14px; }
+  .concept { font-size: 13.5px; margin-top: 6px; }
+  .small { font-size: 12px; color: #5b6472; }
+
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 1px 6px rgba(31,36,48,.07); padding: 16px; margin-bottom: 14px; }
+  h2 { font-size: 15px; margin-bottom: 10px; }
+  .group { margin: 20px 2px 8px; }
+  .plus { color: #15803d; font-weight: 700; }
+  .minus { color: #dc2626; font-weight: 700; }
+  .none { color: #5b6472; font-weight: 600; }
+  .note { background: #f3f5f9; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #3f4a5a; margin-top: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .row > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* 株探リンク（::before でタップ範囲だけ広げる） */
+  .kt { position: relative; display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid #b9cbf5; border-radius: 6px; background: #f5f8ff; color: #1d4ed8; font-size: 11px; font-weight: 700; line-height: 1.6; text-decoration: none; vertical-align: middle; }
+  .kt::after { content: "↗"; margin-left: 2px; }
+  .kt::before { content: ""; position: absolute; inset: -9px -6px; }
+
+  /* 折りたたみ */
+  summary { cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+  summary::-webkit-details-marker { display: none; }
+  .open { display: block; margin-top: 10px; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+  .open::after { content: " ▼"; font-size: 10px; }
+  details[open] > summary .open::after { content: " ▲"; }
+  summary:focus-visible, .tab:focus-visible, .jump:focus-visible, .kt:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; border-radius: 6px; }
+
+  /* トップ */
+  .step { display: inline-block; min-width: 1.7em; margin-right: 7px; border-radius: 6px; background: #1f2430; color: #fff; text-align: center; font-size: 13px; }
+  .calm { font-size: 24px; font-weight: 800; color: #15803d; line-height: 1.35; }
+  .next { margin-top: 8px; font-size: 14.5px; }
+  .when { display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 6px; background: #fef3c7; color: #92400e; font-size: 13px; font-weight: 700; }
+  .todo { padding: 10px 0; border-top: 1px solid #eceef2; font-size: 14px; }
+  .todo:first-of-type { margin-top: 10px; }
+  .todo:last-child { padding-bottom: 0; }
+  .jump { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .big { font-size: 20px; font-weight: 800; }
+  .alarm { background: #fdecec; border-left: 5px solid #dc2626; border-radius: 10px; padding: 11px 12px; }
+  .alarm b { font-size: 16px; }
+  .close { padding: 11px 12px 0 17px; font-size: 14px; }
+
+  /* ランプ：色だけに頼らず、記号と文字でも状態を示す */
+  .lamps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+  .lamp { padding: 7px 2px 5px; border-radius: 10px; background: #f3f5f9; text-align: center; font-size: 12px; line-height: 1.4; color: #3f4a5a; }
+  .lamp i { display: block; width: 1.75em; height: 1.75em; margin: 0 auto 4px; border-radius: 50%; border: 2px solid #8a94a5; background: #fff; font-style: normal; font-size: 13px; font-weight: 800; line-height: 1.5; color: #5b6472; }
+  .lamp b { display: block; color: #1f2430; }
+  .lamp.on { background: #dcf5e4; color: #166534; }
+  .lamp.on i { background: #16a34a; border-color: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,.2); }
+  .lamp.un i { border-style: dashed; }
+
+  /* 価格軸：右端の●が現在値。全銘柄で同じ目盛りなので、長さで比べられる */
+  .axis { position: relative; height: 26px; margin-top: 14px; }
+  .axis::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: #c3cad6; }
+  .axis i { position: absolute; top: 8px; height: 10px; border-left: 1px solid #aab2c0; }
+  .axis .z { top: 3px; height: 20px; border: 0; border-radius: 4px; background: #3b82f6; }
+  .axis .now { left: 94%; top: 5px; width: 16px; height: 16px; margin-left: -8px; border: 2px solid #fff; border-radius: 50%; background: #1f2430; }
+  .x10 { left: 70.5%; } .x20 { left: 47%; } .x30 { left: 23.5%; }
+  .scale { position: relative; height: 17px; font-size: 11px; color: #5b6472; }
+  .scale span { position: absolute; transform: translateX(-50%); }
+  .scale .x0 { left: 94%; }
+  .zone-text { margin-top: 10px; font-size: 13px; }
+  .zone-text::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: 6px; border-radius: 3px; background: #3b82f6; vertical-align: -1px; }
+  .zone-none { margin-top: 12px; padding: 9px 12px; border: 1px dashed #aab2c0; border-radius: 10px; font-size: 13px; color: #3f4a5a; }
+
+  /* 日足（座標は終値そのもの） */
+  .chart { margin-top: 14px; padding-top: 14px; border-top: 1px solid #eceef2; }
+  .chart svg { display: block; width: 100%; height: 150px; margin: 10px 0; overflow: visible; }
+  .chart polyline, .chart .dot { fill: none; stroke: #1f2430; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .chart .dot { stroke-width: 9; }
+  .chart rect { fill: #3b82f6; fill-opacity: .28; }
+  .blank { padding: 26px 12px; border: 1px dashed #aab2c0; border-radius: 10px; text-align: center; font-size: 13px; color: #5b6472; }
+  .facts { list-style: none; margin-top: 10px; padding: 0; font-size: 13px; }
+  .facts li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #eceef2; }
+  .facts li > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .brake { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 10px 14px; margin-bottom: 14px; border: 1px dashed #8a94a5; border-radius: 10px; background: #fff; font-size: 13px; }
+  .conds { list-style: none; margin-top: 10px; padding: 0; font-size: 13px; }
+  .conds li { padding: 7px 0; border-top: 1px solid #eceef2; }
+  .sample { border: 2px dashed #b45309; }
+  .sample-tag { display: inline-block; border-radius: 6px; background: #b45309; color: #fff; font-size: 12px; font-weight: 700; padding: 1px 9px; }
+  .sample .z { background: #3b82f6; }
+  .sample .mark { top: 0; height: 26px; border-left: 2px dashed #7c3aed; }
+  .sample .mark.res { border-left: 2px solid #b45309; }
+  .buy { background: #16a34a; color: #fff; border-radius: 8px; padding: 2px 12px; font-size: 16px; font-weight: 800; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; color: #3f4a5a; }
+  .pick { padding: 10px 0; border-top: 1px solid #eceef2; font-size: 14px; }
+  .up { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; background: #ede9fe; color: #5b21b6; font-size: 12px; font-weight: 700; }
+
+  /* 保有 */
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi { font-size: 23px; font-weight: 800; line-height: 1.35; }
+  .kpi small { font-size: 14px; }
+  .h { padding: 11px 0; border-top: 1px solid #eceef2; font-size: 14px; }
+  .h:first-child { border-top: 0; padding-top: 0; }
+  .h:last-child { padding-bottom: 0; }
+  .h .row b { font-size: 15px; }
+  .h .row + .row { margin-top: 3px; }
+  .stage { display: inline-block; padding: 0 8px; border: 1px dashed #8a94a5; border-radius: 999px; font-size: 11px; font-weight: 700; color: #5b6472; }
+  .stages { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .stages span { border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 700; }
+  .st-up { background: #dcf5e4; color: #166534; } .st-mid { background: #fef3c7; color: #92400e; } .st-down { background: #fde4e4; color: #b91c1c; }
+
+  /* ルール */
+  .rules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .rule { border-left: 5px solid #8a94a5; border-radius: 8px; background: #f3f5f9; padding: 9px 12px; font-size: 14px; }
+  .rule b { display: block; font-size: 15px; }
+  .r-buy { border-color: #1d4ed8; } .r-sell { border-color: #dc2626; } .r-heat { border-color: #b45309; } .r-goal { border-color: #15803d; background: #e9f7ee; }
+  .check { display: flex; gap: 11px; padding: 10px 0; border-top: 1px solid #eceef2; font-size: 14px; cursor: pointer; }
+  .check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #1d4ed8; }
+  .case { padding: 11px 0; border-top: 1px solid #eceef2; font-size: 14px; }
+  .case:last-child { padding-bottom: 0; }
+  .case summary { position: relative; padding-right: 22px; }
+  .case summary::after { content: "▼"; position: absolute; right: 0; top: 3px; font-size: 11px; color: #1d4ed8; }
+  .case[open] summary::after { content: "▲"; }
+  .who { display: block; font-size: 12.5px; color: #3f4a5a; margin-bottom: 2px; }
+  .who::before { content: ""; display: inline-block; width: .75em; height: .75em; margin-right: 6px; border-radius: 50%; background: var(--c); }
+  .k-loss { --c: #b91c1c; } .k-gain { --c: #15803d; } .k-miss { --c: #d97706; } .k-hold { --c: #1d4ed8; }
+  .case ul { margin-top: 8px; padding: 10px 12px 10px 28px; border-radius: 10px; background: #f3f5f9; font-size: 13.5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0 14px; margin-bottom: 8px; }
+
+  /* 下部タブバー（4等分。横スクロールなし） */
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-top: 1px solid #dde1e8; padding-bottom: env(safe-area-inset-bottom); }
+  .tabs-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 640px; margin: 0 auto; }
+  .tab { min-height: 58px; padding: 0 4px; border: 0; border-top: 3px solid transparent; background: none; color: #5b6472; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tab[aria-current] { color: #1d4ed8; border-top-color: #1d4ed8; background: #eef4ff; font-weight: 800; }
+</style>
+<noscript><style>[hidden] { display: block !important; } .tabs { display: none; }</style></noscript>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+  <h1><span class="trial">C案試作</span>買い場ランプ</h1>
+  <p class="concept">本命10銘柄を「4つのランプ＋1本の価格軸」で見せ、4つ全部ついたら買い場、つかなければ何もしない。</p>
+  <p class="small">2026-12-31時点／株価は12/30終値（米国は12/30現地終値）</p>
+</header>
+
+<main>
+<!-- ① トップ：3点だけ -->
+<section id="top">
+  <div class="card">
+    <h2><span class="step">1</span>今日やること</h2>
+    <div class="calm">今日は何もなし</div>
+    <div class="next"><span class="when">次 1/4</span><b>古河電工</b><a class="kt" href="https://kabutan.jp/stock/?code=5801" target="_blank" rel="noopener" aria-label="古河電工を株探で開く（外部サイト）">株探</a> の終値確認</div>
+    <details>
+      <summary><span class="open">詳細と残り3件</span></summary>
+      <div class="todo"><span class="when">1/4</span><b>古河電工</b>：条件を満たせば1/5から指値¥2,000×100（上限は上げない）</div>
+      <div class="todo"><span class="when">1/4</span><b>IHI</b><a class="kt" href="https://kabutan.jp/stock/?code=7013" target="_blank" rel="noopener" aria-label="IHIを株探で開く（外部サイト）">株探</a>：見送り決定済み、1/4以降に再判定</div>
+      <div class="todo"><span class="when">確認</span><b>SentinelOne</b>：20株@$39.10指値の約定確認</div>
+      <div class="todo"><span class="when">1/29</span><b>1489</b>（高配当ETF）<a class="kt" href="https://kabutan.jp/stock/?code=1489" target="_blank" rel="noopener" aria-label="1489を株探で開く（外部サイト）">株探</a>：売却予定日</div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>買い場に一番近い銘柄</h2>
+    <button type="button" class="jump" data-tab="buy">
+      <span class="row"><span class="big">YOU</span><span class="big">あと-5.6%</span></span>
+      <span class="lamps">
+        <span class="lamp un"><i>?</i><b>①流れ</b>未取得</span>
+        <span class="lamp"><i></i><b>②位置</b>消灯</span>
+        <span class="lamp un"><i>?</i><b>③過熱なし</b>未取得</span>
+        <span class="lamp un"><i>?</i><b>④反発</b>未取得</span>
+      </span>
+      <span class="open">4つ点灯した銘柄はなし。買い場タブで10銘柄を見る</span>
+    </button>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span>出口の注意</h2>
+    <div class="alarm row"><span><b>サンリオ</b><a class="kt" href="https://kabutan.jp/stock/?code=8136" target="_blank" rel="noopener" aria-label="サンリオを株探で開く（外部サイト）">株探</a><br><b class="minus">出口未設定</b></span><span><span class="small">含み損益</span><br><b class="minus">-19.5%</b></span></div>
+    <div class="close row"><span><span class="small">出口ラインに最接近</span><br><b>CSC</b><a class="kt" href="https://kabutan.jp/stock/?code=4493" target="_blank" rel="noopener" aria-label="CSCを株探で開く（外部サイト）">株探</a></span><span>¥2,417まで<br><b>-17.5%</b></span></div>
+  </div>
+</section>
+
+<!-- ② 保有 -->
+<section id="hold" hidden>
+  <div class="card">
+    <div class="kpis">
+      <div><div class="small">評価額</div><div class="kpi">約181.7<small>万円</small></div></div>
+      <div><div class="small">含み益</div><div class="kpi plus">+5.4<small>万円（+3.1%）</small></div></div>
+    </div>
+    <div class="small">※HENNGE・OKTA未反映</div>
+    <div class="note"><b>ステージ（30週線）は全銘柄 未取得</b><br>取得後は次の色チップで表示：
+      <div class="stages"><span class="st-up">上昇</span><span class="st-mid">移行中</span><span class="st-down">下降</span></div>
+    </div>
+  </div>
+
+  <h2 class="group">出口未設定（1件）</h2>
+  <div class="card">
+    <div class="h">
+      <div class="row"><span><b>サンリオ</b><a class="kt" href="https://kabutan.jp/stock/?code=8136" target="_blank" rel="noopener" aria-label="サンリオを株探で開く（外部サイト）">株探</a></span><b class="minus">-19.5%</b></div>
+      <div class="row"><span class="small">100株・¥973.8（NISA）</span><b class="minus">出口未設定</b></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+  </div>
+
+  <h2 class="group">出口ラインあり（近い順・8件）</h2>
+  <div class="card">
+    <div class="h">
+      <div class="row"><span><b>CSC</b><a class="kt" href="https://kabutan.jp/stock/?code=4493" target="_blank" rel="noopener" aria-label="CSCを株探で開く（外部サイト）">株探</a></span><b class="plus">+3.0%</b></div>
+      <div class="row"><span class="small">100株・¥2,929</span><span>¥2,417まで -17.5%</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><span><b>ヤマダHD</b><a class="kt" href="https://kabutan.jp/stock/?code=9831" target="_blank" rel="noopener" aria-label="ヤマダHDを株探で開く（外部サイト）">株探</a></span><b class="plus">+3.6%</b></div>
+      <div class="row"><span class="small">200株・¥860</span><span>¥705.5まで -18.0%</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><b>PD</b><b class="minus">-0.1%</b></div>
+      <div class="row"><span class="small">50株・$17.48</span><span>$14.00まで -19.9%</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><b>OKTA</b><span class="none">含み損益 未取得</span></div>
+      <div class="row"><span class="small">5株・買値$261.06（例外）・終値未確認</span><span>$208.85まで -20.0%</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><span><b>セキュアヴェイル</b><a class="kt" href="https://kabutan.jp/stock/?code=3042" target="_blank" rel="noopener" aria-label="セキュアヴェイルを株探で開く（外部サイト）">株探</a></span><b class="plus">+5.6%</b></div>
+      <div class="row"><span class="small">200株・¥1,025（例外保有）</span><span>¥777まで -24.2%</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><span><b>HENNGE</b><a class="kt" href="https://kabutan.jp/stock/?code=4475" target="_blank" rel="noopener" aria-label="HENNGEを株探で開く（外部サイト）">株探</a></span><b class="plus">+7.9%</b></div>
+      <div class="row"><span class="small">100株・¥4,120</span><span>¥3,056まで -25.8%</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><b>AKAM</b><b class="plus">+15.1%</b></div>
+      <div class="row"><span class="small">10株・$125.32</span><span>$92.52まで -26.2%</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><b>CRWD</b><b class="plus">+16.6%</b></div>
+      <div class="row"><span class="small">5株・$272.10</span><span>$198.36まで -27.1%</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+  </div>
+
+  <h2 class="group">出口ラインで見ないもの・記載なし（4件）</h2>
+  <div class="card">
+    <div class="h">
+      <div class="row"><span><b>1489 高配当ETF</b><a class="kt" href="https://kabutan.jp/stock/?code=1489" target="_blank" rel="noopener" aria-label="1489 高配当ETFを株探で開く（外部サイト）">株探</a></span><b class="plus">+7.2%</b></div>
+      <div class="row"><span class="small">92口・¥3,622</span><span>1/29売却</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><span><b>楽天</b><a class="kt" href="https://kabutan.jp/stock/?code=4755" target="_blank" rel="noopener" aria-label="楽天を株探で開く（外部サイト）">株探</a></span><b class="minus">-23.1%</b></div>
+      <div class="row"><span class="small">100株・¥600（優待例外）</span><span>対象外</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><span><b>ソニーG</b><a class="kt" href="https://kabutan.jp/stock/?code=6758" target="_blank" rel="noopener" aria-label="ソニーGを株探で開く（外部サイト）">株探</a></span><b class="plus">+11.9%</b></div>
+      <div class="row"><span class="small">10株・¥4,284</span><span>出口の記載なし</span></div>
+      <span class="stage">ステージ 未取得</span>
+    </div>
+    <div class="h">
+      <div class="row"><b>ゴールド投信</b><b class="minus">-23.4%</b></div>
+      <div class="row"><span class="small">約¥4.75万円</span><span>出口の記載なし</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 買い場 -->
+<section id="buy" hidden>
+  <div class="brake"><b>レジームブレーキ</b><span class="none">SOX 30週線：未取得</span></div>
+
+  <div class="card">
+    <h2>4つ点灯＝買い場：いまは0銘柄</h2>
+    <div class="key"><span><b>緑</b> 点灯</span><span><b>○</b> 消灯</span><span><b>?</b> 未取得（点灯扱いにしない）</span></div>
+    <details>
+      <summary><span class="open">ランプの条件と、全点灯の見本</span></summary>
+      <ul class="conds">
+        <li><b>①流れ</b>　株価が30週線より上、かつ30週線が下向きでない</li>
+        <li><b>②位置</b>　終値が設定ゾーンに入っている</li>
+        <li><b>③過熱なし</b>　MA25乖離が+40%未満</li>
+        <li><b>④反発</b>　終値が前日高値超え＋5日線回復</li>
+      </ul>
+      <div class="card sample">
+        <div class="row"><span class="sample-tag">サンプル（架空・実銘柄ではない）</span><span class="buy">買い場</span></div>
+        <div class="lamps">
+          <div class="lamp on"><i></i><b>①流れ</b>点灯</div>
+          <div class="lamp on"><i></i><b>②位置</b>点灯</div>
+          <div class="lamp on"><i></i><b>③過熱なし</b>点灯</div>
+          <div class="lamp on"><i></i><b>④反発</b>点灯</div>
+        </div>
+        <div class="axis" aria-hidden="true"><i class="z" style="left:86%;width:11%"></i><i class="mark" style="left:79%"></i><i class="mark" style="left:88%"></i><i class="mark res" style="left:99%"></i><i class="now"></i></div>
+        <div class="small">青帯＝ゾーン、紫の点線＝EMA20とAVWAP、茶の線＝抵抗線、●＝現在値。位置はすべて見本です。</div>
+      </div>
+      <div class="small">点灯は「検討を始める合図」。4条件を組み合わせた成績は検証していません。レジームブレーキの作動中は全カードを灰色にします。</div>
+    </details>
+  </div>
+
+  <h2 class="group">本命10銘柄（ゾーンに近い順）</h2>
+  <p class="small" style="margin:0 2px 10px">価格軸は全銘柄同じ目盛り。●が現在値、青帯がゾーン。カードをタップで日足。</p>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">YOU</b> $58.24</span><b>あと-5.6%</b></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp"><i></i><b>②位置</b>消灯</div>
+        <div class="lamp un"><i>?</i><b>③過熱なし</b>未取得</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="axis" aria-hidden="true"><i class="x30"></i><i class="x20"></i><i class="x10"></i><i class="z" style="left:72.9%;width:8%"></i><i class="now"></i></div>
+      <div class="scale" aria-hidden="true"><span class="x30">-30%</span><span class="x20">-20%</span><span class="x10">-10%</span><span class="x0">今</span></div>
+      <div class="zone-text">ゾーン $53〜55</div>
+    </summary>
+    <div class="chart">
+      <div class="blank">日足データ 未取得</div>
+      <ul class="facts"><li><span>MA25乖離</span><span class="none">未取得</span></li><li><span>支持/抵抗・EMA20・AVWAP</span><span class="none">未取得</span></li><li><span>ゾーン候補</span><span class="none">未取得</span></li></ul>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">野村総研</b><a class="kt" href="https://kabutan.jp/stock/?code=4307" target="_blank" rel="noopener" aria-label="野村総研を株探で開く（外部サイト）">株探</a> ¥7,753</span><b>あと-8.4%</b></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp"><i></i><b>②位置</b>消灯</div>
+        <div class="lamp on"><i></i><b>③過熱なし</b>点灯</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="axis" aria-hidden="true"><i class="x30"></i><i class="x20"></i><i class="x10"></i><i class="z" style="left:68.1%;width:6.1%"></i><i class="now"></i></div>
+      <div class="scale" aria-hidden="true"><span class="x30">-30%</span><span class="x20">-20%</span><span class="x10">-10%</span><span class="x0">今</span></div>
+      <div class="zone-text">ゾーン ¥6,900〜7,100</div>
+    </summary>
+    <div class="chart">
+      <div class="small">日足の終値（12/30まで）。青帯＝ゾーン</div>
+      <svg viewBox="0 -7753 66 2801" preserveAspectRatio="none" role="img" aria-label="野村総研の終値推移とゾーン帯"><g transform="scale(1 -1)"><rect x="0" y="6900" width="66" height="200"/><polyline points="0,5034 1,5089 2,5007 3,4971 4,4952 5,5011 6,5075 7,4973 8,5090 9,5189 10,5341 11,5613 12,5609 13,5613 14,5723 15,5953 16,5916 17,5946 18,5991 19,6195 20,6174 21,6286 22,6225 23,6137 24,5992 25,6232 26,6198 27,6063 28,6232 29,5803 30,6056 31,5943 32,5897 33,5857 34,6012 35,6126 36,6017 37,5836 38,6025 39,6080 40,6135 41,6532 42,6640 43,6691 44,6689 45,6846 46,6819 47,6950 48,7223 49,7449 50,7328 51,7484 52,7486 53,7191 54,7067 55,7099 56,7028 57,7170 58,7142 59,7430 60,7385 61,7306 62,7412 63,7633 64,7452 65,7565 66,7753"/><path class="dot" d="M66,7753h.001"/></g></svg>
+      <div class="row small"><span>始点 ¥5,034</span><span>12/30 ¥7,753</span></div>
+      <ul class="facts"><li><span>MA25乖離（終値から計算）</span><b>+7.5%</b></li><li><span>支持/抵抗・EMA20・AVWAP</span><span class="none">未取得</span></li><li><span>ゾーン候補</span><span class="none">未取得</span></li></ul>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">CIBR</b> $124.30</span><b>あと-13.1%</b></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp"><i></i><b>②位置</b>消灯</div>
+        <div class="lamp un"><i>?</i><b>③過熱なし</b>未取得</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="axis" aria-hidden="true"><i class="x30"></i><i class="x20"></i><i class="x10"></i><i class="z" style="left:57.5%;width:5.7%"></i><i class="now"></i></div>
+      <div class="scale" aria-hidden="true"><span class="x30">-30%</span><span class="x20">-20%</span><span class="x10">-10%</span><span class="x0">今</span></div>
+      <div class="zone-text">ゾーン $105〜108</div>
+    </summary>
+    <div class="chart">
+      <div class="blank">日足データ 未取得</div>
+      <ul class="facts"><li><span>MA25乖離</span><span class="none">未取得</span></li><li><span>支持/抵抗・EMA20・AVWAP</span><span class="none">未取得</span></li><li><span>ゾーン候補</span><span class="none">未取得</span></li></ul>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">GMOグローバルサイン</b><a class="kt" href="https://kabutan.jp/stock/?code=3788" target="_blank" rel="noopener" aria-label="GMOグローバルサインを株探で開く（外部サイト）">株探</a> ¥3,460</span><b>あと-20.5%</b></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp"><i></i><b>②位置</b>消灯</div>
+        <div class="lamp on"><i></i><b>③過熱なし</b>点灯</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="axis" aria-hidden="true"><i class="x30"></i><i class="x20"></i><i class="x10"></i><i class="z" style="left:39%;width:6.8%"></i><i class="now"></i></div>
+      <div class="scale" aria-hidden="true"><span class="x30">-30%</span><span class="x20">-20%</span><span class="x10">-10%</span><span class="x0">今</span></div>
+      <div class="zone-text">ゾーン ¥2,650〜2,750</div>
+    </summary>
+    <div class="chart">
+      <div class="small">日足の終値（12/30まで）。青帯＝ゾーン</div>
+      <svg viewBox="0 -3460 66 1699" preserveAspectRatio="none" role="img" aria-label="GMOグローバルサインの終値推移とゾーン帯"><g transform="scale(1 -1)"><rect x="0" y="2650" width="66" height="100"/><polyline points="0,2003 1,2059 2,2022 3,1991 4,1992 5,1973 6,1967 7,1982 8,2111 9,2142 10,2237 11,2375 12,2322 13,2352 14,2274 15,2443 16,2355 17,2425 18,2645 19,2813 20,2608 21,2427 22,2469 23,2450 24,2496 25,2396 26,2071 27,1970 28,1875 29,1761 30,1809 31,1873 32,1873 33,1857 34,1965 35,1959 36,1939 37,1905 38,1911 39,1865 40,1912 41,1927 42,1968 43,1955 44,2040 45,2110 46,2216 47,2322 48,2727 49,2640 50,2496 51,2525 52,2508 53,2299 54,2355 55,2516 56,2489 57,2563 58,2605 59,2892 60,3070 61,3190 62,3170 63,3280 64,3150 65,3155 66,3460"/><path class="dot" d="M66,3460h.001"/></g></svg>
+      <div class="row small"><span>始点 ¥2,003</span><span>12/30 ¥3,460</span></div>
+      <ul class="facts"><li><span>MA25乖離（終値から計算）</span><b>+31.7%</b></li><li><span>支持/抵抗・EMA20・AVWAP</span><span class="none">未取得</span></li><li><span>ゾーン候補</span><span class="none">未取得</span></li></ul>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">セグエ</b><a class="kt" href="https://kabutan.jp/stock/?code=3968" target="_blank" rel="noopener" aria-label="セグエを株探で開く（外部サイト）">株探</a> ¥1,193</span><b>あと-21.2%</b></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp"><i></i><b>②位置</b>消灯</div>
+        <div class="lamp on"><i></i><b>③過熱なし</b>点灯</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="axis" aria-hidden="true"><i class="x30"></i><i class="x20"></i><i class="x10"></i><i class="z" style="left:36.3%;width:7.9%"></i><i class="now"></i></div>
+      <div class="scale" aria-hidden="true"><span class="x30">-30%</span><span class="x20">-20%</span><span class="x10">-10%</span><span class="x0">今</span></div>
+      <div class="zone-text">ゾーン ¥900〜940</div>
+    </summary>
+    <div class="chart">
+      <div class="small">日足の終値（12/30まで）。青帯＝ゾーン</div>
+      <svg viewBox="0 -1193 66 539" preserveAspectRatio="none" role="img" aria-label="セグエの終値推移とゾーン帯"><g transform="scale(1 -1)"><rect x="0" y="900" width="66" height="40"/><polyline points="0,670 1,664 2,654 3,658 4,667 5,697 6,692 7,693 8,760 9,755 10,780 11,826 12,801 13,806 14,790 15,845 16,829 17,791 18,804 19,864 20,820 21,821 22,878 23,850 24,812 25,811 26,812 27,778 28,773 29,735 30,767 31,798 32,798 33,818 34,903 35,888 36,849 37,791 38,809 39,785 40,776 41,780 42,803 43,810 44,789 45,789 46,808 47,837 48,876 49,856 50,848 51,882 52,886 53,860 54,866 55,943 56,922 57,976 58,1000 59,1027 60,1031 61,1007 62,1010 63,1050 64,1018 65,1133 66,1193"/><path class="dot" d="M66,1193h.001"/></g></svg>
+      <div class="row small"><span>始点 ¥670</span><span>12/30 ¥1,193</span></div>
+      <ul class="facts"><li><span>MA25乖離（終値から計算）</span><b>+28.4%</b></li><li><span>支持/抵抗・EMA20・AVWAP</span><span class="none">未取得</span></li><li><span>ゾーン候補</span><span class="none">未取得</span></li></ul>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">ソリトン</b><a class="kt" href="https://kabutan.jp/stock/?code=3040" target="_blank" rel="noopener" aria-label="ソリトンを株探で開く（外部サイト）">株探</a> ¥4,215</span><b>あと-27.6%</b></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp"><i></i><b>②位置</b>消灯</div>
+        <div class="lamp on"><i></i><b>③過熱なし</b>点灯</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="axis" aria-hidden="true"><i class="x30"></i><i class="x20"></i><i class="x10"></i><i class="z" style="left:23.5%;width:5.5%"></i><i class="now"></i></div>
+      <div class="scale" aria-hidden="true"><span class="x30">-30%</span><span class="x20">-20%</span><span class="x10">-10%</span><span class="x0">今</span></div>
+      <div class="zone-text">ゾーン ¥2,950〜3,050</div>
+    </summary>
+    <div class="chart">
+      <div class="small">日足の終値（12/30まで）。青帯＝ゾーン</div>
+      <svg viewBox="0 -4215 66 1783" preserveAspectRatio="none" role="img" aria-label="ソリトンの終値推移とゾーン帯"><g transform="scale(1 -1)"><rect x="0" y="2950" width="66" height="100"/><polyline points="0,2670 1,2719 2,2649 3,2678 4,2634 5,2622 6,2648 7,2742 8,2853 9,2841 10,2904 11,3085 12,3105 13,3185 14,3130 15,3550 16,3445 17,3335 18,3470 19,3615 20,3330 21,3220 22,3235 23,3120 24,3115 25,3030 26,2942 27,2808 28,2736 29,2694 30,2790 31,2950 32,2963 33,2606 34,2600 35,2501 36,2432 37,2522 38,2552 39,2453 40,2483 41,2520 42,2606 43,2723 44,2667 45,2710 46,2777 47,2899 48,2991 49,3025 50,3000 51,3050 52,3010 53,2820 54,2885 55,3000 56,3035 57,3190 58,3445 59,3710 60,3890 61,3895 62,4040 63,4060 64,3810 65,4030 66,4215"/><path class="dot" d="M66,4215h.001"/></g></svg>
+      <div class="row small"><span>始点 ¥2,670</span><span>12/30 ¥4,215</span></div>
+      <ul class="facts"><li><span>MA25乖離（終値から計算）</span><b>+29.3%</b></li><li><span>支持/抵抗・EMA20・AVWAP</span><span class="none">未取得</span></li><li><span>ゾーン候補</span><span class="none">未取得</span></li></ul>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">サイバートラスト</b><a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a> ¥4,215</span><b>あと-34.8%</b></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp"><i></i><b>②位置</b>消灯</div>
+        <div class="lamp"><i></i><b>③過熱なし</b>消灯</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="axis" aria-hidden="true"><i class="x30"></i><i class="x20"></i><i class="x10"></i><i class="z" style="left:3.9%;width:8.4%"></i><i class="now"></i></div>
+      <div class="scale" aria-hidden="true"><span class="x30">-30%</span><span class="x20">-20%</span><span class="x10">-10%</span><span class="x0">今</span></div>
+      <div class="zone-text">ゾーン ¥2,600〜2,750</div>
+    </summary>
+    <div class="chart">
+      <div class="small">日足の終値（12/30まで）。青帯＝ゾーン</div>
+      <svg viewBox="0 -4215 66 3101" preserveAspectRatio="none" role="img" aria-label="サイバートラストの終値推移とゾーン帯"><g transform="scale(1 -1)"><rect x="0" y="2600" width="66" height="150"/><polyline points="0,1181 1,1169 2,1146 3,1123 4,1125 5,1131 6,1114 7,1157 8,1244 9,1264 10,1272 11,1572 12,1851 13,1861 14,1522 15,1922 16,1784 17,1660 18,2060 19,2560 20,2470 21,2570 22,2947 23,2447 24,2259 25,2150 26,2077 27,1972 28,1919 29,1786 30,1822 31,1810 32,1815 33,1695 34,1666 35,1604 36,1553 37,1697 38,1690 39,1590 40,1546 41,1574 42,1610 43,1665 44,1589 45,1572 46,1552 47,1790 48,2190 49,2289 50,2547 51,2346 52,2260 53,2073 54,1979 55,2134 56,2034 57,2052 58,2325 59,2726 60,3070 61,2600 62,2900 63,3400 64,3385 65,3775 66,4215"/><path class="dot" d="M66,4215h.001"/></g></svg>
+      <div class="row small"><span>始点 ¥1,181</span><span>12/30 ¥4,215</span></div>
+      <ul class="facts"><li><span>MA25乖離（終値から計算）</span><b class="minus">+75.4%（+40%以上）</b></li><li><span>支持/抵抗・EMA20・AVWAP</span><span class="none">未取得</span></li><li><span>ゾーン候補</span><span class="none">未取得</span></li></ul>
+    </div>
+  </details>
+
+  <h2 class="group">ゾーン未設定（3銘柄）</h2>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">SentinelOne</b> $39.41</span><span class="none">距離 —</span></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp un"><i>?</i><b>②位置</b>未設定</div>
+        <div class="lamp on"><i></i><b>③過熱なし</b>点灯</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="zone-none">ゾーン未設定のため価格軸なし。20株@$39.10指値の約定確認が残っています</div>
+    </summary>
+    <div class="chart">
+      <div class="small">日足の終値（12/30まで）</div>
+      <svg viewBox="0 -39.41 66 18.26" preserveAspectRatio="none" role="img" aria-label="SentinelOneの終値推移"><g transform="scale(1 -1)"><polyline points="0,22.38 1,22.74 2,23.31 3,23.76 4,24.67 5,25.06 6,25.43 7,25.8 8,25.31 9,25.4 10,26.27 11,25.66 12,24.01 13,22.82 14,23.37 15,21.58 16,21.71 17,22 18,22.77 19,22.5 20,24 21,25.5 22,25.65 23,25.59 24,25.71 25,25.15 26,23.16 27,23.11 28,23.49 29,21.42 30,21.77 31,23.52 32,23.43 33,23.78 34,22.29 35,22.2 36,21.95 37,21.15 38,23.34 39,24.01 40,22.91 41,24.49 42,24 43,24.09 44,25.29 45,25.89 46,25.97 47,25.63 48,26.58 49,31.89 50,32.22 51,33.68 52,32.11 53,31.92 54,31.07 55,30.33 56,31.83 57,31.85 58,32.06 59,34.01 60,34.05 61,34.02 62,34.32 63,34.57 64,34.83 65,36.58 66,39.41"/><path class="dot" d="M66,39.41h.001"/></g></svg>
+      <div class="row small"><span>始点 $22.38</span><span>12/30 $39.41</span></div>
+      <ul class="facts"><li><span>MA25乖離（終値から計算）</span><b>+26.6%</b></li><li><span>支持/抵抗・EMA20・AVWAP</span><span class="none">未取得</span></li><li><span>ゾーン候補</span><span class="none">未取得</span></li></ul>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">古河電工</b><a class="kt" href="https://kabutan.jp/stock/?code=5801" target="_blank" rel="noopener" aria-label="古河電工を株探で開く（外部サイト）">株探</a></span><span class="none">終値 未取得</span></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp un"><i>?</i><b>②位置</b>未設定</div>
+        <div class="lamp un"><i>?</i><b>③過熱なし</b>未取得</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="zone-none">ゾーン未設定のため価格軸なし。1/4の終値確認後、条件を満たせば1/5から指値¥2,000×100（上限は上げない）</div>
+    </summary>
+    <div class="chart"><div class="blank">日足データ 未取得</div></div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <div class="row"><span><b class="big">IHI</b><a class="kt" href="https://kabutan.jp/stock/?code=7013" target="_blank" rel="noopener" aria-label="IHIを株探で開く（外部サイト）">株探</a></span><span class="none">終値 未取得</span></div>
+      <div class="lamps">
+        <div class="lamp un"><i>?</i><b>①流れ</b>未取得</div>
+        <div class="lamp un"><i>?</i><b>②位置</b>未設定</div>
+        <div class="lamp un"><i>?</i><b>③過熱なし</b>未取得</div>
+        <div class="lamp un"><i>?</i><b>④反発</b>未取得</div>
+      </div>
+      <div class="zone-none">ゾーン未設定のため価格軸なし。見送り決定済み、1/4以降に再判定</div>
+    </summary>
+    <div class="chart"><div class="blank">日足データ 未取得</div></div>
+  </details>
+
+  <h2 class="group">入替候補（最大3銘柄）</h2>
+  <div class="card">
+    <p class="small" style="margin-bottom:10px">本命は10枠。1つ入れたら1つ出す。</p>
+    <div class="pick"><b>ベース</b><a class="kt" href="https://kabutan.jp/stock/?code=4481" target="_blank" rel="noopener" aria-label="ベースを株探で開く（外部サイト）">株探</a><span class="up">▲突破</span></div>
+    <div class="pick"><b>川崎汽船</b><a class="kt" href="https://kabutan.jp/stock/?code=9107" target="_blank" rel="noopener" aria-label="川崎汽船を株探で開く（外部サイト）">株探</a><span class="up">▲突破</span></div>
+    <div class="pick"><b>日本製鉄</b><a class="kt" href="https://kabutan.jp/stock/?code=5401" target="_blank" rel="noopener" aria-label="日本製鉄を株探で開く（外部サイト）">株探</a><span class="up">▲突破</span></div>
+    <div class="note"><b>▲突破は買いサインではありません。</b>抜けた抵抗線を新しいゾーン候補にする合図です。<br>印は12/30引け後スクリーニングの「ブレイクアウト」3銘柄に仮で付けたもの。提案の条件（60日高値＋出来高2倍）での判定は未取得。</div>
+  </div>
+  <p class="small" style="margin:0 2px">決算早見表は元のセキュリティ銘柄ダッシュボードにあります（リンク先URLは未取得）。</p>
+</section>
+
+<!-- ④ ルール -->
+<section id="rules" hidden>
+  <div class="card">
+    <h2>憲法5ルール</h2>
+    <div class="rules">
+      <div class="rule r-buy"><b>1. 買い</b>ゾーン＋反発確認なしに買わない。例外は半分サイズ以下でその場に記録</div>
+      <div class="rule r-sell"><b>2. 売り</b>損切りは終値で機械的に（-15%、高ボラ-20%）。例外は理由と新出口をその場で</div>
+      <div class="rule r-heat"><b>3. 過熱</b>MA25+40%では買わない。保有が+40%かつ買値+30%なら半分利確</div>
+      <div class="rule"><b>4. 織り込み</b>好材料に反応しなくなったら織り込み完了のサイン（ルール16）</div>
+      <div class="rule"><b>5. テーマ終了</b>主升浪が終わったテーマを慣性で追わない。1〜2年離れる覚悟（ルール17）</div>
+      <div class="rule r-goal"><b>目標</b>2027年末500万円・月10万円入金（つみたて5万＋成長枠5万）</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>エントリー前に手で確認（9項目）</h2>
+    <p class="small" style="margin-bottom:10px">ランプで見えないものだけ。チェックは保存されません。</p>
+    <label class="check"><input type="checkbox"><span>上がっていない／下がっている理由を確認したか（出遅れ買いチェック）</span></label>
+    <label class="check"><input type="checkbox"><span>同業・テーマの上昇理由と、この銘柄の業績ドライバーは一致しているか</span></label>
+    <label class="check"><input type="checkbox"><span>損切りラインと、仮説が外れた条件を数字で決めたか</span></label>
+    <label class="check"><input type="checkbox"><span>例外エントリーなら半分サイズ以下か、例外理由を記録したか</span></label>
+    <label class="check"><input type="checkbox"><span>口座区分（NISA/特定）はこの買いの不確実性に見合っているか</span></label>
+    <label class="check"><input type="checkbox"><span>テーマ比率と資金配分（他候補との優先順位）に収まるか</span></label>
+    <label class="check"><input type="checkbox"><span>反証役として「買ってはいけない理由」を先に出したか（ルール13）</span></label>
+    <label class="check"><input type="checkbox"><span>寄り付き成行になっていないか。指値上限と見送り気配を前日に固定したか（ルール15）</span></label>
+    <label class="check"><input type="checkbox"><span>主升浪が終わったテーマを慣性で追っていないか。熱は圏外まで広がっていないか（ルール17）</span></label>
+  </div>
+
+  <div class="card">
+    <h2>反省の学び（13件・タップで詳細）</h2>
+    <div class="legend"><span class="who k-loss">損切り・損出し</span><span class="who k-miss">取り逃し</span><span class="who k-hold">保有中</span><span class="who k-gain">利確・回避</span></div>
+
+    <details class="case"><summary><span class="who k-hold">サンリオ<a class="kt" href="https://kabutan.jp/stock/?code=8136" target="_blank" rel="noopener" aria-label="サンリオを株探で開く（外部サイト）">株探</a></span>出遅れ買いは「上がっていない理由」の確認が先。例外理由と出口条件は未提示のままで、要確定</summary>
+      <ul><li>整理を撤回し保有継続（2026-12-24〜25）</li><li>「同業より出遅れ＝割安」と見て¥1,210で購入。実際は営業利益の伸びが+44%→+8%に鈍化中</li><li>損切り¥1,028.5を終値¥1,009で割ったのに、理由なく約1か月保有し-20%まで拡大</li></ul></details>
+    <details class="case"><summary><span class="who k-gain">サイバートラスト<a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a></span>過熱したら翌営業日に半分利確。テーマ連想は会社の開示で裏を取る</summary>
+      <ul><li>全株利確 約+¥76,200（2026-12-24）</li><li>¥2,138で買い、¥2,900で100株を売却</li><li>25日線+55.2%・買値+44%の過熱で利確せず、含み益が約¥38,000縮小</li></ul></details>
+    <details class="case"><summary><span class="who k-loss">NVDA</span>例外保有は期限と終了条件を決める。買い戻しは日付を固定してリマインド</summary>
+      <ul><li>損出し売却で終了（2026-12-18売却）</li><li>-23.0%で損切り条件が両方成立した後も、例外保有を継続</li><li>損出し後の買い戻しを忘れ、買い戻さないまま終了</li></ul></details>
+    <details class="case"><summary><span class="who k-hold">CSC<a class="kt" href="https://kabutan.jp/stock/?code=4493" target="_blank" rel="noopener" aria-label="CSCを株探で開く（外部サイト）">株探</a>・セキュアヴェイル<a class="kt" href="https://kabutan.jp/stock/?code=3042" target="_blank" rel="noopener" aria-label="セキュアヴェイルを株探で開く（外部サイト）">株探</a></span>テーマの勢いで設計ゾーンを無視しない。例外継続は理由と新しい出口をその場で決める</summary>
+      <ul><li>例外エントリーで保有中（2026-12-21購入）</li><li>CSCは設計ゾーン¥1,930–1,950より約46%上の¥2,844で購入</li><li>セキュアヴェイルは最弱評価なのに勢いで購入。終値¥810で損切り¥825に抵触し、理由と新出口（終値¥777割れ）を決めて継続</li></ul></details>
+    <details class="case"><summary><span class="who k-hold">AKAM・CRWD</span>先行買いは半分サイズ＋2段目条件の明文化で管理。資金配分の優先順位を先に決める</summary>
+      <ul><li>試し玉で保有中</li><li>反発確認の前に、半分サイズで打診買い。2段目の条件は事前に定義</li></ul></details>
+    <details class="case"><summary><span class="who k-hold">楽天グループ<a class="kt" href="https://kabutan.jp/stock/?code=4755" target="_blank" rel="noopener" aria-label="楽天グループを株探で開く（外部サイト）">株探</a></span>例外理由を言葉にできている好例</summary>
+      <ul><li>優待例外で保有中（2026-12-24明言）</li><li>損切り水準を下回っているが、優待目的の例外として保有継続</li></ul></details>
+    <details class="case"><summary><span class="who k-hold">1489 高配当株50<a class="kt" href="https://kabutan.jp/stock/?code=1489" target="_blank" rel="noopener" aria-label="1489 高配当株50を株探で開く（外部サイト）">株探</a></span>口座区分は注文前に確認。過去3年平均+9.04%は標本が小さいことを忘れない</summary>
+      <ul><li>季節性トレードで保有中（2027-01-29売却予定）</li><li>92株・約¥311,000を購入。大半が特定口座になり、当初のNISA計画とずれた</li></ul></details>
+    <details class="case"><summary><span class="who k-miss">CRWD・ZS（気づいたのに買えず）</span>気づきはその場でメモしてウォッチに入れる</summary>
+      <ul><li>2026-09-15</li><li>仕事で使って重要性も認識していたのに、投資に結びつけられなかった</li></ul></details>
+    <details class="case"><summary><span class="who k-miss">古河電工<a class="kt" href="https://kabutan.jp/stock/?code=5801" target="_blank" rel="noopener" aria-label="古河電工を株探で開く（外部サイト）">株探</a></span>売却は銘柄ごとの出口条件で判断する</summary>
+      <ul><li>売った翌日に急伸（2026-10-04）</li><li>根拠の薄い「まとめ整理」で売り、翌日の急伸を逃した</li></ul></details>
+    <details class="case"><summary><span class="who k-loss">CRWD・ZS（高値追いで損切り）</span>移動平均から大きく離れた高値を追わない</summary>
+      <ul><li>2026-10-28</li><li>高値追いで買う→損切り→その後に回復</li></ul></details>
+    <details class="case"><summary><span class="who k-miss">セキュリティ株の上げ</span>上昇中は下値が切り上がる。押し目は25日線や切り上がる押し安値を基準に浅めに置く</summary>
+      <ul><li>押し目を待ちすぎ（2026-12-24）</li><li>サイバートラスト<a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a> は買えたが、他は買えなかった／数量を買えなかった</li><li>直近安値の水準まで下がるのを待っていたのが原因</li></ul></details>
+    <details class="case"><summary><span class="who k-miss">GMOグローバルサインHD<a class="kt" href="https://kabutan.jp/stock/?code=3788" target="_blank" rel="noopener" aria-label="GMOグローバルサインHDを株探で開く（外部サイト）">株探</a></span>ウォッチ追加時はゾーンと到達通知をセットで。悪材料だけで優先順位を下げない</summary>
+      <ul><li>買い逃し（2026-12-24）</li><li>漏洩開示で下げた後の安値¥2,267（12/14）から¥3,170（12/24）まで上昇</li><li>ウォッチに入れただけで、買いラインも到達通知も未設定だった</li></ul></details>
+    <details class="case"><summary><span class="who k-gain">イナゴ相場の寄り天</span>寄り付き成行で飛びつかない。前日に見送り条件を数字で決めると当日ぶれない</summary>
+      <ul><li>成行買いを見送り（2026-12-28）</li><li>サイバートラスト<a class="kt" href="https://kabutan.jp/stock/?code=4498" target="_blank" rel="noopener" aria-label="サイバートラストを株探で開く（外部サイト）">株探</a> は始値¥3,500→高値¥3,810→9:17に¥3,665</li><li>セキュアヴェイル<a class="kt" href="https://kabutan.jp/stock/?code=3042" target="_blank" rel="noopener" aria-label="セキュアヴェイルを株探で開く（外部サイト）">株探</a> は始値¥994→高値¥1,032→9:36に¥981</li></ul></details>
+  </div>
+</section>
+</main>
+</div>
+
+<nav class="tabs" aria-label="ページ切り替え">
+  <div class="tabs-in">
+    <button type="button" class="tab" data-tab="top" aria-current="page">トップ</button>
+    <button type="button" class="tab" data-tab="hold">保有</button>
+    <button type="button" class="tab" data-tab="buy">買い場</button>
+    <button type="button" class="tab" data-tab="rules">ルール</button>
+  </div>
+</nav>
+
+<script>
+  document.querySelectorAll('[data-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.dataset.tab;
+      document.querySelectorAll('main > section').forEach(function (s) { s.hidden = s.id !== id; });
+      document.querySelectorAll('.tab').forEach(function (t) {
+        if (t.dataset.tab === id) t.setAttribute('aria-current', 'page');
+        else t.removeAttribute('aria-current');
+      });
+      window.scrollTo(0, 0);
+    });
+  });
+</script>
+</body>
+</html>
