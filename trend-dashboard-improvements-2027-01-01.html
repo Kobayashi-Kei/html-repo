@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>トレンドダッシュボード改善提案（2027-01-01）</title>
+<style>
+:root{color-scheme:light;--page:#f3f5f8;--card:#fff;--soft:#f3f5f9;--ink:#16202c;--sub:#566273;--line:#dde3ea;--axis:#8a95a4;--navy:#14315c;--navy-ink:#14315c;
+--del:#ffebe9;--del-g:#ffcecb;--del-i:#a40e26;--add:#e6ffec;--add-g:#abf2bc;--add-i:#116329;--hunk:#ddf4ff;--hunk-i:#0a4b85;
+--sig:#fbb315;--sig-t:#fff3d1;--stop:#c93434;--warn:#d99200;--ok:#217a3f;--mute:#9aa4b1;--chip:#ffffffb8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0d1218;--card:#18202a;--soft:#212b37;--ink:#edf1f6;--sub:#a5b1c0;--line:#2c3846;--axis:#66758a;--navy:#27508c;--navy-ink:#a9c8f5;
+--del:#3a1d22;--del-g:#6b2a30;--del-i:#ffb3ad;--add:#15301f;--add-g:#1f5a33;--add-i:#8ee6a5;--hunk:#15293d;--hunk-i:#a5d0fb;
+--sig-t:#40330c;--stop:#e5605c;--warn:#dca02b;--ok:#4cb56f;--mute:#6f7c8c;--chip:#ffffff17}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--page);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:12px 12px 40px}
+i{font-style:normal}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+
+header{background:#14315c;color:#fff;border-radius:16px;padding:18px 16px}
+h1{font-size:21px;line-height:1.35}
+header p{margin-top:6px;font-size:14.5px;color:#dbe5f3}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;scroll-margin-top:8px}
+.card.on{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+h2{font-size:17px;line-height:1.4}
+
+/* コスト×効果の地図 */
+.map{display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));gap:4px;margin-top:10px;font-size:12.5px}
+.map .x,.map .y{color:var(--sub);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.map .cell{background:var(--soft);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:5px;align-content:center;justify-content:center;min-height:50px}
+.map .cell.best{background:var(--sig-t);box-shadow:inset 0 0 0 2px var(--sig)}
+.map a{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:34px;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;font-size:13px}
+.map a.on{background:var(--ok)}
+.note{font-size:13px;color:var(--sub);margin-top:8px}
+
+/* カード見出し */
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.no{background:var(--navy);color:#fff;font-weight:700;font-size:15px;border-radius:8px;padding:2px 8px;line-height:1.5}
+.pick{display:flex;align-items:center;gap:5px;border:1.5px solid var(--axis);border-radius:9px;padding:0 9px;min-height:40px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pick input{width:17px;height:17px;accent-color:var(--ok)}
+.card.on .pick{border-color:var(--ok)}
+.bs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;font-size:12.5px;line-height:1.7}
+.bs>span{border:1px solid var(--line);border-radius:7px;padding:1px 8px;white-space:nowrap;color:var(--sub)}
+.bs b{color:var(--ink)}
+.pip{display:inline-flex;gap:2px;margin-left:5px;vertical-align:1px}
+.pip i{width:6px;height:10px;border-radius:2px;background:var(--line)}
+.pip i.f{background:var(--axis)}
+.bs>.hi{background:var(--navy);border-color:var(--navy);color:#fff}.bs>.hi b{color:#fff}
+.pr{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px 8px;font-size:14px;line-height:1.55;margin-bottom:10px}
+.pr dt{font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.75}
+
+/* diff */
+.diff{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px;line-height:1.5}
+.fn{display:flex;justify-content:space-between;gap:8px;background:var(--soft);padding:6px 10px;font-size:12.5px;font-weight:700;border-bottom:1px solid var(--line)}
+.fn span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.fn .m{color:var(--del-i)}.fn .p{color:var(--add-i);margin-left:6px}
+.h{background:var(--hunk);color:var(--hunk-i);font-size:12.5px;padding:3px 10px}
+.d,.a,.c{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:8px;padding-right:10px}
+.d::before,.a::before,.c::before{content:"";grid-row:1;text-align:center;font-weight:700;padding:4px 0;font-family:ui-monospace,Menlo,Consolas,monospace}
+.d{background:var(--del)}.d::before{content:"-";background:var(--del-g);color:var(--del-i)}
+.a{background:var(--add)}.a::before{content:"+";background:var(--add-g);color:var(--add-i)}
+.c::before{color:var(--sub)}
+.d>*,.a>*,.c>*{padding:4px 0;min-width:0}
+.d>b,.a>b,.c>b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.w{grid-column:2/-1}
+.t{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;line-height:1.5;white-space:nowrap}
+.big{font-size:15.5px;font-weight:700;line-height:1.45}
+.big small{display:block;font-size:12.5px;font-weight:400}
+.faint{opacity:.72}
+.ic{display:inline-block;width:1.4em;text-align:center;font-weight:700}
+.sg{background:var(--sig);color:#16202c;border-radius:6px;padding:0 7px;font-weight:700;font-size:12.5px;display:inline-block}
+.og{background:#b45309;color:#fff;border-radius:6px;padding:0 7px;font-weight:700;font-size:12.5px;display:inline-block}
+.st{border:1.5px solid currentColor;border-radius:6px;padding:0 7px;font-weight:700;font-size:12.5px;display:inline-block}
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pills i{border:1px solid var(--axis);border-radius:7px;padding:1px 7px;font-size:12.5px;background:var(--chip)}
+.pills.lg i{padding:5px 12px;font-size:14px;font-weight:700}
+.memo{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.55}
+.ask{background:var(--sig-t);border-left:4px solid var(--sig);border-radius:0 8px 8px 0;padding:7px 10px;margin-top:10px;font-size:13.5px}
+
+/* A7 条件照合 */
+.px{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}
+.four i{background:var(--chip);border-radius:6px;text-align:center;font-size:12px;line-height:1.35;padding:3px 0}
+.four b{display:block;font-size:15px}
+.no-go{color:var(--del-i)}
+
+/* A9 信号 */
+.sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.sigs div{background:var(--chip);border-radius:7px;border-top:5px solid var(--ok);padding:5px 6px;font-size:12px;line-height:1.4}
+.sigs b{display:block;font-size:13.5px}
+.sigs .y{border-color:var(--warn)}.sigs .r{border-color:var(--stop)}
+.dist{position:relative;height:60px;margin:4px 4px 0}
+.dist .ln{position:absolute;left:0;right:0;top:27px;height:4px;border-radius:2px;background:var(--axis)}
+.dist .k{position:absolute;top:21px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--add)}
+.dist span{position:absolute;font-size:12px;line-height:1.3;white-space:nowrap}
+
+/* A10 棒 */
+.br{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:13px;line-height:1.3;min-height:34px}
+.br small{display:block;font-size:12px}
+.br>b{text-align:right;font-variant-numeric:tabular-nums}
+.tr{position:relative;height:14px;border-left:1px solid var(--axis)}
+.tr i{position:absolute;left:0;top:0;height:14px;border-radius:0 4px 4px 0}
+.th i.g{top:-10px;height:34px;width:0;border-left:1.5px dashed var(--axis);border-radius:0}
+.ax{min-height:20px;font-size:12px}.ax .tr{border:0}
+.ax .tr span{position:absolute;transform:translateX(-50%)}
+
+/* A13 流れ */
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.fl i{background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:13px}
+
+/* 採用 */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-top:10px}
+.chips button{min-height:44px;border:1.5px solid var(--axis);border-radius:9px;background:var(--card);color:var(--ink);font-weight:700}
+.chips button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+@media(prefers-color-scheme:dark){.chips button[aria-pressed=true],.map a.on{color:#0d1218}}
+.out{background:var(--soft);border:1.5px dashed var(--axis);border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:700;min-height:46px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.act button{min-height:46px;border-radius:10px;border:1.5px solid var(--axis);background:transparent;color:var(--ink);padding:0 14px;font-size:14px}
+.act .go{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;font-size:15px}
+.act .go:disabled{opacity:.45;cursor:default}
+.sug{width:100%;min-height:44px;margin-top:8px;border:0;border-radius:10px;background:var(--sig-t);color:var(--ink);font-size:13.5px;padding:6px 10px}
+footer{font-size:12.5px;color:var(--sub);padding:16px 4px 0}
+@media(min-width:600px){.card{padding:18px}.diff{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>トレンドダッシュボード改善提案</h1>
+<p>全14件です。採用する番号（A1〜A14）を伝えてください。</p>
+</header>
+
+<section class="card">
+<h2>どれから選ぶか</h2>
+<div class="map">
+<span></span><span class="x">コスト小</span><span class="x">コスト中</span><span class="x">コスト大</span>
+<span class="y">効果<br>高</span>
+<div class="cell best"><a href="#A1">A1</a><a href="#A2">A2</a><a href="#A4">A4</a><a href="#A6">A6</a><a href="#A10">A10</a></div>
+<div class="cell"><a href="#A3">A3</a><a href="#A5">A5</a><a href="#A7">A7</a><a href="#A8">A8</a><a href="#A9">A9</a></div>
+<div class="cell"><a href="#A13">A13</a></div>
+<span class="y">効果<br>中</span>
+<div class="cell"><a href="#A11">A11</a><a href="#A12">A12</a></div>
+<div class="cell"><a href="#A14">A14</a></div>
+<div class="cell"></div>
+</div>
+<p class="note">黄色の枠が、手間が少なく効果が高い5件です。番号を押すと内容へ移動します。</p>
+<p class="note"><b style="color:var(--del-i)">- 赤</b> は今の表示（なくす）、<b style="color:var(--add-i)">+ 緑</b> は改善後（加える）。緑の「—」は、まだ計算していない値です。</p>
+</section>
+
+<article class="card" id="A1">
+<div class="hd"><span class="no">A1</span><h2>米国セクターの期間・日付誤りを直す</h2><label class="pick"><input type="checkbox" value="A1">採用</label></div>
+<div class="bs"><span>コスト <b>小</b><i class="pip"><i class="f"></i><i></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム1・3</span></div>
+<dl class="pr"><dt>問題</dt><dd>「当日」の欄に1週間の騰落率が入っている。エネルギーとヘルスケアは、当日で見ると上げ下げが逆。</dd>
+<dt>改善</dt><dd>1日の値に差し替え、数字ごとに期間と基準日を付ける。</dd></dl>
+<div class="diff">
+<div class="fn">03 当日 値動きTOP5</div>
+<div class="d"><span class="w">米国セクター（12/31 終値時点）</span></div>
+<div class="a"><span class="w">米国セクター <i class="t">1日</i> <i class="t">12/30 終値</i></span></div>
+<div class="h">上げ下げが逆だった2件</div>
+<div class="d"><span>エネルギー</span><b>↑+2.0%</b></div>
+<div class="a"><span>エネルギー <i class="t">1日</i></span><b>↓-0.70%</b></div>
+<div class="d"><span>ヘルスケア</span><b>↑+1.2%</b></div>
+<div class="a"><span>ヘルスケア <i class="t">1日</i></span><b>↓-0.56%</b></div>
+<div class="h">期間だけ違った2件</div>
+<div class="d"><span>半導体</span><b>↓-1.5%</b></div>
+<div class="a"><span>半導体 <i class="t">1日</i></span><b>↓-1.55%</b></div>
+<div class="d"><span>通信</span><b>↓-1.5%</b></div>
+<div class="a"><span>通信 <i class="t">1日</i></span><b>↓-1.31%</b></div>
+<div class="h">01 サマリーの地合い</div>
+<div class="d"><span class="w">米国はエネルギー高・半導体安</span></div>
+<div class="a"><span class="w">米国は全12セクター（半導体を含む）が下落 <i class="t">1日・12/30</i></span></div>
+</div>
+</article>
+
+<article class="card" id="A2">
+<div class="hd"><span class="no">A2</span><h2>手元にある値で「—」を埋める</h2><label class="pick"><input type="checkbox" value="A2">採用</label></div>
+<div class="bs"><span>コスト <b>小</b><i class="pip"><i class="f"></i><i></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム1・3</span></div>
+<dl class="pr"><dt>問題</dt><dd>値は手元にあるのに転記が漏れている。米国は4テーマが抜け、順位もずれている。</dd>
+<dt>改善</dt><dd>既存データで埋め、米国10テーマで順位を付け直す。</dd></dl>
+<div class="diff">
+<div class="fn">米国テーマランキング（1ヶ月）</div>
+<div class="c"><span>1　セキュリティ</span><b>↑+27.3%</b></div>
+<div class="c"><span>2　PQC・量子</span><b>↑+16.5%</b></div>
+<div class="d"><span>3　レアアース</span><b>↑+6.7%</b></div>
+<div class="d"><span>4　創薬・バイオ</span><b>↓-2.4%</b></div>
+<div class="d"><span>—　宇宙</span><b>—</b></div>
+<div class="d"><span>—　暗号資産</span><b>—</b></div>
+<div class="a"><span>3　AIインフラ <i class="t">新規</i></span><b>↑+8.9%</b></div>
+<div class="a"><span>4　レアアース</span><b>↑+6.7%</b></div>
+<div class="a"><span>5　防衛 <i class="t">新規</i></span><b>↑+5.1%</b></div>
+<div class="a"><span>6　AIソフトウェア <i class="t">新規</i></span><b>↑+3.4%</b></div>
+<div class="a"><span>7　電力・原発 <i class="t">新規</i></span><b>↑+1.5%</b></div>
+<div class="a"><span>8　創薬・バイオ</span><b>↓-2.4%</b></div>
+<div class="a"><span>9　宇宙</span><b>↓-9.9%</b></div>
+<div class="a"><span>10　暗号資産</span><b>↓-10.1%</b></div>
+<div class="h">構成銘柄の表（12/30 終値）</div>
+<div class="d"><span>野村総研　株価</span><b>—</b></div>
+<div class="a"><span>野村総研　株価</span><b>¥7,753</b></div>
+<div class="d"><span>HENNGE　25日線からの乖離</span><b>—</b></div>
+<div class="a"><span>HENNGE　25日線からの乖離</span><b>+25.7%</b></div>
+<div class="d"><span>前日比（11銘柄）</span><b>すべて —</b></div>
+<div class="a"><span>前日比（例：サイバートラスト ↑+11.7%、HENNGE ↑+5.9%）</span><b>10銘柄</b></div>
+</div>
+<p class="memo">前日比はアクリートだけ「—」のまま残ります。レアアースと創薬・バイオは出典が別なので、反映時に基準日をそろえて順位を確定します。</p>
+</article>
+
+<article class="card" id="A3">
+<div class="hd"><span class="no">A3</span><h2>先頭に「今夜の結論」カード</h2><label class="pick"><input type="checkbox" value="A3">採用</label></div>
+<div class="bs"><span>コスト <b>中</b><i class="pip"><i class="f"></i><i class="f"></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム2・3</span></div>
+<dl class="pr"><dt>問題</dt><dd>ヘッダーだけで約300px。一番大事な合図は小さなバッジで、答えがボタンに埋もれている。</dd>
+<dt>改善</dt><dd>合図・急浮上・失速・過熱注意の4行を、大きく先頭に置く。</dd></dl>
+<div class="diff">
+<div class="fn">画面の先頭</div>
+<div class="d"><span class="w">タイトル＋日付＋操作ボタン <i class="t">約300px</i></span></div>
+<div class="d"><span class="w">表の中の小さな <i class="sg" style="font-size:12px">合図</i></span></div>
+<div class="a"><span class="w big"><i class="ic">🔔</i>合図：米国セキュリティ<small>1ヶ月 ↑+27.3%</small></span></div>
+<div class="a"><span class="w big"><i class="ic">▲</i>急浮上：レアアース・海運<small>レアアースは日本と米国の両方</small></span></div>
+<div class="a"><span class="w big"><i class="ic">▼</i>失速：宇宙・PQC/量子<small>ほか2件</small></span></div>
+<div class="a"><span class="w big"><i class="ic">⚠</i>過熱注意：日本セキュリティ<small>75日線からの乖離 +58.6%</small></span></div>
+</div>
+<p class="memo">A11も採用すると、PQC・量子は「失速」から「押し目候補」に移ります。</p>
+</article>
+
+<article class="card" id="A4">
+<div class="hd"><span class="no">A4</span><h2>未接続パネルを集約・非表示</h2><label class="pick"><input type="checkbox" value="A4">採用</label></div>
+<div class="bs"><span>コスト <b>小</b><i class="pip"><i class="f"></i><i></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム2・3</span></div>
+<dl class="pr"><dt>問題</dt><dd>中身が空の欄が場所を取り、毎晩読み飛ばすことになる。</dd>
+<dt>改善</dt><dd>いったん隠して最下部の1行にまとめ、データがつながったものから表示する。</dd></dl>
+<div class="diff">
+<div class="fn">空欄のパネル</div>
+<div class="d"><span>「連続」「変動」「出来高」タブ</span><b>空 3</b></div>
+<div class="d"><span>01 温度・比率・市場概況</span><b>「—」8指標</b></div>
+<div class="d"><span>02 出来高急増</span><b>空</b></div>
+<div class="d"><span>04 テーマ資金フロー</span><b>空</b></div>
+<div class="a"><span class="w">準備中：連続・変動・出来高・資金フロー・市場温度 ほか <i class="t">最下部に1行</i></span></div>
+</div>
+</article>
+
+<article class="card" id="A5">
+<div class="hd"><span class="no">A5</span><h2>ランキングと3分類を統合</h2><label class="pick"><input type="checkbox" value="A5">採用</label></div>
+<div class="bs"><span>コスト <b>中</b><i class="pip"><i class="f"></i><i class="f"></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム2</span></div>
+<dl class="pr"><dt>問題</dt><dd>同じ11テーマが2か所に別の並びで出る。空の「順位変動」「推移」列が表の幅の約2割を使う。</dd>
+<dt>改善</dt><dd>状態で区切った1つのリストにまとめ、空の列を外す。</dd></dl>
+<div class="diff">
+<div class="fn">テーマ一覧</div>
+<div class="d"><span>テーマランキング（5列、うち2列は空）</span><b>11テーマ</b></div>
+<div class="d"><span>テーマの状態（3分類）</span><b>同じ11テーマ</b></div>
+<div class="a"><span class="w"><b>▲ 急浮上</b></span></div>
+<div class="a"><span>レアアース <i class="t">日本</i> <i class="t">12/28〜30</i></span><b>↑+11.01%</b></div>
+<div class="a"><span>海運 <i class="t">日本</i> <i class="t">12/28〜30</i></span><b>↑+9.17%</b></div>
+<div class="a"><span>レアアース <i class="t">米国</i> <i class="t">1週</i></span><b>↑+8.1%</b></div>
+<div class="a"><span class="w faint">候補：防衛、電線・半導体 <i class="t">日本</i></span></div>
+<div class="a"><span class="w"><b>● 常勝</b></span></div>
+<div class="a"><span>セキュリティ <i class="t">米国</i> <i class="t">1ヶ月</i></span><b>↑+27.3%</b></div>
+<div class="a"><span>セキュリティ/PQC <i class="t">日本</i></span><b>⚠ 過熱</b></div>
+<div class="a"><span class="w"><b>▼ 失速</b></span></div>
+<div class="a"><span>宇宙 <i class="t">米国</i> <i class="t">1週</i></span><b>↓-10.4%</b></div>
+<div class="a"><span>PQC・量子 <i class="t">米国</i> <i class="t">1週</i></span><b>↓-9.2%</b></div>
+<div class="a"><span>暗号資産 <i class="t">米国</i> <i class="t">1週</i></span><b>↓-3.0%</b></div>
+<div class="a"><span>創薬・バイオ <i class="t">米国</i> <i class="t">1ヶ月</i></span><b>↓-2.4%</b></div>
+</div>
+</article>
+
+<article class="card" id="A6">
+<div class="hd"><span class="no">A6</span><h2>操作ボタンを19個から5個に減らす</h2><label class="pick"><input type="checkbox" value="A6">採用</label></div>
+<div class="bs"><span>コスト <b>小</b><i class="pip"><i class="f"></i><i></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム2</span></div>
+<dl class="pr"><dt>問題</dt><dd>期間5種のうちデータがあるのは1週と1ヶ月だけ。押しても変わらないボタンが多い。</dd>
+<dt>改善</dt><dd>市場の切り替えと、期間2つだけを残す。</dd></dl>
+<div class="diff">
+<div class="fn">操作ボタン<span><i class="m">19個</i><i class="p">→ 5個</i></span></div>
+<div class="d"><span class="w pills"><i>ランキング</i><i>連続</i><i>変動</i><i>出来高</i><i>連動</i></span></div>
+<div class="d"><span class="w pills"><i>NOW</i><i>1日</i><i>1週</i><i>1ヶ月</i><i>3ヶ月</i></span></div>
+<div class="d"><span class="w pills"><i>全テーマ</i><i>日本</i><i>米国</i><i>↑上昇</i><i>↓下降</i></span></div>
+<div class="d"><span class="w pills"><i>パフォーマンス</i><i>構成銘柄</i><i>出来高変動</i><i>連動</i></span></div>
+<div class="a"><span class="w pills lg"><i>全て</i><i>日本</i><i>米国</i></span></div>
+<div class="a"><span class="w pills lg"><i>1週</i><i>1ヶ月</i></span></div>
+</div>
+</article>
+
+<article class="card" id="A7">
+<div class="hd"><span class="no">A7</span><h2>条件カードの照合パネル</h2><label class="pick"><input type="checkbox" value="A7">採用</label></div>
+<div class="bs"><span>コスト <b>中</b><i class="pip"><i class="f"></i><i class="f"></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム1・3</span></div>
+<dl class="pr"><dt>問題</dt><dd>買いゾーンも反発確認もなく、平日夜に開いても買うかどうかを照合できない。</dd>
+<dt>改善</dt><dd>本命銘柄ごとに、ゾーン上限までの距離と4条件の○×を並べる。</dd></dl>
+<div class="diff">
+<div class="fn">条件の照合（12/30 終値）</div>
+<div class="d"><span>買いゾーン・反発確認</span><b>表示なし</b></div>
+<div class="a"><span class="w big">今夜の答え：買いなし<small>4銘柄ともゾーンに届いていない</small></span></div>
+<div class="a"><div class="w"><div class="px"><b>野村総研 ¥7,753</b><b class="no-go">あと -8.4%</b></div>ゾーン ¥6,900〜7,100
+<div class="four"><i>番手<b>—</b></i><i>ゾーン<b class="no-go">×</b></i><i>反発<b>—</b></i><i>過熱なし<b>○</b></i></div></div></div>
+<div class="a"><div class="w"><div class="px"><b>GMOグローバルサインHD ¥3,460</b><b class="no-go">あと -20.5%</b></div>ゾーン ¥2,650〜2,750
+<div class="four"><i>番手<b>—</b></i><i>ゾーン<b class="no-go">×</b></i><i>反発<b>—</b></i><i>過熱なし<b>○</b></i></div></div></div>
+<div class="a"><div class="w"><div class="px"><b>セグエ ¥1,193</b><b class="no-go">あと -21.2%</b></div>ゾーン ¥900〜940
+<div class="four"><i>番手<b>—</b></i><i>ゾーン<b class="no-go">×</b></i><i>反発<b>—</b></i><i>過熱なし<b>○</b></i></div></div></div>
+<div class="a"><div class="w"><div class="px"><b>サイバートラスト ¥4,215</b><b class="no-go">あと -34.8%</b></div>ゾーン ¥2,600〜2,750
+<div class="four"><i>番手<b>—</b></i><i>ゾーン<b class="no-go">×</b></i><i>反発<b>—</b></i><i>過熱なし<b class="no-go">×</b></i></div></div></div>
+<div class="a"><span>今月の例外枠 残り</span><b>— / 1</b></div>
+</div>
+<p class="memo">4条件は「1〜3番手」「ゾーン到達」「反発確認（前日高値超え＋5日線回復）」「25日線+40%未満」。番手はA8、反発は日足の取得後に○×が付きます。公開ページなので、保有情報は載せません。</p>
+</article>
+
+<article class="card" id="A8">
+<div class="hd"><span class="no">A8</span><h2>番手の定義を統一し、毎日の順位で決める</h2><label class="pick"><input type="checkbox" value="A8">採用</label></div>
+<div class="bs"><span>コスト <b>中</b><i class="pip"><i class="f"></i><i class="f"></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム1・3</span></div>
+<dl class="pr"><dt>問題</dt><dd>番手が固定の文字で基準がない。2・3番手が2銘柄ずつあり、野村総研は「出遅れ」なのに「本命」。</dd>
+<dt>改善</dt><dd>1週間騰落率の順位で毎日決める。番手と役割は別の欄に分ける。</dd></dl>
+<div class="diff">
+<div class="fn">構成銘柄の区分</div>
+<div class="d"><span>先導株</span><b>サイバートラスト</b></div>
+<div class="d"><span>2番手</span><b>HENNGE・セグエ</b></div>
+<div class="d"><span>3番手</span><b>CSC・GMO</b></div>
+<div class="d"><span>出遅れ（本命・冷静）</span><b>野村総研</b></div>
+<div class="h">番手：1週間騰落率の順位で毎日更新</div>
+<div class="a"><span>1位・2位・3位 → 1・2・3番手</span><b>買い対象</b></div>
+<div class="a"><span>4位以下</span><b>対象外</b></div>
+<div class="h">役割：番手とは別の欄</div>
+<div class="a"><span>本命</span><b>印を付ける</b></div>
+<div class="a"><span>雰囲気・思惑</span><b>順位が高くても対象外</b></div>
+</div>
+<p class="ask"><b>決めてほしいこと：</b>野村総研を「番手に入らなくても買える本命」と認めるか、対象外にするか。</p>
+</article>
+
+<article class="card" id="A9">
+<div class="hd"><span class="no">A9</span><h2>テーマ撤退信号（ルール18）</h2><label class="pick"><input type="checkbox" value="A9">採用</label></div>
+<div class="bs"><span>コスト <b>中</b><i class="pip"><i class="f"></i><i class="f"></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム1・3</span></div>
+<dl class="pr"><dt>問題</dt><dd>75日線からの乖離+58.6%は過熱の参考値だけで、撤退の条件まであとどれくらいか分からない。</dd>
+<dt>改善</dt><dd>黄・赤の信号と、そこまでの距離を出す。</dd></dl>
+<div class="diff">
+<div class="fn">日本 セキュリティ指数</div>
+<div class="d"><span>参考：75日線からの乖離</span><b>+58.6%</b></div>
+<div class="a"><div class="w sigs"><div><b>緑 新規可</b>下の条件に当たらない</div><div class="y"><b>黄 新規停止</b>75日線を割る</div><div class="r"><b>赤 撤退</b>高値から-20%、または75日線割れが20日連続</div></div></div>
+<div class="a"><span>75日線まで</span><b>約 -37%</b></div>
+<div class="a"><span>高値から（-20%で赤）</span><b>—</b></div>
+<div class="a"><div class="w"><div style="font-size:12.5px">指数がいま高値にある場合の、信号までの下落幅</div>
+<div class="dist" role="img" aria-label="高値から-20%で赤、約-37%で黄。赤が先に点く">
+<div class="ln"></div>
+<div class="k" style="left:8px;background:var(--ok)"></div><div class="k" style="left:50%;background:var(--stop)"></div><div class="k" style="left:92%;background:var(--warn)"></div>
+<span style="left:0;top:0">いま</span><span style="left:50%;top:0;transform:translateX(-50%)">赤 -20%</span><span style="right:0;top:0">黄 約-37%</span>
+<span style="left:50%;top:41px;transform:translateX(-50%)">↑ こちらが先に点く</span>
+</div></div></div>
+</div>
+<p class="memo">約-37%は、75日線が今の位置から動かない前提の計算です。赤が先に点きやすいので、高値からの下落率を主役にします。</p>
+</article>
+
+<article class="card" id="A10">
+<div class="hd"><span class="no">A10</span><h2>過熱を「買える／買えない」で表示</h2><label class="pick"><input type="checkbox" value="A10">採用</label></div>
+<div class="bs"><span>コスト <b>小</b><i class="pip"><i class="f"></i><i></i><i></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム3</span></div>
+<dl class="pr"><dt>問題</dt><dd>12月の上昇率が主役なので、買わないはずの雰囲気株が上位で目立つ。</dd>
+<dt>改善</dt><dd>25日線からの乖離を主役にし、+40%以上は「買わない」、+25〜40%は「注意」と出す。雰囲気株は灰色にする。</dd></dl>
+<div class="diff">
+<div class="fn">深掘り：セキュリティ/PQC</div>
+<div class="h">12月の上昇率（上位3銘柄）</div>
+<div class="d"><div class="w">
+<div class="br"><span>アクリート</span><div class="tr"><i style="width:98.4%;background:var(--stop)"></i></div><b>+275.6%</b></div>
+<div class="br"><span>ユビキタスAI<small>雰囲気・思惑</small></span><div class="tr"><i style="width:91%;background:var(--stop)"></i></div><b>+254.9%</b></div>
+<div class="br"><span>アズジェント<small>雰囲気・思惑</small></span><div class="tr"><i style="width:76.4%;background:var(--stop)"></i></div><b>+214.0%</b></div>
+</div></div>
+<div class="h">25日線からの乖離（12/30）</div>
+<div class="a"><div class="w">
+<div class="br ax"><span></span><div class="tr"><span style="left:18%">25</span><span style="left:36%">40%</span></div><b></b></div>
+<div class="br"><span>サイバートラスト<small><b>× 買わない</b></small></span><div class="tr th"><i style="width:62.8%;background:var(--stop)"></i><i class="g" style="left:20.8%"></i><i class="g" style="left:33.3%"></i></div><b>+75.4%</b></div>
+<div class="br"><span>GMO-GS<small><b>△ 注意</b></small></span><div class="tr th"><i style="width:26.4%;background:var(--warn)"></i><i class="g" style="left:20.8%"></i><i class="g" style="left:33.3%"></i></div><b>+31.7%</b></div>
+<div class="br"><span>セグエ<small><b>△ 注意</b></small></span><div class="tr th"><i style="width:23.7%;background:var(--warn)"></i><i class="g" style="left:20.8%"></i><i class="g" style="left:33.3%"></i></div><b>+28.4%</b></div>
+<div class="br"><span>HENNGE<small><b>△ 注意</b></small></span><div class="tr th"><i style="width:21.4%;background:var(--warn)"></i><i class="g" style="left:20.8%"></i><i class="g" style="left:33.3%"></i></div><b>+25.7%</b></div>
+<div class="br"><span>野村総研<small><b>○ 過熱なし</b></small></span><div class="tr th"><i style="width:6.3%;background:var(--ok)"></i><i class="g" style="left:20.8%"></i><i class="g" style="left:33.3%"></i></div><b>+7.5%</b></div>
+</div></div>
+<div class="a"><div class="w faint">
+<div class="br"><span>アズジェント<small>雰囲気・対象外</small></span><div class="tr th"><i style="width:94%;background:var(--mute)"></i><i class="g" style="left:20.8%"></i><i class="g" style="left:33.3%"></i></div><b>+112.8%</b></div>
+<div class="br"><span>ユビキタスAI<small>雰囲気・対象外</small></span><div class="tr th"><i style="width:63.5%;background:var(--mute)"></i><i class="g" style="left:20.8%"></i><i class="g" style="left:33.3%"></i></div><b>+76.2%</b></div>
+</div></div>
+</div>
+<p class="memo">「過熱なし」は買いの合図ではありません。買うかどうかはA7の4条件で見ます。GMO-GSはGMOグローバルサインHDの略。ワイハウは乖離が推定値のため省いています。</p>
+</article>
+
+<article class="card" id="A11">
+<div class="hd"><span class="no">A11</span><h2>3分類の判定基準を統一</h2><label class="pick"><input type="checkbox" value="A11">採用</label></div>
+<div class="bs"><span>コスト <b>小</b><i class="pip"><i class="f"></i><i></i><i></i></i></span><span>効果 <b>中</b></span><span>チーム1</span></div>
+<dl class="pr"><dt>問題</dt><dd>基準がなく、3日・1週・1ヶ月の数字が混在。PQC・量子は1ヶ月+16.5%でも失速になっている。</dd>
+<dt>改善</dt><dd>1ヶ月と1週の組み合わせで分け、「押し目候補」を新設する。基準は画面に書く。</dd></dl>
+<div class="diff">
+<div class="fn">テーマの状態</div>
+<div class="d"><span>急浮上・常勝・失速</span><b>基準の記載なし</b></div>
+<div class="h">1ヶ月 × 1週 → 分類</div>
+<div class="a"><span>強い × プラス</span><b>● 常勝</b></div>
+<div class="a"><span>弱い〜中 × 強い</span><b>▲ 急浮上</b></div>
+<div class="a"><span>強い × マイナス</span><b>◆ 押し目候補</b></div>
+<div class="a"><span>マイナス × マイナス</span><b>▼ 失速</b></div>
+<div class="h">例：PQC・量子（1ヶ月 ↑+16.5%、1週 ↓-9.2%）</div>
+<div class="d"><span>PQC・量子</span><b>▼ 失速</b></div>
+<div class="a"><span>PQC・量子</span><b>◆ 押し目候補</b></div>
+</div>
+<p class="ask"><b>決めてほしいこと：</b>「強い」「弱い〜中」を何%で区切るか。例では、+16.5%を「強い」と仮定しています。</p>
+</article>
+
+<article class="card" id="A12">
+<div class="hd"><span class="no">A12</span><h2>色の役割を整理</h2><label class="pick"><input type="checkbox" value="A12">採用</label></div>
+<div class="bs"><span>コスト <b>小</b><i class="pip"><i class="f"></i><i></i><i></i></i></span><span>効果 <b>中</b></span><span>チーム2</span></div>
+<dl class="pr"><dt>問題</dt><dd>急浮上（好機）と過熱（警戒）が同じオレンジで、見分けられない。</dd>
+<dt>改善</dt><dd>赤と青は騰落だけ、黄色は合図だけに使う。状態はアイコンと文字で示す。</dd></dl>
+<div class="diff">
+<div class="fn">バッジと色</div>
+<div class="d"><span>好機</span><b><i class="og">急浮上</i></b></div>
+<div class="d"><span>警戒</span><b><i class="og">過熱</i></b></div>
+<div class="a"><span>好機</span><b><i class="st">▲ 急浮上</i></b></div>
+<div class="a"><span>警戒</span><b><i class="st">⚠ 過熱</i></b></div>
+<div class="a"><span>そのほかの状態</span><b><i class="st">● 常勝</i> <i class="st">▼ 失速</i></b></div>
+<div class="a"><span>黄色は合図だけ</span><b><i class="sg">🔔 合図</i></b></div>
+<div class="a"><span>赤と青は騰落の数字だけ</span><b><span style="color:#c93434;background:#fff;border-radius:5px;padding:0 5px">↑上昇</span> <span style="color:#1c5cb0;background:#fff;border-radius:5px;padding:0 5px">↓下落</span></b></div>
+</div>
+</article>
+
+<article class="card" id="A13">
+<div class="hd"><span class="no">A13</span><h2>日足の自動取得と履歴保存</h2><label class="pick"><input type="checkbox" value="A13">採用</label></div>
+<div class="bs"><span>コスト <b>大</b><i class="pip"><i class="f"></i><i class="f"></i><i class="f"></i></i></span><span class="hi">効果 <b>高</b></span><span>チーム1</span></div>
+<dl class="pr"><dt>問題</dt><dd>数値をHTMLに手で書き写している。A1の誤りやA2の漏れの原因。</dd>
+<dt>改善</dt><dd>引け後に日足を自動で取り、日付別に保存して画面が読み込む。</dd></dl>
+<div class="diff">
+<div class="fn">データの流れ</div>
+<div class="d"><span class="w fl"><i>元データ</i>→<i>手作業で転記</i>→<i>HTMLに直書き</i></span></div>
+<div class="a"><span class="w fl"><i>引け後に日足を取得</i>→<i>日付別JSON</i>→<i>画面が読む</i></span></div>
+<div class="h">できるようになること</div>
+<div class="d"><span>連続・変動・出来高タブ</span><b>空</b></div>
+<div class="a"><span>連続・変動・出来高タブ</span><b>表示できる</b></div>
+<div class="a"><span>取得に失敗した銘柄</span><b>「古い値」と表示</b></div>
+</div>
+<p class="memo">A7の反発確認、A8の毎日更新、A9の信号にも日足が必要です。A13を見送る場合は、対象銘柄の日足だけ個別に取得します。</p>
+</article>
+
+<article class="card" id="A14">
+<div class="hd"><span class="no">A14</span><h2>連動率を計算</h2><label class="pick"><input type="checkbox" value="A14">採用</label></div>
+<div class="bs"><span>コスト <b>中</b><i class="pip"><i class="f"></i><i class="f"></i><i></i></i></span><span>効果 <b>中</b></span><span>チーム1</span><span><b>A13が前提</b></span></div>
+<dl class="pr"><dt>問題</dt><dd>連動率が「—」で、米国の合図から日本の1〜3番手へつながらない。</dd>
+<dt>改善</dt><dd>米国の当日と日本の翌営業日を比べ、60日の相関と上がった割合を出す。</dd></dl>
+<div class="diff">
+<div class="fn">連動：米国 → 日本</div>
+<div class="d"><span class="w fl"><i>米国 セキュリティ</i>→<i>連動率 —</i>→<i>銘柄なし</i></span></div>
+<div class="a"><span class="w fl"><i>米国 セキュリティ</i>→<i>連動率を計算</i>→<i>日本の1〜3番手</i></span></div>
+<div class="h">表示する数字（計算はこれから）</div>
+<div class="a"><span>60日相関 <i class="t">米国当日 × 日本翌営業日</i></span><b>—</b></div>
+<div class="a"><span>米国が上がった翌営業日に日本も上がった割合</span><b>—%（—件）</b></div>
+</div>
+</article>
+
+<section class="card" id="pick">
+<h2>採用する番号を伝える</h2>
+<p class="note">番号を選んでコピーし、そのまま返信してください。「A1とA4を採用」のように、番号を書くだけでもかまいません。</p>
+<div class="chips" id="chips" role="group" aria-label="採用する番号"></div>
+<button type="button" class="sug" id="sug">迷ったら：コスト小・効果高の5件（A1・A2・A4・A6・A10）を選ぶ</button>
+<p class="out" id="out" aria-live="polite">採用：まだ選んでいません</p>
+<p class="ask" id="dep" hidden>A14にはA13のデータが必要です。A13も一緒に選ぶことをお勧めします。</p>
+<div class="act"><button type="button" class="go" id="copy" disabled>コピーする</button><button type="button" id="clear">すべて外す</button></div>
+</section>
+
+<footer>
+<p>データ時点：日本・米国セクターとも 2026-12-30 終値。3チームの提案を統合し、重複を除いた内容です。売買を推奨するものではありません。</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var KEY='trend-improve-2027-01-01';
+  var boxes=[].slice.call(document.querySelectorAll('.pick input'));
+  var chips=document.getElementById('chips'),out=document.getElementById('out'),
+      copy=document.getElementById('copy'),dep=document.getElementById('dep');
+  var saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){}
+
+  boxes.forEach(function(b){
+    b.checked=saved.indexOf(b.value)>=0;
+    var c=document.createElement('button');
+    c.type='button';c.textContent=b.value;
+    c.addEventListener('click',function(){b.checked=!b.checked;render();});
+    chips.appendChild(c);
+    b.chip=c;
+    b.addEventListener('change',render);
+  });
+
+  function picked(){return boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});}
+
+  function render(){
+    var p=picked();
+    boxes.forEach(function(b){
+      b.chip.setAttribute('aria-pressed',String(b.checked));
+      document.getElementById(b.value).classList.toggle('on',b.checked);
+      document.querySelector('.map a[href="#'+b.value+'"]').classList.toggle('on',b.checked);
+    });
+    out.textContent=p.length?'採用：'+p.join('、')+'（'+p.length+'件）':'採用：まだ選んでいません';
+    dep.hidden=!(p.indexOf('A14')>=0&&p.indexOf('A13')<0);
+    copy.disabled=!p.length;
+    copy.textContent='コピーする';
+    try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){}
+  }
+
+  function selectText(){
+    var r=document.createRange();r.selectNodeContents(out);
+    var s=getSelection();s.removeAllRanges();s.addRange(r);
+    copy.textContent='上の文字を長押しでコピー';
+  }
+  copy.addEventListener('click',function(){
+    if(!navigator.clipboard)return selectText();
+    navigator.clipboard.writeText(out.textContent).then(function(){copy.textContent='コピーしました';},selectText);
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false;});render();
+  });
+  document.getElementById('sug').addEventListener('click',function(){
+    var s=['A1','A2','A4','A6','A10'];
+    boxes.forEach(function(b){b.checked=s.indexOf(b.value)>=0;});render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
