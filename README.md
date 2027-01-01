@@ -9,6 +9,7 @@
 
 | ファイル | 内容 | 共有日 |
 |---|---|---|
+| [global-banks-2027-outlook-2027-01-01.html](https://kobayashi-kei.github.io/html-repo/global-banks-2027-outlook-2027-01-01.html) | 大手外銀9社の2027年マーケット見通し ― 1タブ1レポート、S&P500目標・EPS・金利・選好セクター比較 | 2027-01-01 |
 | [goals-2027.html](https://kobayashi-kei.github.io/html-repo/goals-2027.html) | 2027年の目標 ― お金・暮らし・成長の3本柱、週2時間の配分バー、年間タイムライン | 2027-01-01 |
 | [trend-dashboard-improvements-2027-01-01.html](https://kobayashi-kei.github.io/html-repo/trend-dashboard-improvements-2027-01-01.html) | トレンドダッシュボード改善提案14件 ― diff風、採用チェック付き | 2027-01-01 |
 | [trend-dashboard-trial-2027-01-01.html](https://kobayashi-kei.github.io/html-repo/trend-dashboard-trial-2027-01-01.html) | テーマトレンド ダッシュボード試作 ― 急浮上／常勝／失速、強さランキング、セキュリティ深掘り | 2027-01-01 |

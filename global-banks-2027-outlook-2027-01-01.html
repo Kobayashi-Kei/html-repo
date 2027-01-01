@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大手外銀 2027年マーケット見通し</title>
+<style>
+:root{
+  color-scheme:light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --muted:#b4b4b4;
+  --data:#257de0; --data-soft:#cce3fd; --link:#1b64be;
+  --good:#006c10; --good-bg:#eaf6ec; --bad:#b32a2b; --bad-bg:#fcecec;
+  --theme-bg:#eef5fd;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#a6a6a6;
+    --grid:#303030; --axis:#474747; --muted:#6a6a6a;
+    --data:#338ced; --data-soft:#123a6b; --link:#84b9f3;
+    --good:#53c556; --good-bg:#12271a; --bad:#f08a8b; --bad-bg:#321919;
+    --theme-bg:#14243a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  font-size:16px;line-height:1.7;overflow-wrap:anywhere;line-break:strict}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+a{color:var(--link)}
+h1{font-size:1.5rem;line-height:1.4;margin:28px 0 4px}
+h2{font-size:1.2rem;line-height:1.5;margin:0 0 12px}
+h3{font-size:1rem;line-height:1.5;margin:28px 0 8px}
+p{margin:0 0 10px}
+.sub,.note{color:var(--ink2);font-size:.875rem}
+.note{margin:8px 0 0}
+:focus-visible{outline:2px solid var(--data);outline-offset:2px}
+
+/* サマリー */
+.summary{padding:20px 0 28px}
+.summary section{margin-top:28px}
+.common{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.common li{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:14px 16px}
+.common b{display:block;margin-bottom:4px}
+.common span{font-size:.9375rem}
+.charts{display:grid;gap:24px;background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.charts>div{min-width:0}
+.charts h3{margin:0 0 10px}
+.reading{margin-top:12px;background:var(--theme-bg);border-radius:10px;padding:14px 16px}
+.reading p:last-child{margin:0}
+
+/* 横棒 */
+.b{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.6em;gap:8px;align-items:center;min-height:30px;font-size:.875rem}
+.b .n{line-height:1.3}
+.b .t{display:block;border-left:1px solid var(--axis)}
+.b .t i{display:block;height:14px;background:var(--data);border-radius:0 4px 4px 0;width:calc(var(--v) / var(--max) * 100%)}
+.b .t i+i{margin-top:2px}
+.b .v{font-variant-numeric:tabular-nums;line-height:1.3}
+.gray{background:var(--muted)!important}
+a.b{color:inherit;text-decoration:none;border-radius:6px}
+a.b:hover{background:var(--theme-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8125rem;color:var(--ink2);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--data);margin-right:6px}
+
+/* 表 */
+details{margin-top:12px;background:var(--surface);border:1px solid var(--grid);border-radius:10px}
+summary{cursor:pointer;padding:12px 16px;font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:.875rem;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-top:1px solid var(--grid)}
+thead th{color:var(--ink2);font-weight:600}
+tbody th{position:sticky;left:0;background:var(--surface);width:112px}
+td{font-variant-numeric:tabular-nums}
+
+/* タブ */
+.tabs{position:sticky;top:0;z-index:5;background:var(--surface);border-top:1px solid var(--grid);border-bottom:1px solid var(--grid)}
+.tablist{display:flex;overflow-x:auto;max-width:960px;margin:0 auto;padding:0 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tablist button{flex:0 0 auto;font:inherit;font-size:.9375rem;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:12px;min-height:48px;cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--data)}
+.tablist button:focus-visible{outline-offset:-3px}
+
+/* レポート */
+.panel{padding:24px 0 36px;border-bottom:1px solid var(--grid)}
+.panel[hidden]{display:none}
+.meta{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:0 0 16px;font-size:.875rem}
+.meta dt{color:var(--ink2)}
+.meta dd{margin:0}
+.src{display:inline-block;border:1px solid var(--axis);border-radius:5px;padding:0 7px;margin:0 4px 2px 0;font-size:.8125rem}
+.concl{font-size:1.0625rem;font-weight:600;border-left:4px solid var(--data);padding-left:12px;margin:0 0 18px}
+.stance{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;max-width:460px;margin-bottom:10px}
+.stance .lab{grid-column:1/-1;font-size:.875rem;color:var(--ink2)}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.meter i{height:12px;background:var(--data-soft)}
+.meter i:first-child{border-radius:6px 0 0 6px}
+.meter i:last-child{border-radius:0 6px 6px 0}
+.meter .on{background:var(--data)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:0}
+.nums div{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:11px 13px}
+.nums dt{font-size:.8125rem;color:var(--ink2);line-height:1.5}
+.nums dd{margin:2px 0 0;font-size:1.1875rem;font-weight:600;line-height:1.35}
+.nums small{display:block;font-size:.8125rem;font-weight:400;color:var(--ink2);line-height:1.5;margin-top:2px}
+.fig{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:14px 16px}
+.cols{display:grid;gap:12px}
+.cols>*{min-width:0}
+
+/* S&P500レンジ図 */
+.pos{position:relative;height:112px}
+.pos::before{content:"";position:absolute;left:0;right:0;top:55px;height:1px;background:var(--axis)}
+.pos>*{position:absolute;left:calc((var(--v) - 5000) / 5500 * 100%)}
+.pos .r{left:calc((var(--lo) - 5000) / 5500 * 100%);width:calc((var(--hi) - var(--lo)) / 5500 * 100%);top:51px;height:9px;border-radius:5px;background:var(--data-soft)}
+.pos .k{top:46px;width:2px;height:19px;margin-left:-1px;background:var(--muted)}
+.pos .m{top:48px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--data);box-shadow:0 0 0 2px var(--surface)}
+.pos .s{top:51px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--surface);border:2px solid var(--data)}
+.pos .u,.pos .d{transform:translateX(-50%);text-align:center;font-size:.75rem;line-height:1.35;white-space:nowrap}
+.pos .u{top:0;font-weight:700;font-size:.875rem}
+.pos .d{top:72px;color:var(--ink2)}
+
+.why{margin:0;padding-left:1.5em}
+.why li{margin-bottom:8px}
+.why li::marker{font-weight:700;color:var(--link)}
+.pick{border-radius:10px;padding:12px 15px}
+.pick h3{margin:0 0 6px}
+.pick ul,.risk{margin:0;padding-left:1.25em}
+.pick li,.risk li{margin-bottom:4px}
+.like{background:var(--good-bg)} .like h3{color:var(--good)}
+.avoid{background:var(--bad-bg)} .avoid h3{color:var(--bad)}
+.theme{background:var(--theme-bg);border-radius:10px;padding:14px 16px;margin-top:28px}
+.theme h3{margin:0 0 8px}
+.theme p{margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:.8125rem}
+.chips li{border:1px solid var(--axis);border-radius:6px;padding:2px 8px;color:var(--ink2)}
+.chips .on{background:var(--link);border-color:var(--link);color:var(--surface);font-weight:600}
+.origin{margin:20px 0 0;font-size:.875rem}
+footer{padding:24px 0 48px;font-size:.875rem;color:var(--ink2)}
+footer ul{margin:0;padding-left:1.25em}
+@media (min-width:720px){
+  .common{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .charts,.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h1{font-size:1.75rem}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>大手外銀 2027年マーケット見通し</h1>
+  <p class="sub">9社のレポートを1タブに1本ずつ整理。作成日 2027-01-01。「—」は手元の資料で確認できない項目。</p>
+</header>
+
+<main>
+<div class="wrap"><div class="summary">
+
+  <section style="margin-top:8px">
+    <h2>9社に共通する見方</h2>
+    <ol class="common">
+      <li><b>1. 2027年も増益は続く</b><span>S&amp;P500のEPS成長率は、9社とも+11〜19%の範囲。ただしゴールドマンは米国の増益率を36%→11%と見るなど、伸びは前年より鈍る。</span></li>
+      <li><b>2. AI投資は柱であり、弱点でもある</b><span>投資の継続を見込みつつ、7社が投資の減速・資金調達・集中のいずれかをリスクに挙げる（GS、MS、JPM、BofA、ドイツ、UBS、バークレイズ）。</span></li>
+      <li><b>3. 金利が株価評価を左右する</b><span>MS・BofAは政策金利4.25〜4.50%、UBSは4.50%を想定。ドイツはあと3回の利上げ方向、ゴールドマンは2027年後半の利下げ方向で、ここが最も割れている。</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>S&amp;P500の年末目標とEPS予想</h2>
+    <div class="charts">
+      <div>
+        <h3>2027年末のS&amp;P500目標</h3>
+        <div style="--max:9000">
+          <a class="b" href="#db"><span class="n">ドイツ銀</span><span class="t"><i style="--v:9000"></i></span><span class="v">9,000</span></a>
+          <a class="b" href="#gs"><span class="n">ゴールドマン</span><span class="t"><i style="--v:8700"></i></span><span class="v">8,700</span></a>
+          <a class="b" href="#ms"><span class="n">モルスタ</span><span class="t"><i style="--v:8700"></i></span><span class="v">8,700</span></a>
+          <a class="b" href="#barclays"><span class="n">バークレイズ</span><span class="t"><i style="--v:8700"></i></span><span class="v">8,700</span></a>
+          <a class="b" href="#hsbc"><span class="n">HSBC</span><span class="t"><i style="--v:8500"></i></span><span class="v">8,500</span></a>
+          <a class="b" href="#citi"><span class="n">Citi</span><span class="t"><i style="--v:8300"></i></span><span class="v">8,300</span></a>
+          <a class="b" href="#ubs"><span class="n">UBS</span><span class="t"><i style="--v:8200"></i></span><span class="v">8,200</span></a>
+          <a class="b" href="#bofa"><span class="n">BofA</span><span class="t"><i style="--v:7800"></i></span><span class="v">7,800</span></a>
+          <a class="b" href="#jpm"><span class="n">JPモルガン</span><span class="t"><i style="--v:7700"></i></span><span class="v">7,700</span></a>
+        </div>
+        <p class="note">行を押すと各社のタブへ移動。JPモルガンはリサーチ部門の数字。</p>
+      </div>
+      <div>
+        <h3>2027年のS&amp;P500 EPS予想（ドル）</h3>
+        <div style="--max:434">
+          <div class="b"><span class="n">ドイツ銀</span><span class="t"><i style="--v:430"></i></span><span class="v">430</span></div>
+          <div class="b"><span class="n">ゴールドマン</span><span class="t"></span><span class="v">—</span></div>
+          <div class="b"><span class="n">モルスタ</span><span class="t"><i style="--v:420"></i></span><span class="v">420</span></div>
+          <div class="b"><span class="n">バークレイズ</span><span class="t"><i style="--v:434"></i></span><span class="v">434</span></div>
+          <div class="b"><span class="n">HSBC</span><span class="t"><i style="--v:425"></i></span><span class="v">425</span></div>
+          <div class="b"><span class="n">Citi</span><span class="t"><i style="--v:415"></i></span><span class="v">415</span></div>
+          <div class="b"><span class="n">UBS</span><span class="t"></span><span class="v">—</span></div>
+          <div class="b"><span class="n">BofA</span><span class="t"><i style="--v:420"></i></span><span class="v">420</span></div>
+          <div class="b"><span class="n">JPモルガン</span><span class="t"><i style="--v:415"></i></span><span class="v">415</span></div>
+        </div>
+        <p class="note">並びは目標の図と同じ。ゴールドマンとUBSはドル額が手元の資料にない。</p>
+      </div>
+    </div>
+    <div class="reading">
+      <p><b>読み方：</b>EPS予想は415〜434ドルに集中している。目標の差は、主にPER（金利）評価の差から生まれている。</p>
+      <p>分かりやすいのはモルスタとBofA。EPSはどちらも420ドルなのに、目標は8,700と7,800で900ポイント違う。</p>
+    </div>
+
+    <details>
+      <summary>9社の数字を表で比べる</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="9社の数字の比較表">
+        <table>
+          <thead><tr><th scope="col">銀行</th><th scope="col">S&amp;P500目標</th><th scope="col">弱気／強気</th><th scope="col">EPS</th><th scope="col">EPS成長率</th><th scope="col">想定PER</th><th scope="col">金利の見方</th><th scope="col">出典種別</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ゴールドマン</th><td>8,700</td><td>—</td><td>—</td><td>+11%（米国）</td><td>—</td><td>2027年後半に利下げ方向。米10年4.6〜4.65%</td><td>公式公開</td></tr>
+            <tr><th scope="row">モルスタ</th><td>8,700</td><td>6,000／10,000</td><td>420ドル</td><td>+14%</td><td>—</td><td>4.25〜4.50%で据え置き、利下げは2028年</td><td>公式公開</td></tr>
+            <tr><th scope="row">JPモルガン</th><td>7,700（リサーチ）</td><td>—</td><td>415ドル</td><td>+13%</td><td>—</td><td>金融政策が最大リスク</td><td>PB：公式公開<br>リサーチ：—</td></tr>
+            <tr><th scope="row">BofA</th><td>7,800</td><td>6,600／8,500</td><td>420ドル</td><td>+14%</td><td>18.6倍</td><td>4.25〜4.50%が2027年末まで続く</td><td>報道ベース</td></tr>
+            <tr><th scope="row">Citi</th><td>8,300</td><td>6,900／8,800</td><td>415ドル</td><td>+11.3%</td><td>実績20.0倍<br>予想18.4倍</td><td>—</td><td>報道ベース</td></tr>
+            <tr><th scope="row">ドイツ銀</th><td>9,000</td><td>—</td><td>430ドル</td><td>+19%</td><td>—</td><td>あと3回利上げ方向。米10年5.05%</td><td>報道ベース</td></tr>
+            <tr><th scope="row">UBS</th><td>8,200</td><td>5,500〜9,500（4シナリオ）</td><td>—</td><td>約+15%</td><td>—</td><td>政策金利4.50%、米10年4.75%</td><td>公式公開</td></tr>
+            <tr><th scope="row">バークレイズ</th><td>8,700</td><td>6,450／9,400</td><td>434ドル</td><td>+15%</td><td>—</td><td>お金の価格（金利）が決め手の一つ</td><td>PB：公式公開<br>リサーチ：報道ベース</td></tr>
+            <tr><th scope="row">HSBC</th><td>8,500</td><td>—</td><td>425ドル</td><td>+16%</td><td>20倍</td><td>2027年3月に最後の+25bp、その後据え置き</td><td>報道ベース</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</div></div>
+
+<div class="tabs" id="tabs">
+  <div class="tablist" role="tablist" aria-label="銀行を選ぶ">
+    <button type="button" role="tab" id="t-gs" aria-controls="p-gs" aria-selected="true">ゴールドマン</button>
+    <button type="button" role="tab" id="t-ms" aria-controls="p-ms" aria-selected="false">モルスタ</button>
+    <button type="button" role="tab" id="t-jpm" aria-controls="p-jpm" aria-selected="false">JPモルガン</button>
+    <button type="button" role="tab" id="t-bofa" aria-controls="p-bofa" aria-selected="false">BofA</button>
+    <button type="button" role="tab" id="t-citi" aria-controls="p-citi" aria-selected="false">Citi</button>
+    <button type="button" role="tab" id="t-db" aria-controls="p-db" aria-selected="false">ドイツ銀</button>
+    <button type="button" role="tab" id="t-ubs" aria-controls="p-ubs" aria-selected="false">UBS</button>
+    <button type="button" role="tab" id="t-barclays" aria-controls="p-barclays" aria-selected="false">バークレイズ</button>
+    <button type="button" role="tab" id="t-hsbc" aria-controls="p-hsbc" aria-selected="false">HSBC</button>
+  </div>
+</div>
+
+<div class="wrap" id="panels">
+
+<!-- ゴールドマン -->
+<article class="panel" role="tabpanel" id="p-gs" aria-labelledby="t-gs">
+  <h2>ゴールドマン・サックス</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>Global Markets Outlook 2027: Growing Pains</dd>
+    <dt>公表日</dt><dd>2026-11-12（公式公開 11-16）</dd>
+    <dt>出典種別</dt><dd><span class="src">公式公開</span></dd>
+  </dl>
+  <p class="concl">強気を続けるが、増益率は大きく鈍る。地域と銘柄を分散し、選別する年。</p>
+  <div class="stance"><span class="lab">強気度（5段階、当ページの整理）</span><span class="meter" role="img" aria-label="5段階中4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>強気</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500目標</dt><dd>8,700</dd></div>
+    <div><dt>EPS成長率（米国）</dt><dd>+11%<small>EPSのドル額は—</small></dd></div>
+    <div><dt>米10年金利</dt><dd>4.6〜4.65%<small>日本10年 2.75%</small></dd></div>
+    <div><dt>TOPIX目標</dt><dd>4,500</dd></div>
+    <div><dt>世界GDP</dt><dd>+2.8%</dd></div>
+    <div><dt>世界インフレ率</dt><dd>3.7→2.6%<small>コア 2.9→2.4%</small></dd></div>
+    <div><dt>世界株リターン</dt><dd>約+11%<small>現地通貨。ドルでは約+14%</small></dd></div>
+    <div><dt>先進国10年債リターン</dt><dd>約+6.5%<small>現地通貨。ドルでは約+9%</small></dd></div>
+    <div><dt>金</dt><dd>4,650ドル<small>下方修正</small></dd></div>
+    <div><dt>コモディティ</dt><dd>約0〜-2%</dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500目標の位置</b>
+      <div class="pos" role="img" aria-label="ゴールドマンの目標8,700を他社の目標と並べた図">
+        <i class="k" style="--v:7700"></i><i class="k" style="--v:7800"></i><i class="k" style="--v:8200"></i><i class="k" style="--v:8300"></i><i class="k" style="--v:8500"></i><i class="k" style="--v:9000"></i>
+        <i class="m" style="--v:8700"></i><span class="u" style="--v:8700">目標<br>8,700</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。弱気・強気シナリオは—。</p>
+    </div>
+    <div class="fig">
+      <b>EPS成長率の鈍化（前年→2027年）</b>
+      <div class="legend" style="margin-top:6px"><span><i class="gray"></i>前年</span><span><i></i>2027年</span></div>
+      <div style="--max:80">
+        <div class="b"><span class="n">米国</span><span class="t"><i class="gray" style="--v:36"></i><i style="--v:11"></i></span><span class="v">36%<br>11%</span></div>
+        <div class="b"><span class="n">欧州</span><span class="t"><i class="gray" style="--v:18"></i><i style="--v:7"></i></span><span class="v">18%<br>7%</span></div>
+        <div class="b"><span class="n">日本</span><span class="t"><i class="gray" style="--v:24"></i><i style="--v:9"></i></span><span class="v">24%<br>9%</span></div>
+        <div class="b"><span class="n">アジア</span><span class="t"><i class="gray" style="--v:80"></i><i style="--v:30"></i></span><span class="v">約80%<br>30%未満</span></div>
+      </div>
+      <p class="note">アジアの2027年は上限の30%で描画。</p>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>増益は続く。ただし米国は36→11%、日本は24→9%と、どの地域も伸びが鈍る。</li>
+    <li>世界のインフレ率は3.7%から2.6%へ下がる見通し。</li>
+    <li>FRBとECBは2027年後半に利下げ方向。金利の見方は市場よりハト派。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好</h3><ul><li>米国株・日本株（オーバーウエート）</li><li>成長株、選別したディフェンシブ、原油・金利低下の恩恵を受ける株</li><li>米国：ハイパースケーラー、電力</li><li>アジア：韓国メモリ、光ネットワーク、フィジカルAI、電力</li><li>欧州の中ではテック、防衛、再エネ</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重</h3><ul><li>欧州株（アンダーウエート）</li><li>コモディティ（リターン約0〜-2%）</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>イラン情勢とエネルギー</li><li>債券市場と財政</li><li>AI投資のピークが前倒しになること</li></ul>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li class="on">● 電力</li><li class="on">● 光</li><li class="on">● フィジカルAI</li><li class="on">● 防衛</li><li class="on">● 日本株</li><li>– 質の高いバランスシート</li></ul>
+    <p>9社で重なりが最も多い。防衛は欧州株の文脈。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://www.goldmansachs.com/insights/articles/global-stocks-expected-to-rally-in-2027-as-earnings-growth-slows" target="_blank" rel="noopener">Goldman Sachs「Global stocks expected to rally in 2027 as earnings growth slows」</a></p>
+</article>
+
+<!-- モルスタ -->
+<article class="panel" role="tabpanel" id="p-ms" aria-labelledby="t-ms">
+  <h2>モルガン・スタンレー</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>2027 Global Investment Outlook: The Year to Embrace Risk</dd>
+    <dt>公表日</dt><dd>2026-11-18（Wealth版 12-01）</dd>
+    <dt>出典種別</dt><dd><span class="src">公式公開</span></dd>
+  </dl>
+  <p class="concl">リスクを取る年。ただし財務と利益率の質を重視する。</p>
+  <div class="stance"><span class="lab">強気度（5段階、当ページの整理）</span><span class="meter" role="img" aria-label="5段階中5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>かなり強気</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500目標</dt><dd>8,700<small>弱気6,000／強気10,000</small></dd></div>
+    <div><dt>EPS（2027年）</dt><dd>420ドル<small>+14%</small></dd></div>
+    <div><dt>政策金利</dt><dd>4.25〜4.50%<small>利下げは2028年</small></dd></div>
+    <div><dt>TOPIX目標</dt><dd>4,800</dd></div>
+    <div><dt>MSCI欧州目標</dt><dd>3,030</dd></div>
+    <div><dt>新興国株（EM）目標</dt><dd>1,760</dd></div>
+    <div><dt>金</dt><dd>5,250ドル</dd></div>
+    <div><dt>ブレント原油</dt><dd>75ドル</dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500目標とシナリオの幅</b>
+      <div class="pos" role="img" aria-label="弱気6,000、目標8,700、強気10,000">
+        <i class="r" style="--lo:6000;--hi:10000"></i>
+        <i class="k" style="--v:7700"></i><i class="k" style="--v:7800"></i><i class="k" style="--v:8200"></i><i class="k" style="--v:8300"></i><i class="k" style="--v:8500"></i><i class="k" style="--v:9000"></i>
+        <i class="s" style="--v:6000"></i><i class="s" style="--v:10000"></i>
+        <i class="m" style="--v:8700"></i><span class="u" style="--v:8700">目標<br>8,700</span>
+        <span class="d" style="--v:6000">弱気<br>6,000</span><span class="d" style="--v:10000">強気<br>10,000</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。</p>
+    </div>
+    <div class="fig">
+      <b>EPSとAI投資の見通し</b>
+      <div style="--max:458;margin-top:8px">
+        <div class="b"><span class="n">EPS 2027年</span><span class="t"><i style="--v:420"></i></span><span class="v">420ドル</span></div>
+        <div class="b"><span class="n">EPS 2028年</span><span class="t"><i style="--v:458"></i></span><span class="v">458ドル</span></div>
+      </div>
+      <div style="--max:1.8;margin-top:10px">
+        <div class="b"><span class="n">AI投資 2027年</span><span class="t"><i style="--v:1.7"></i></span><span class="v">1.7兆ドル</span></div>
+        <div class="b"><span class="n">AI投資 2028年</span><span class="t"><i style="--v:1.8"></i></span><span class="v">1.8兆ドル</span></div>
+      </div>
+      <p class="note">EPSとAI投資は別の目盛り。</p>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>米国・日本・新興国のEPSがいずれも10%超伸びる。</li>
+    <li>AI投資は2027年1.7兆ドル、2028年1.8兆ドルと高水準が続く。</li>
+    <li>FRBは12月と3月に利上げした後、4.25〜4.50%で据え置くと想定。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好</h3><ul><li>世界株（最大のオーバーウエート）</li><li>工業株（景気敏感株の本命）</li><li>強いバランスシート、安定した利益率、現金創出力を持つ企業</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重</h3><ul><li>コモディティ、現金（アンダーウエート）</li><li>債券・クレジットは中立</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>想定以上にタカ派なFRB</li><li>高い資金調達コスト</li><li>AI企業のフリーキャッシュフロー悪化</li></ul>
+  <p class="note">注：12月下旬には、同社エコノミストによる3回利上げ（4.75〜5.00%）という見通しも報じられた。社内でも金利の見方に幅がある。</p>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li>– 電力</li><li>– 光</li><li>– フィジカルAI</li><li>– 防衛</li><li class="on">● 日本株</li><li class="on">● 質の高いバランスシート</li></ul>
+    <p>財務の強さを選別基準に置く点と、AI投資・日本株への前向きな見方が重なる。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027" target="_blank" rel="noopener">Morgan Stanley「Stock Market Investment Outlook 2027」</a></p>
+</article>
+
+<!-- JPモルガン -->
+<article class="panel" role="tabpanel" id="p-jpm" aria-labelledby="t-jpm">
+  <h2>JPモルガン</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>リサーチ：Lakos-Bujas氏の米国株見通し（レポート名は—）<br>プライベートバンク：Japan in 2027（出典ページ）ほか</dd>
+    <dt>公表日</dt><dd>リサーチ：12月15日に下方修正<br>プライベートバンク：11月</dd>
+    <dt>出典種別</dt><dd>プライベートバンク <span class="src">公式公開</span><br>リサーチ <span class="src">報道ベース（Reuters等）</span></dd>
+  </dl>
+  <p class="concl">慎重なリサーチと、強気のプライベートバンク（PB）。見解が割れているため、平均せずに並べて読む。</p>
+  <div class="stance"><span class="lab">強気度・リサーチ（5段階、当ページの整理）</span><span class="meter" role="img" aria-label="5段階中2"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>慎重</b></div>
+  <div class="stance"><span class="lab">強気度・プライベートバンク</span><span class="meter" role="img" aria-label="5段階中4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>強気</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500目標（リサーチ）</dt><dd>7,700<small>8,200から下方修正。9社で最低</small></dd></div>
+    <div><dt>EPS（リサーチ）</dt><dd>415ドル<small>+13%。430ドルから下方修正</small></dd></div>
+    <div><dt>金利</dt><dd>—</dd></div>
+    <div><dt>米国株の上昇余地（PB）</dt><dd>15〜20%</dd></div>
+    <div><dt>景気後退確率（PB）</dt><dd>30%</dd></div>
+    <div><dt>原油（PB）</dt><dd>75ドル方向</dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500目標の位置（リサーチ）</b>
+      <div class="pos" role="img" aria-label="目標7,700、修正前は8,200">
+        <i class="r" style="--lo:7700;--hi:8200"></i>
+        <i class="k" style="--v:7800"></i><i class="k" style="--v:8300"></i><i class="k" style="--v:8500"></i><i class="k" style="--v:8700"></i><i class="k" style="--v:9000"></i>
+        <i class="s" style="--v:8200"></i>
+        <i class="m" style="--v:7700"></i><span class="u" style="--v:7700">目標<br>7,700</span>
+        <span class="d" style="--v:8200">修正前<br>8,200</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。弱気・強気シナリオは—。</p>
+    </div>
+    <div class="fig">
+      <b>部門ごとの見方</b>
+      <div class="scroll">
+        <table style="min-width:0">
+          <thead><tr><th scope="col">論点</th><th scope="col">リサーチ</th><th scope="col">PB</th></tr></thead>
+          <tbody>
+            <tr><td>米国株</td><td>目標を下方修正</td><td>15〜20%の上昇余地</td></tr>
+            <tr><td>AI・テック</td><td>投資の資金調達難を懸念</td><td>大型テックを選好</td></tr>
+            <tr><td>日本</td><td>—</td><td>高確信の選好市場</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>リサーチ：金融政策が最大のリスク。FRBが成長よりインフレ抑制を優先する恐れがある。</li>
+    <li>リサーチ：AI投資の資金調達が難しくなる。</li>
+    <li>PB：景気拡大は続くが、誤差の余地は薄い。日本はリフレ継続と財政拡張が支え、日銀の引き締めと緩やかな円高でも回復は崩れない。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好（PB）</h3><ul><li>米国の大型テック</li><li>日本：半導体製造装置、先端素材、自動化</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重（リサーチ）</h3><ul><li>米国株全体に慎重（目標とEPSを下方修正）</li><li>個別の回避セクターは—</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>インフレを優先するFRBの金融政策</li><li>AI投資の資金調達難</li><li>景気後退（PBは確率30%と想定）</li></ul>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li>– 電力</li><li>– 光</li><li class="on">● フィジカルAI</li><li>– 防衛</li><li class="on">● 日本株</li><li>– 質の高いバランスシート</li></ul>
+    <p>PBの日本株の見方（製造装置・先端素材・自動化）が重なる。自動化はフィジカルAIに近い領域として数えた。リサーチはAI投資の資金面に慎重。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://privatebank.jpmorgan.com/apac/en/insights/markets-and-investing/asf/japan-in-2027-the-reflation-story-has-further-to-run" target="_blank" rel="noopener">J.P. Morgan Private Bank「Japan in 2027: The reflation story has further to run」</a><br>リサーチ部門の目標引き下げは<a href="https://www.monoscoops.com/story/jpmorgan-sp-wall-street-forecast-170ffa95/" target="_blank" rel="noopener">Reuters等の報道をまとめた記事</a>による（原典レポートは非公開）。</p>
+</article>
+
+<!-- BofA -->
+<article class="panel" role="tabpanel" id="p-bofa" aria-labelledby="t-bofa">
+  <h2>バンク・オブ・アメリカ（BofA）</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>2027 Year-Ahead</dd>
+    <dt>公表日</dt><dd>2026-11-24</dd>
+    <dt>出典種別</dt><dd><span class="src">報道ベース</span></dd>
+  </dl>
+  <p class="concl">秋の調整で入口は改善した。それでも目標は10月の高値に届かず、行って戻るだけの「往復」と見る。</p>
+  <div class="stance"><span class="lab">強気度（5段階、当ページの整理）</span><span class="meter" role="img" aria-label="5段階中2"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>慎重</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500目標</dt><dd>7,800<small>弱気6,600／強気8,500</small></dd></div>
+    <div><dt>EPS（2027年）</dt><dd>420ドル<small>+14%</small></dd></div>
+    <div><dt>政策金利</dt><dd>4.25〜4.50%<small>2027年末まで続く見立て</small></dd></div>
+    <div><dt>想定PER</dt><dd>18.6倍</dd></div>
+    <div><dt>AI投資が想定比-20%の場合</dt><dd>EPS約-8%</dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500目標とシナリオの幅</b>
+      <div class="pos" role="img" aria-label="弱気6,600、目標7,800、強気8,500">
+        <i class="r" style="--lo:6600;--hi:8500"></i>
+        <i class="k" style="--v:7700"></i><i class="k" style="--v:8200"></i><i class="k" style="--v:8300"></i><i class="k" style="--v:8700"></i><i class="k" style="--v:9000"></i>
+        <i class="s" style="--v:6600"></i><i class="s" style="--v:8500"></i>
+        <i class="m" style="--v:7800"></i><span class="u" style="--v:7800">目標<br>7,800</span>
+        <span class="d" style="--v:6600">弱気<br>6,600</span><span class="d" style="--v:8500">強気<br>8,500</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。強気シナリオでもモルスタの基本目標8,700に届かない。</p>
+    </div>
+    <div class="fig">
+      <b>EPSの水準（ドル）と前年比</b>
+      <div style="--max:450;margin-top:8px">
+        <div class="b"><span class="n">2026年<br>+35%</span><span class="t"><i class="gray" style="--v:370"></i></span><span class="v">370</span></div>
+        <div class="b"><span class="n">2027年<br>+14%</span><span class="t"><i style="--v:420"></i></span><span class="v">420</span></div>
+        <div class="b"><span class="n">2028年<br>+7%</span><span class="t"><i class="gray" style="--v:450"></i></span><span class="v">450</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>増益率は2026年+35%、2027年+14%、2028年+7%と下がっていく。</li>
+    <li>想定PERは18.6倍。EPSが同じ420ドルのモルスタとは目標が900ポイント違い、差はPER評価から生じる。</li>
+    <li>新規発行の増加と自社株買いの減少で、株式の需給が重くなる。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好</h3><ul><li>—（手元の資料に記載なし）</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重</h3><ul><li>S&amp;P500全体の上値に慎重</li><li>個別の回避セクターは—</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>AI設備投資の下振れ（想定比-20%ならEPS約-8%）</li><li>新規発行の増加と自社株買いの減少</li><li>4.25〜4.50%の政策金利が長く続くこと</li></ul>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li>– 電力</li><li>– 光</li><li>– フィジカルAI</li><li>– 防衛</li><li>– 日本株</li><li>– 質の高いバランスシート</li></ul>
+    <p>重なりはAIインフラのみで、投資が減った場合の下振れ要因として扱われている。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://www.thestreet.com/investing/stocks/bank-of-america-resets-2027-sp-500-target-after-market-pullback" target="_blank" rel="noopener">TheStreet「Bank of America resets 2027 S&amp;P 500 target after market pullback」</a></p>
+</article>
+
+<!-- Citi -->
+<article class="panel" role="tabpanel" id="p-citi" aria-labelledby="t-citi">
+  <h2>Citi</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>2027 US Equity Strategy Outlook</dd>
+    <dt>公表日</dt><dd>2026-12-30</dd>
+    <dt>出典種別</dt><dd><span class="src">報道ベース</span></dd>
+  </dl>
+  <p class="concl">上昇を見込むが、道中は荒い（bumpy climb）。テック株の評価修復が主な押し上げ役。</p>
+  <div class="stance"><span class="lab">強気度（5段階、当ページの整理）</span><span class="meter" role="img" aria-label="5段階中4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>強気</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500目標</dt><dd>8,300<small>弱気6,900／強気8,800</small></dd></div>
+    <div><dt>EPS（2027年）</dt><dd>415ドル<small>+11.3%</small></dd></div>
+    <div><dt>金利</dt><dd>—</dd></div>
+    <div><dt>6月時点の通過点</dt><dd>7,800</dd></div>
+    <div><dt>想定PER</dt><dd>実績20.0倍<small>予想18.4倍</small></dd></div>
+    <div><dt>EPS（2028年）</dt><dd>450ドル<small>+8.4%。コンセンサス以下</small></dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500目標とシナリオの幅</b>
+      <div class="pos" role="img" aria-label="弱気6,900、6月7,800、年末目標8,300、強気8,800">
+        <i class="r" style="--lo:6900;--hi:8800"></i>
+        <i class="k" style="--v:7700"></i><i class="k" style="--v:8200"></i><i class="k" style="--v:8500"></i><i class="k" style="--v:8700"></i><i class="k" style="--v:9000"></i>
+        <i class="s" style="--v:6900"></i><i class="s" style="--v:7800"></i><i class="s" style="--v:8800"></i>
+        <i class="m" style="--v:8300"></i><span class="u" style="--v:8300">年末目標<br>8,300</span>
+        <span class="d" style="--v:6900">弱気<br>6,900</span><span class="d" style="--v:7800">6月<br>7,800</span><span class="d" style="--v:8800">強気<br>8,800</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。</p>
+    </div>
+    <div class="fig">
+      <b>EPSの水準（ドル）と前年比</b>
+      <div style="--max:450;margin-top:8px">
+        <div class="b"><span class="n">2027年<br>+11.3%</span><span class="t"><i style="--v:415"></i></span><span class="v">415</span></div>
+        <div class="b"><span class="n">2028年<br>+8.4%</span><span class="t"><i class="gray" style="--v:450"></i></span><span class="v">450</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>2026年後半のテック株調整でPERが下がり、出発点の割高感が和らいだ。</li>
+    <li>テック株の評価修復が、指数を押し上げる主因になる。</li>
+    <li>EPSは2027年+11.3%、2028年+8.4%と増加が続く。ただし2028年はコンセンサス以下。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好</h3><ul><li>テック（オーバーウエート）</li><li>ヘルスケア（オーバーウエート）</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重</h3><ul><li>半導体・エネルギー（下方修正リスクを指摘）</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>半導体とエネルギーの業績下方修正</li><li>年間を通じた値動きの荒さ</li></ul>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li>– 電力</li><li>– 光</li><li>– フィジカルAI</li><li>– 防衛</li><li>– 日本株</li><li>– 質の高いバランスシート</li></ul>
+    <p>テックには前向きだが、半導体は下方修正に注意という見方で、AIインフラの中でも濃淡がある。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://fminsiders.com/citi-sp500-target-2027/" target="_blank" rel="noopener">FM Insiders（CitiのS&amp;P500 2027年目標に関する記事）</a></p>
+</article>
+
+<!-- ドイツ銀 -->
+<article class="panel" role="tabpanel" id="p-db" aria-labelledby="t-db">
+  <h2>ドイツ銀行</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>2027 Global Outlook</dd>
+    <dt>公表日</dt><dd>2026-11-24／25</dd>
+    <dt>出典種別</dt><dd><span class="src">報道ベース</span></dd>
+  </dl>
+  <p class="concl">9社で最も高い9,000を掲げる。同時に「高い期待、高いリスク」とし、値動きの大きい年を想定する。</p>
+  <div class="stance"><span class="lab">強気度（5段階、当ページの整理。株式の見方）</span><span class="meter" role="img" aria-label="5段階中5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>かなり強気</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500目標</dt><dd>9,000<small>9社で最高</small></dd></div>
+    <div><dt>EPS（2027年）</dt><dd>430ドル<small>+19%</small></dd></div>
+    <div><dt>米10年金利</dt><dd>5.05%<small>FRBはあと3回利上げ方向</small></dd></div>
+    <div><dt>STOXX600目標</dt><dd>750</dd></div>
+    <div><dt>世界GDP</dt><dd>+3.5%</dd></div>
+    <div><dt>金</dt><dd>5,000ドル</dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500目標の位置</b>
+      <div class="pos" role="img" aria-label="ドイツ銀の目標9,000を他社の目標と並べた図">
+        <i class="k" style="--v:7700"></i><i class="k" style="--v:7800"></i><i class="k" style="--v:8200"></i><i class="k" style="--v:8300"></i><i class="k" style="--v:8500"></i><i class="k" style="--v:8700"></i>
+        <i class="m" style="--v:9000"></i><span class="u" style="--v:9000">目標<br>9,000</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。弱気・強気シナリオは—。</p>
+    </div>
+    <div class="fig">
+      <b>EPS成長率も9社で最も高い</b>
+      <div style="--max:19;margin-top:8px">
+        <div class="b"><span class="n">ドイツ銀</span><span class="t"><i style="--v:19"></i></span><span class="v">+19%</span></div>
+        <div class="b"><span class="n">HSBC</span><span class="t"><i class="gray" style="--v:16"></i></span><span class="v">+16%</span></div>
+        <div class="b"><span class="n">バークレイズ</span><span class="t"><i class="gray" style="--v:15"></i></span><span class="v">+15%</span></div>
+        <div class="b"><span class="n">UBS</span><span class="t"><i class="gray" style="--v:15"></i></span><span class="v">約+15%</span></div>
+        <div class="b"><span class="n">モルスタ</span><span class="t"><i class="gray" style="--v:14"></i></span><span class="v">+14%</span></div>
+        <div class="b"><span class="n">BofA</span><span class="t"><i class="gray" style="--v:14"></i></span><span class="v">+14%</span></div>
+        <div class="b"><span class="n">JPモルガン</span><span class="t"><i class="gray" style="--v:13"></i></span><span class="v">+13%</span></div>
+        <div class="b"><span class="n">Citi</span><span class="t"><i class="gray" style="--v:11.3"></i></span><span class="v">+11.3%</span></div>
+        <div class="b"><span class="n">ゴールドマン</span><span class="t"><i class="gray" style="--v:11"></i></span><span class="v">+11%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>資金流入と自社株買いという需給の枠組みで、株高を説明している。</li>
+    <li>EPSは430ドル、+19%と9社で最も高い伸びを見込む。</li>
+    <li>世界GDPは+3.5%成長を想定する。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好</h3><ul><li>テック</li><li>米国、アジア</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重</h3><ul><li>クレジット全般に慎重</li><li>半導体、ネオクラウド、データセンターのクレジット（アンダーウエート。プットでのヘッジを提案）</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>高い期待が外れた場合の反動と、大きな値動き</li><li>米10年5.05%、追加利上げという高金利</li><li>AI関連企業の信用リスク</li></ul>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li>– 電力</li><li>– 光</li><li>– フィジカルAI</li><li>– 防衛</li><li>– 日本株</li><li>– 質の高いバランスシート</li></ul>
+    <p>テック株は選好する一方、データセンターなどの社債には慎重で、株と債券で評価が逆になる。アジア選好に日本が含まれるかは—。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://www.gulf-times.com/article/738851/business/deutsche-bank-sees-sp-500-hitting-9000-by-end-of-2027" target="_blank" rel="noopener">Gulf Times「Deutsche Bank sees S&amp;P 500 hitting 9,000 by end of 2027」</a></p>
+</article>
+
+<!-- UBS -->
+<article class="panel" role="tabpanel" id="p-ubs" aria-labelledby="t-ubs">
+  <h2>UBSグローバル・ウェルス・マネジメント</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>Year Ahead 2027: Sustaining Resilience</dd>
+    <dt>公表日</dt><dd>2026-11-18</dd>
+    <dt>出典種別</dt><dd><span class="src">公式公開</span></dd>
+  </dl>
+  <p class="concl">世界株をAttractiveからNeutralへ引き下げ。リスクに見合う魅力は、債券とコモディティが株を上回ると見る。</p>
+  <div class="stance"><span class="lab">強気度（5段階、当ページの整理。株式の見方）</span><span class="meter" role="img" aria-label="5段階中3"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>中立</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500基本シナリオ</dt><dd>8,200</dd></div>
+    <div><dt>EPS成長率</dt><dd>約+15%<small>S&amp;P500とユーロ圏。ドル額は—</small></dd></div>
+    <div><dt>政策金利（基本）</dt><dd>4.50%<small>米10年 4.75%</small></dd></div>
+    <div><dt>アジア（日本除く）EPS</dt><dd>+20%</dd></div>
+    <div><dt>世界のAI投資</dt><dd>1.0→1.5兆ドル<small>2026年→2028年</small></dd></div>
+    <div><dt>S&amp;P500上位10社の比率</dt><dd>39%</dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500の4つのシナリオ</b>
+      <div class="pos" role="img" aria-label="AIバスト5,500、金利リセット7,000、基本8,200、Goldilocks 9,500">
+        <i class="r" style="--lo:5500;--hi:9500"></i>
+        <i class="k" style="--v:7700"></i><i class="k" style="--v:7800"></i><i class="k" style="--v:8300"></i><i class="k" style="--v:8500"></i><i class="k" style="--v:8700"></i><i class="k" style="--v:9000"></i>
+        <i class="s" style="--v:5500"></i><i class="s" style="--v:7000"></i><i class="s" style="--v:9500"></i>
+        <i class="m" style="--v:8200"></i><span class="u" style="--v:8200">基本<br>8,200</span>
+        <span class="d" style="--v:5500">AIバスト<br>5,500</span><span class="d" style="--v:7000">金利リセット<br>7,000</span><span class="d" style="--v:9500">Goldilocks<br>9,500</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。</p>
+    </div>
+    <div class="fig">
+      <b>リスクに見合う魅力の順位</b>
+      <div class="scroll">
+        <table style="min-width:0">
+          <thead><tr><th scope="col">順位</th><th scope="col">資産</th></tr></thead>
+          <tbody>
+            <tr><td>1（最良）</td><td>債券、コモディティ</td></tr>
+            <tr><td>2</td><td>株式</td></tr>
+            <tr><td>3（最下位）</td><td>現金</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>増益は続く（S&amp;P500とユーロ圏が約+15%）が、リスクとの見合いでは債券とコモディティが上。</li>
+    <li>上位10社が指数の39%を占める。テック集中を避けるため、米国株は均等加重を選ぶ。</li>
+    <li>下振れの幅が大きい。金利リセットで7,000、AIバストで5,500まで想定する。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好</h3><ul><li>地域ではユーロ圏、業種では工業・ヘルスケア</li><li>米国株は均等加重</li><li>2〜10年の中期債</li><li>金、銅、電力網</li><li>ポンド、新興国通貨のキャリー</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重</h3><ul><li>米国テックへの集中</li><li>現金（魅力は最下位）</li><li>スイスフラン（アンダーウエート）</li><li>ドルは均衡と見る</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>AIバスト（S&amp;P500は5,500）</li><li>金利リセット（同7,000）</li><li>上位10社への集中</li></ul>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li class="on">● 電力</li><li>– 光</li><li>– フィジカルAI</li><li>– 防衛</li><li>– 日本株</li><li>– 質の高いバランスシート</li></ul>
+    <p>電力網の選好が電力テーマと重なる。AI投資の拡大は見込むが、テック集中は避ける立場。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/year-ahead.html" target="_blank" rel="noopener">UBS「Year Ahead 2027」</a></p>
+</article>
+
+<!-- バークレイズ -->
+<article class="panel" role="tabpanel" id="p-barclays" aria-labelledby="t-barclays">
+  <h2>バークレイズ</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>Private Bank Outlook 2027: Until the Music Stops</dd>
+    <dt>公表日</dt><dd>2026-11-16</dd>
+    <dt>出典種別</dt><dd>プライベートバンク <span class="src">公式公開</span><br>リサーチ <span class="src">報道ベース</span></dd>
+  </dl>
+  <p class="concl">株とAIテーマの強気を続ける。決め手はエネルギー価格と、お金の価格である金利。</p>
+  <div class="stance"><span class="lab">強気度（5段階、当ページの整理。株式の見方）</span><span class="meter" role="img" aria-label="5段階中4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>強気</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500目標</dt><dd>8,700<small>8,800から小幅下方修正。弱気6,450／強気9,400</small></dd></div>
+    <div><dt>EPS（2027年）</dt><dd>434ドル<small>+15%。ドル額を確認できた7社で最高</small></dd></div>
+    <div><dt>金利</dt><dd>—<small>水準の数字は手元の資料になし</small></dd></div>
+    <div><dt>STOXX600目標</dt><dd>725</dd></div>
+    <div><dt>世界GDP</dt><dd>+3.2%</dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500目標とシナリオの幅</b>
+      <div class="pos" role="img" aria-label="弱気6,450、目標8,700、強気9,400">
+        <i class="r" style="--lo:6450;--hi:9400"></i>
+        <i class="k" style="--v:7700"></i><i class="k" style="--v:7800"></i><i class="k" style="--v:8200"></i><i class="k" style="--v:8300"></i><i class="k" style="--v:8500"></i><i class="k" style="--v:9000"></i>
+        <i class="s" style="--v:6450"></i><i class="s" style="--v:9400"></i>
+        <i class="m" style="--v:8700"></i><span class="u" style="--v:8700">目標<br>8,700</span>
+        <span class="d" style="--v:6450">弱気<br>6,450</span><span class="d" style="--v:9400">強気<br>9,400</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。</p>
+    </div>
+    <div class="fig">
+      <b>シナリオの確率</b>
+      <div style="--max:50;margin-top:8px">
+        <div class="b"><span class="n">基本</span><span class="t"><i style="--v:50"></i></span><span class="v">50%</span></div>
+        <div class="b"><span class="n">スタグフレーション</span><span class="t"><i style="--v:15"></i></span><span class="v">15%</span></div>
+        <div class="b"><span class="n">減速・AI調整</span><span class="t"><i style="--v:15"></i></span><span class="v">15%</span></div>
+        <div class="b"><span class="n">財政ショック</span><span class="t"><i style="--v:10"></i></span><span class="v">10%</span></div>
+        <div class="b"><span class="n">AI主導の強い回復</span><span class="t"><i style="--v:10"></i></span><span class="v">10%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>EPSは434ドル、+15%。半導体とハードウェアがS&amp;P500の増益の半分以上を担う。</li>
+    <li>2027年は、AIを導入した企業の損益に効果が見え始める年になる。</li>
+    <li>AIによる生産性の向上は、大きくはないが実在すると見る。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好</h3><ul><li>世界株（リサーチ、オーバーウエート）、米国株</li><li>AIテーマ（オーバーウエート継続）</li><li>テック、エネルギー、ヘルスケア</li><li>モメンタム、質、低ボラティリティの組み合わせ</li><li>実物資産・インフラ、ヘッジファンド</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重</h3><ul><li>債券（リサーチ、アンダーウエート）</li><li>国債に慎重。持つなら年限は中腹、高品質</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>半導体・ハードウェアへの増益の集中</li><li>エネルギー価格と金利</li><li>スタグフレーション、AI調整、財政ショック</li></ul>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li>– 電力</li><li>– 光</li><li>– フィジカルAI</li><li>– 防衛</li><li>– 日本株</li><li class="on">● 質の高いバランスシート</li></ul>
+    <p>AIテーマの継続と「質」の重視が重なる（バランスシートへの直接の言及ではなく、質を選ぶ方針として数えた）。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://privatebank.barclays.com/insights/outlook-2027-11-2026/until-the-music-stops/" target="_blank" rel="noopener">Barclays Private Bank「Until the Music Stops」</a></p>
+</article>
+
+<!-- HSBC -->
+<article class="panel" role="tabpanel" id="p-hsbc" aria-labelledby="t-hsbc">
+  <h2>HSBC</h2>
+  <dl class="meta">
+    <dt>レポート</dt><dd>US Equity Strategy 2027 Outlook: The Climb to 8,500</dd>
+    <dt>公表日</dt><dd>2026-12-14</dd>
+    <dt>出典種別</dt><dd><span class="src">報道ベース</span></dd>
+  </dl>
+  <p class="concl">増益の鈍化は悪化ではなく正常化。AIの収益化に確信が持てれば、PERの回復余地があると見る。</p>
+  <div class="stance"><span class="lab">強気度（5段階、当ページの整理）</span><span class="meter" role="img" aria-label="5段階中4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>強気</b></div>
+
+  <h3>主要数字</h3>
+  <dl class="nums">
+    <div><dt>S&amp;P500目標</dt><dd>8,500</dd></div>
+    <div><dt>EPS（2027年）</dt><dd>425ドル<small>+16%</small></dd></div>
+    <div><dt>FRBの利上げ</dt><dd>+25bp<small>2027年3月が最後、その後据え置き。水準は—</small></dd></div>
+    <div><dt>想定PER</dt><dd>20倍<small>公表当時は16.6倍</small></dd></div>
+    <div><dt>ハイパースケーラー設備投資</dt><dd>約1.1兆ドル</dd></div>
+    <div><dt>世界GDP</dt><dd>+2.7%</dd></div>
+  </dl>
+
+  <h3>図で見る</h3>
+  <div class="cols">
+    <div class="fig">
+      <b>S&amp;P500目標の位置</b>
+      <div class="pos" role="img" aria-label="HSBCの目標8,500を他社の目標と並べた図">
+        <i class="k" style="--v:7700"></i><i class="k" style="--v:7800"></i><i class="k" style="--v:8200"></i><i class="k" style="--v:8300"></i><i class="k" style="--v:8700"></i><i class="k" style="--v:9000"></i>
+        <i class="m" style="--v:8500"></i><span class="u" style="--v:8500">目標<br>8,500</span>
+      </div>
+      <p class="note">灰色の線は他社の目標。弱気・強気シナリオは—。</p>
+    </div>
+    <div class="fig">
+      <b>GDP成長率の見通し</b>
+      <div style="--max:4.7;margin-top:8px">
+        <div class="b"><span class="n">中国</span><span class="t"><i style="--v:4.7"></i></span><span class="v">+4.7%</span></div>
+        <div class="b"><span class="n">世界</span><span class="t"><i class="gray" style="--v:2.7"></i></span><span class="v">+2.7%</span></div>
+        <div class="b"><span class="n">米国</span><span class="t"><i style="--v:2.3"></i></span><span class="v">+2.3%</span></div>
+        <div class="b"><span class="n">ユーロ圏</span><span class="t"><i style="--v:1.0"></i></span><span class="v">+1.0%</span></div>
+        <div class="b"><span class="n">日本</span><span class="t"><i style="--v:0.9"></i></span><span class="v">+0.9%</span></div>
+      </div>
+      <p class="note">灰色は世界全体。</p>
+    </div>
+  </div>
+
+  <h3>根拠</h3>
+  <ol class="why">
+    <li>EPSは425ドル、+16%。伸びの鈍化は正常化の範囲と見る。</li>
+    <li>AIの収益化への確信が強まれば、業績と株価評価のずれが埋まる（PER 16.6倍→20倍）。</li>
+    <li>FRBの利上げは2027年3月の+25bpで終わり、その後は据え置き。</li>
+  </ol>
+
+  <h3>選好と回避</h3>
+  <div class="cols">
+    <div class="pick like"><h3>＋ 選好</h3><ul><li>テック（MSFT、AMZN、META、ORCL、GOOGL）</li><li>工業</li><li>低所得層向けの消費にも機会</li></ul></div>
+    <div class="pick avoid"><h3>－ 回避・慎重</h3><ul><li>金融（利益環境が厳しい）</li></ul></div>
+  </div>
+
+  <h3>リスク</h3>
+  <ul class="risk"><li>リスクの明示は手元の資料では—</li><li>目標はPERが16.6倍から20倍へ上がることを前提としており、AI収益化への確信が弱まれば前提が崩れる（当ページの読み）</li></ul>
+
+  <div class="theme">
+    <h3>小林のテーマへの含意</h3>
+    <ul class="chips" aria-label="テーマとの重なり"><li class="on">● AIインフラ</li><li>– 電力</li><li>– 光</li><li>– フィジカルAI</li><li>– 防衛</li><li>– 日本株</li><li>– 質の高いバランスシート</li></ul>
+    <p>重なりはハイパースケーラーの設備投資（約1.1兆ドル）が中心。日本はGDP見通しのみで、株の評価は—。セキュリティ・PQCへの直接言及はなし。</p>
+  </div>
+  <p class="origin">出典：<a href="https://economictimes.indiatimes.com/markets/us-stocks/news/hsbc-sees-sp-500-rising-to-8500-by-2027-end-on-earnings-strength/articleshow/136747318.cms" target="_blank" rel="noopener">The Economic Times「HSBC sees S&amp;P 500 rising to 8,500 by 2027-end on earnings strength」</a></p>
+</article>
+
+</div>
+</main>
+
+<footer><div class="wrap">
+  <ul>
+    <li>公表時期が各社で違うため、目標までの上昇率を単純に比べることはできない。</li>
+    <li>JPモルガンやバークレイズのように、部門によって見解や担当範囲が違う銀行がある。</li>
+    <li>強気度とテーマの重なりは当ページの整理で、各行の公式な評価ではない。</li>
+    <li>このページは情報の整理であり、投資助言ではない。特定の銘柄やテーマの購入を勧めるものではない。</li>
+  </ul>
+</div></footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var list = document.querySelector('.tablist');
+  var bar = document.getElementById('tabs');
+  var panels = document.getElementById('panels');
+
+  function select(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    list.scrollLeft = tab.offsetLeft - list.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+    if (focus) tab.focus({preventScroll:true});
+  }
+  function toTop(){
+    var y = panels.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight;
+    window.scrollTo(0, y);
+  }
+  function fromHash(){
+    var tab = document.getElementById('t-' + location.hash.slice(1));
+    if (!tab) return false;
+    select(tab);
+    toTop();
+    return true;
+  }
+  function pick(tab, focus){
+    var stuck = bar.getBoundingClientRect().top <= 0;
+    select(tab, focus);
+    history.replaceState(null, '', '#' + tab.id.slice(2));
+    if (stuck) toTop();
+  }
+
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ pick(tab); });
+    tab.addEventListener('keydown', function(e){
+      var n = {ArrowRight:i + 1, ArrowLeft:i - 1, Home:0, End:tabs.length - 1}[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      pick(tabs[(n + tabs.length) % tabs.length], true);
+    });
+  });
+  document.querySelectorAll('a.b').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      pick(document.getElementById('t-' + a.getAttribute('href').slice(1)), true);
+      toTop();
+    });
+  });
+  window.addEventListener('hashchange', fromHash);
+  if (!fromHash()) select(tabs[0]);
+})();
+</script>
+</body>
+</html>
