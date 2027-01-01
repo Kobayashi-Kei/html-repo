@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>トレンドダッシュボード試作（2027-01-01）</title>
 <style>
-:root{color-scheme:light;--page:#f3f5f8;--card:#fff;--soft:#f3f5f9;--ink:#16202c;--sub:#566273;--line:#dde3ea;--axis:#8a95a4;
---pos:#bd2626;--neg:#1c5cb0;--up:#d03b3b;--down:#2a78d6;
---hot:#b45309;--hot-t:#fdf0e0;--win:#0f766e;--win-t:#e0f3f0;--slow:#5b6472;--slow-t:#e9ecf0;--sig:#fbb315;--sig-t:#fff3d1}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0d1218;--card:#18202a;--soft:#212b37;--ink:#edf1f6;--sub:#a5b1c0;--line:#2c3846;--axis:#66758a;
---pos:#ff9292;--neg:#8cbcf8;--up:#e66767;--down:#3987e5;
---hot-t:#3d2810;--win-t:#123833;--slow-t:#2b3440;--sig-t:#40330c}}
+/* 色の役割：赤・青＝騰落の数字だけ／黄＝合図だけ／状態＝アイコンと文字（無彩色） */
+:root{color-scheme:light;--page:#f3f5f8;--card:#fff;--soft:#f0f3f7;--ink:#16202c;--sub:#566273;--line:#dde3ea;--axis:#8a95a4;--navy:#14315c;
+--pos:#bd2626;--neg:#1c5cb0;--up:#d03b3b;--down:#2a78d6;--sig:#fbb315;--sig-t:#fff3d1;
+--k1:#2b3644;--k2:#7c8898;--k3:#b9c2cd;--inv:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0d1218;--card:#18202a;--soft:#222c38;--ink:#edf1f6;--sub:#a5b1c0;--line:#2c3846;--axis:#66758a;--navy:#27508c;
+--pos:#ff9292;--neg:#8cbcf8;--up:#e66767;--down:#3987e5;--sig-t:#40330c;
+--k1:#dfe5ec;--k2:#8593a5;--k3:#4d5a6a;--inv:#16202c}}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -18,147 +19,157 @@ body{background:var(--page);color:var(--ink);font:15px/1.6 system-ui,-apple-syst
 main{max-width:960px;margin:0 auto;padding:12px 12px 40px}
 i{font-style:normal}
 button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
-.pos{color:var(--pos)}.neg{color:var(--neg)}
+:focus-visible{outline:3px solid var(--axis);outline-offset:2px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.na{color:var(--sub);font-weight:400}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.na{color:var(--sub);font-weight:400}
 
-/* ヘッダー */
-header{background:#14315c;color:#fff;border-radius:16px;padding:16px 14px}
-h1{font-size:22px;line-height:1.3}
-.asof{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+header{background:#14315c;color:#fff;border-radius:16px;padding:14px}
+h1{font-size:20px;line-height:1.3}
+.asof{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .asof span{background:#ffffff24;border-radius:8px;padding:2px 9px;font-size:12.5px}
-.asof b{font-variant-numeric:tabular-nums}
-.seg{display:flex;gap:4px;margin-top:10px}
-.seg button{flex:1 1 auto;min-width:0;min-height:40px;padding:4px;border:1px solid #ffffff4d;border-radius:9px;background:transparent;color:#fff;font-size:13px;line-height:1.3}
-.seg button[aria-pressed=true]{background:#fff;border-color:#fff;color:#14315c;font-weight:700}
-.main-tabs{margin-top:14px}
-.main-tabs button{border-width:0 0 3px;border-color:#ffffff40;border-radius:0;min-height:44px}
-.main-tabs button[aria-pressed=true]{background:transparent;border-color:var(--sig);color:#fff}
-.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 10px}
-.legend{font-size:12.5px;margin-top:10px;color:#dbe5f3}
 
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin-top:12px;scroll-margin-top:8px}
+/* 操作は5個だけ */
+.bar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;background:var(--page);padding:8px 0}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{flex:1 1 0;min-width:0;min-height:42px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:14px;padding:0 2px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin-bottom:12px;scroll-margin-top:68px}
 h2{font-size:18px;line-height:1.4}
-h2 .no{display:inline-block;font-size:13px;font-variant-numeric:tabular-nums;background:#14315c;color:#fff;border-radius:6px;padding:0 7px;margin-right:8px;vertical-align:2px}
-h3{font-size:15px;line-height:1.4;margin:16px 0 6px}
+h3{font-size:15px;line-height:1.4;margin:18px 0 6px}
 .cap{font-size:13px;color:var(--sub);margin:2px 0 10px}
-.foot{font-size:13px;color:var(--sub);margin-top:10px}
-.off{display:inline-block;border:1px solid var(--axis);border-radius:6px;padding:0 7px;font-size:12px;font-weight:400;color:var(--sub);line-height:1.6;white-space:nowrap}
-.empty{border:1.5px dashed var(--axis);border-radius:12px;padding:18px 12px;text-align:center;color:var(--sub);font-size:13.5px}
-.empty b{display:block;color:var(--ink);font-size:15px}
+.foot{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.55}
+.chip{display:inline-block;background:var(--soft);color:var(--sub);border-radius:6px;padding:0 6px;font-size:12px;font-weight:400;line-height:1.7;white-space:nowrap}
+.st{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;line-height:1.55;white-space:nowrap}
+.sg{display:inline-block;background:var(--sig);color:#16202c;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;line-height:1.75;white-space:nowrap}
 
-/* 01〜04への移動 */
-.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px}
-.jump a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:9px;padding:7px 2px;font-size:12.5px;line-height:1.35}
-.jump small{display:block;color:var(--sub);font-size:12px}
+/* 今夜の結論 */
+.answer{font-size:22px;font-weight:700;line-height:1.35;margin-top:2px}
+.answer small{display:block;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:2px}
+.concl{margin-top:12px;border-top:1px solid var(--line)}
+.concl a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 8px;align-items:baseline;padding:10px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.concl a.sig{background:var(--sig-t)}
+.concl .ic{font-size:17px;text-align:center}
+.concl b{font-size:16.5px;line-height:1.4}
+.concl small{display:block;font-size:13px;font-weight:400;color:var(--sub);line-height:1.5}
+.mood{font-size:14px;line-height:1.6;margin-top:12px}
 
-/* バッジ */
-.b{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;line-height:1.75;white-space:nowrap}
-.b.hot{background:var(--hot);color:#fff}
-.b.win{background:var(--win);color:#fff}
-.b.slow{background:var(--slow);color:#fff}
-.b.sig{background:var(--sig);color:#16202c}
-.b.cand{border:1.5px dashed var(--hot);color:var(--ink);line-height:1.55}
-.b.mk{background:var(--soft);color:var(--sub)}
+/* 条件の照合 */
+.cards{display:grid;gap:10px;margin-top:10px}
+.cards>*{min-width:0}
+.cd{border:1px solid var(--line);border-radius:12px;padding:12px}
+.cd .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px}
+.cd .top b{font-size:16px}
+.cd .zl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:13px;color:var(--sub)}
+.cd .zl b{color:var(--ink);font-size:15px}
+.far{position:relative;height:10px;border-radius:5px;background:var(--soft);margin:6px 0 10px}
+.far i{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--k2)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.four div{background:var(--soft);border-radius:8px;text-align:center;font-size:12px;line-height:1.4;padding:5px 1px;color:var(--sub)}
+.four b{display:block;font-size:19px;line-height:1.3;color:var(--ink)}
+.four .ng{background:var(--k1);color:var(--inv)}
+.four .ng b{color:var(--inv)}
+.why{font-size:13px;margin-top:8px}
 
-/* 3分類 */
-.states{display:grid;gap:10px;margin-top:12px}
-.state{border-radius:12px;padding:12px;min-width:0}
-.state.hot{background:var(--hot-t);border-top:5px solid var(--hot)}
-.state.win{background:var(--win-t);border-top:5px solid var(--win)}
-.state.slow{background:var(--slow-t);border-top:5px solid var(--slow)}
-.state h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline}
-.state h3 small{font-size:13px;color:var(--sub);font-weight:400}
-.th{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;background:var(--card);border-radius:9px;padding:9px 10px;margin-top:6px}
-.th>b{font-size:15px}
-.th .v{font-size:18px;font-weight:700;text-align:right}
-.th small{font-size:12.5px;color:var(--sub);grid-column:1/-1}
-.px{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
-.px span{background:var(--soft);border-radius:7px;padding:4px 6px;font-size:12px;color:var(--sub);line-height:1.45}
-.px b{display:block;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+/* 判定基準の表 */
+.rule{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:13px;margin:0 -4px}
+.rule th{font-weight:400;color:var(--sub);line-height:1.35;padding:2px;font-size:12.5px}
+.rule td{background:var(--soft);border-radius:8px;text-align:center;font-weight:700;padding:7px 2px}
+.rule col:first-child{width:96px}
 
-/* 表 */
-table{width:100%;border-collapse:collapse;table-layout:fixed}
-th{font-size:12px;line-height:1.35;color:var(--sub);text-align:right;vertical-align:bottom;padding:4px 2px;border-bottom:2px solid var(--line)}
-td{padding:9px 2px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-weight:700}
-.l{text-align:left}.c{text-align:center}
-td .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
-tr.hit td{background:var(--sig-t)}
-.ref{display:block;font-size:12.5px;color:var(--sub);font-weight:400;margin-top:3px}
-.rk .c1{width:32px}.rk .c2{width:38px}.rk .c4{width:78px}.rk .c5{width:36px}
-.st{font-size:13px;line-height:1.4}
-.st .c1{width:20px}.st .c3{width:52px}.st .c4,.st .c5{width:30px}.st .c6{width:70px}.st .c7{width:40px}
-.st th{font-size:11.5px}
-.st td.num{font-size:12px;line-height:18px}
-.st .ref{font-size:12px}
-.st .grp th{text-align:left;font-size:13px;color:var(--ink);background:var(--soft);padding:5px 8px;border-bottom:0}
-.grp small{font-weight:400;color:var(--sub);margin-left:6px;font-size:12px}
+/* テーマ一覧 */
+.gp{margin-top:16px}
+.gp h3{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px;border-bottom:2px solid var(--k1);padding-bottom:4px}
+.gp h3 small{font-size:12.5px;font-weight:400;color:var(--sub)}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px;gap:0 6px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.tr>.num{text-align:right;font-size:13px}
+.tr>.num.on{font-size:16px;font-weight:700}
+.tr.hd{padding:5px 0 2px;border:0;font-size:12px;color:var(--sub)}
+.tr.hd>span{text-align:right}
+.tr.hd>.on{color:var(--ink);font-weight:700}
+.tr.hit{background:var(--sig-t);margin:0 -6px;padding-left:6px;padding-right:6px}
+.tr .nm b{font-size:15px}
+.tr .nt{grid-column:1/-1;font-size:12.5px;color:var(--sub);line-height:1.5}
+.none{font-size:13px;color:var(--sub);padding:8px 0}
 
-/* 棒グラフ */
-.row{display:grid;grid-template-columns:104px minmax(0,1fr) 80px;gap:8px;align-items:center;min-height:32px;font-size:14px}
-.row>span{line-height:1.3}
-.row>span small{display:block;font-size:12px;color:var(--sub)}
+/* 撤退信号 */
+.sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.sigs div{background:var(--soft);border-radius:10px;padding:8px 7px;font-size:12px;line-height:1.45;color:var(--sub);border:2px solid transparent}
+.sigs b{display:block;font-size:14px;color:var(--ink);line-height:1.4}
+.sigs .now{border-color:var(--ink)}
+.dist{position:relative;height:74px;margin:14px 8px 0}
+.dist .ln{position:absolute;left:0;right:0;top:32px;height:4px;border-radius:2px;background:var(--k3)}
+.dist .k{position:absolute;top:26px;width:16px;height:16px;margin-left:-8px;border:3px solid var(--card);background:var(--k1)}
+.dist .k.o{border-radius:50%}
+.dist span{position:absolute;font-size:12.5px;line-height:1.3;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.kpi div{background:var(--soft);border-radius:10px;padding:8px;font-size:12px;color:var(--sub);line-height:1.45}
+.kpi b{display:block;font-size:17px;line-height:1.35;color:var(--ink)}
+
+/* 番手 */
+.rk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rk>div{border:1px solid var(--line);border-radius:10px;padding:8px 7px;font-size:12.5px;line-height:1.45;min-width:0}
+.rk>div.ok{border:2px solid var(--ink)}
+.rk>div.mute,.mute{color:var(--sub)}
+.rk>div.mute{background:var(--soft)}
+.rk b{display:block;font-size:14px;line-height:1.35}
+.rk .n{font-size:12px;color:var(--sub)}
+.extra{border:2px dashed var(--axis);border-radius:10px;padding:9px 10px;margin-top:8px;font-size:13px;line-height:1.5}
+.extra b{font-size:15px}
+
+/* 過熱の棒 */
+.hr{display:grid;grid-template-columns:112px minmax(0,1fr) 62px;gap:8px;align-items:center;min-height:38px;font-size:13px;line-height:1.3}
+.hr small{display:block;font-size:12px;color:var(--sub)}
+.hr>b{text-align:right;font-size:14px}
+.hb{position:relative;align-self:stretch;border-left:1px solid var(--axis)}
+.hb .f{position:absolute;left:0;top:50%;height:14px;margin-top:-7px;border-radius:0 4px 4px 0}
+.hb .g{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--axis)}
+.f.x{background:var(--k1)}.f.w{background:var(--k2)}.f.o{background:var(--k3)}
+.f.m{background:repeating-linear-gradient(135deg,var(--k3) 0 3px,transparent 3px 7px)}
+.hr.ax{min-height:18px;font-size:12px;color:var(--sub)}
+.hr.ax .hb{border:0}
+.hr.ax .hb span{position:absolute;transform:translateX(-50%);top:0;white-space:nowrap}
+.hr.dim{opacity:.72}
+
+details{margin-top:14px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;min-height:44px}
+.tb{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:1.4}
+.tb .c1{width:36px}.tb .c3{width:56px}.tb .c4,.tb .c5{width:62px}
+.tb th{font-size:12px;color:var(--sub);text-align:right;padding:4px 2px;border-bottom:2px solid var(--line)}
+.tb td{padding:8px 2px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tb .l{text-align:left}
+.tb small{display:block;font-size:12px;color:var(--sub);line-height:1.45}
+
+/* 値動きの棒：-2%〜+2%、0は中央 */
+.row{display:grid;grid-template-columns:104px minmax(0,1fr) 72px;gap:8px;align-items:center;min-height:29px;font-size:13.5px;line-height:1.3}
 .row>b{text-align:right}
-.bar{position:relative;height:16px}
-.bar i{position:absolute;top:0;height:16px}
-.one{border-left:1px solid var(--axis)}
-.one i{left:0;width:calc(var(--v)/280*100%);background:var(--up);border-radius:0 4px 4px 0}
-/* -5%〜+5%の共通目盛り。0は中央 */
-.div{background:linear-gradient(var(--axis),var(--axis)) 50% 0/1px 100% no-repeat,var(--soft)}
-.div .u{left:50%;width:calc(var(--v)/10*100%);background:var(--up);border-radius:0 4px 4px 0}
-.div .d{right:50%;width:calc(var(--v)/10*100%);background:var(--down);border-radius:4px 0 0 4px}
-.scale{min-height:0;font-size:12px;color:var(--sub)}
+.dv{position:relative;height:14px;background:linear-gradient(var(--axis),var(--axis)) 50% 0/1px 100% no-repeat,var(--soft)}
+.dv i{position:absolute;top:0;height:14px}
+.dv .u{left:50%;background:var(--up);border-radius:0 4px 4px 0}
+.dv .d{right:50%;background:var(--down);border-radius:4px 0 0 4px}
+.scale{min-height:18px;font-size:12px;color:var(--sub)}
 .scale div{display:flex;justify-content:space-between}
-.us .row{font-size:13px;min-height:28px}
 
-/* 01 サマリー */
-.mood{font-size:15.5px;font-weight:700;line-height:1.55;border-left:4px solid var(--sig);padding-left:10px;margin-top:10px}
-.box{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
-.box h3{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
-.score{font-size:30px;font-weight:700;line-height:1.3;text-align:center}
-.score small{font-size:14px;font-weight:400;color:var(--sub)}
-.gauge{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;height:12px}
-.gauge i{background:var(--line)}
-.gauge i:first-child{border-radius:6px 0 0 6px;background:var(--down);opacity:.45}
-.gauge i:last-child{border-radius:0 6px 6px 0;background:var(--up);opacity:.45}
-.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-top:3px}
-.ratio{height:12px;border:1.5px dashed var(--axis);border-radius:6px;margin-top:14px}
-.why{background:var(--hot-t);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:13px}
-.why b{font-size:16px}
-.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.cells div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--sub);line-height:1.5}
-.cells b{display:block;font-size:18px;line-height:1.35;color:var(--ink)}
-.stack{display:grid;gap:10px;margin-top:12px}
-.stack>*{min-width:0}
-
-/* 深掘り・連動 */
-.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.kpi div{background:var(--hot-t);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--sub);line-height:1.5}
-.kpi b{display:block;font-size:19px;line-height:1.3;color:var(--ink)}
-.sub-tabs button{border-color:var(--line);color:var(--ink);background:var(--soft);font-size:12.5px}
-.sub-tabs button[aria-pressed=true]{background:#14315c;border-color:#14315c;color:#fff}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:6px;align-items:center;margin-top:12px}
-.flow .box{padding:10px;font-size:12.5px;color:var(--sub);line-height:1.5;align-self:stretch}
-.flow .box b{display:block;color:var(--ink);font-size:15px;line-height:1.4}
-.flow .box b.pos{color:var(--pos);font-size:18px}
-.flow .mid{text-align:center;font-size:12px;color:var(--sub);line-height:1.4}
-.flow .mid b{display:block;font-size:20px;color:var(--ink)}
-footer{font-size:13px;color:var(--sub);padding:16px 4px 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:6px;align-items:center;margin-top:10px}
+.flow>div{font-size:12.5px;color:var(--sub);line-height:1.5}
+.flow .bx{border:1px solid var(--line);border-radius:10px;padding:9px;align-self:stretch}
+.flow .mid{text-align:center}
+.flow b{display:block;font-size:15px;color:var(--ink);line-height:1.4}
+.flow b.pos{color:var(--pos)}.flow b.neg{color:var(--neg)}
+ol{padding-left:20px;font-size:13px;line-height:1.65}
+.soon{font-size:13px;color:var(--sub);border:1.5px dashed var(--axis);border-radius:12px;padding:10px 12px}
+footer{font-size:12.5px;color:var(--sub);padding:14px 4px 0}
 footer p+p{margin-top:6px}
+.err{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:13.5px}
 
 @media(min-width:760px){
-.states{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
-.two>*{min-width:0}
-.stack{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cells{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cells.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.seg button{font-size:14px}
-.rk .c1,.rk .c2{width:64px}.rk .c4{width:120px}.rk .c5{width:90px}
-.st{font-size:14px}.st td.num{font-size:14px;line-height:20px}
-.st .c1{width:36px}.st .c3,.st .c4,.st .c5,.st .c7{width:84px}.st .c6{width:100px}
-section{padding:20px}}
+section{padding:20px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.hr{grid-template-columns:170px minmax(0,1fr) 70px}
+.tr{grid-template-columns:minmax(0,1fr) 100px 100px}
+.tb .c1{width:60px}.tb .c3,.tb .c4,.tb .c5{width:100px}
+.rule col:first-child{width:180px}}
 </style>
 </head>
 <body>
@@ -166,365 +177,332 @@ section{padding:20px}}
 
 <header>
 <h1>トレンドダッシュボード</h1>
-<div class="asof"><span>日本 <b>2026-12-30</b> 終値</span><span>米国 <b>2026-12-31</b> 終値</span><span>大引け確定</span><span>更新時刻 —</span><span>試作版</span></div>
+<div class="asof" id="asof"></div>
+</header>
+<p class="err" id="err" hidden></p>
+<noscript><p class="err">表示にはJavaScriptが必要です。</p></noscript>
 
-<div class="seg main-tabs" role="group" aria-label="表示の切替">
-<button type="button" data-k="tab" data-v="rank" aria-pressed="true">ランキング</button>
-<button type="button" data-k="tab" data-v="streak" aria-pressed="false">連続</button>
-<button type="button" data-k="tab" data-v="move" aria-pressed="false">変動</button>
-<button type="button" data-k="tab" data-v="vol" aria-pressed="false">出来高</button>
-<button type="button" data-k="tab" data-v="link" aria-pressed="false">連動</button>
-</div>
-
-<div data-p="tab:rank">
-<div class="seg" role="group" aria-label="期間">
-<button type="button" data-k="period" data-v="now" aria-pressed="false">NOW</button>
-<button type="button" data-k="period" data-v="d1" aria-pressed="false">1日</button>
-<button type="button" data-k="period" data-v="w1" aria-pressed="false">1週</button>
-<button type="button" data-k="period" data-v="m1" aria-pressed="true">1ヶ月</button>
-<button type="button" data-k="period" data-v="m3" aria-pressed="false">3ヶ月</button>
-</div>
-</div>
-<div class="pair">
+<div class="bar">
 <div class="seg" role="group" aria-label="市場">
-<button type="button" data-k="market" data-v="all" aria-pressed="true">全テーマ</button>
+<button type="button" data-k="market" data-v="all" aria-pressed="true">全て</button>
 <button type="button" data-k="market" data-v="jp" aria-pressed="false">日本</button>
 <button type="button" data-k="market" data-v="us" aria-pressed="false">米国</button>
 </div>
-<div class="seg" role="group" aria-label="並び順" data-p="tab:rank">
-<button type="button" data-k="dir" data-v="up" aria-pressed="true">↑上昇</button>
-<button type="button" data-k="dir" data-v="down" aria-pressed="false">↓下降</button>
+<div class="seg" role="group" aria-label="テーマ一覧の期間">
+<button type="button" data-k="period" data-v="w1" aria-pressed="false">1週</button>
+<button type="button" data-k="period" data-v="m1" aria-pressed="true">1ヶ月</button>
 </div>
-</div>
-<p class="legend">色の見方：赤 ↑ ＝ 上昇、青 ↓ ＝ 下落。「—」＝ データなし。</p>
-</header>
-
-<section data-p="tab:rank">
-<h2>テーマランキング</h2>
-<p class="cap" id="rk-cap" aria-live="polite">11テーマ表示中（順位あり 4）・1ヶ月の騰落率が高い順</p>
-<table class="rk">
-<colgroup><col class="c1"><col class="c2"><col><col class="c4"><col class="c5"></colgroup>
-<thead><tr><th class="c">順位</th><th class="c">順位<br>変動</th><th class="l">テーマ</th><th>騰落率</th><th class="c">推移</th></tr></thead>
-<tbody id="rk-body">
-<tr class="hit" data-m="us" data-w1="+7.5" data-m1="+27.3"><td class="c rank">1</td><td class="c na">—</td><td class="l">セキュリティ <i class="b mk">米国</i><div class="tags"><i class="b sig">合図</i><i class="b win">常勝</i></div></td><td class="num val pos">↑+27.3%</td><td class="c na">—</td></tr>
-<tr data-m="us" data-w1="-9.2" data-m1="+16.5"><td class="c rank">2</td><td class="c na">—</td><td class="l">PQC・量子 <i class="b mk">米国</i><div class="tags"><i class="b slow">失速</i></div></td><td class="num val pos">↑+16.5%</td><td class="c na">—</td></tr>
-<tr data-m="us" data-w1="+8.1" data-m1="+6.7"><td class="c rank">3</td><td class="c na">—</td><td class="l">レアアース <i class="b mk">米国</i><div class="tags"><i class="b hot">急浮上</i></div></td><td class="num val pos">↑+6.7%</td><td class="c na">—</td></tr>
-<tr data-m="us" data-m1="-2.4"><td class="c rank">4</td><td class="c na">—</td><td class="l">創薬・バイオ <i class="b mk">米国</i><div class="tags"><i class="b slow">失速</i></div></td><td class="num val neg">↓-2.4%</td><td class="c na">—</td></tr>
-<tr data-m="us" data-w1="-3.0"><td class="c rank na">—</td><td class="c na">—</td><td class="l">暗号資産 <i class="b mk">米国</i><div class="tags"><i class="b slow">失速</i></div></td><td class="num val na">—</td><td class="c na">—</td></tr>
-<tr data-m="us" data-w1="-10.4"><td class="c rank na">—</td><td class="c na">—</td><td class="l">宇宙 <i class="b mk">米国</i><div class="tags"><i class="b slow">失速</i></div></td><td class="num val na">—</td><td class="c na">—</td></tr>
-<tr data-m="jp"><td class="c rank na">—</td><td class="c na">—</td><td class="l">セキュリティ/PQC <i class="b mk">日本</i><div class="tags"><i class="b win">常勝</i><i class="b hot">過熱</i></div><span class="ref">12月：全35銘柄 ↑+15.9%以上</span></td><td class="num val na">—</td><td class="c na">—</td></tr>
-<tr data-m="jp"><td class="c rank na">—</td><td class="c na">—</td><td class="l">レアアース <i class="b mk">日本</i><div class="tags"><i class="b hot">急浮上</i></div><span class="ref">12/28〜30：↑+11.01%</span></td><td class="num val na">—</td><td class="c na">—</td></tr>
-<tr data-m="jp"><td class="c rank na">—</td><td class="c na">—</td><td class="l">海運 <i class="b mk">日本</i><div class="tags"><i class="b hot">急浮上</i></div><span class="ref">12/28〜30：↑+9.17%</span></td><td class="num val na">—</td><td class="c na">—</td></tr>
-<tr data-m="jp"><td class="c rank na">—</td><td class="c na">—</td><td class="l">防衛 <i class="b mk">日本</i><div class="tags"><i class="b cand">急浮上 候補</i></div></td><td class="num val na">—</td><td class="c na">—</td></tr>
-<tr data-m="jp"><td class="c rank na">—</td><td class="c na">—</td><td class="l">電線・半導体 <i class="b mk">日本</i><div class="tags"><i class="b cand">急浮上 候補</i></div></td><td class="num val na">—</td><td class="c na">—</td></tr>
-</tbody>
-</table>
-<p class="foot"><i class="b sig">合図</i> ＝ 米国テーマの1ヶ月が+20%以上。日本テーマは1週・1ヶ月の騰落率がないため順位を付けず、手元にある期間の数字を添えています。順位変動と推移はデータ未接続です。</p>
-</section>
-
-<section data-p="tab:streak"><h2>連続</h2><p class="cap">上昇・下降が続いているテーマ</p><div class="empty"><b>データ未接続</b>日ごとのテーマ騰落率がありません</div></section>
-<section data-p="tab:move"><h2>変動</h2><p class="cap">順位が大きく動いたテーマ</p><div class="empty"><b>データ未接続</b>過去の順位データがありません</div></section>
-<section data-p="tab:vol"><h2>出来高</h2><p class="cap">出来高が増えたテーマ</p><div class="empty"><b>データ未接続</b>出来高データがありません</div></section>
-
-<section data-p="tab:link">
-<h2>連動</h2>
-<p class="cap">米国テーマの動きから、連動しやすい日本のテーマ・銘柄を見る画面</p>
-<h3>米国テーマ → 日本のテーマ</h3>
-<div class="flow">
-<div class="box">米国テーマ<b>セキュリティ</b><b class="pos num">↑+27.3%</b>1ヶ月</div>
-<div class="mid">→<br>連動率<b>—</b></div>
-<div class="box">日本テーマ<b>セキュリティ/PQC</b><b class="na">—</b>1ヶ月</div>
-</div>
-<p class="foot">連動率はデータ未接続です。この組み合わせは同じ分野のテーマを並べたもので、連動を計算で確かめたものではありません。</p>
-<h3>連動しやすい日本株</h3>
-<table>
-<thead><tr><th class="l">銘柄</th><th>連動率</th><th>株価</th><th>前日比</th><th>5日</th></tr></thead>
-<tbody><tr><td class="l na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr></tbody>
-</table>
-<p class="foot">連動率がないため、銘柄は選んでいません。</p>
-</section>
-
-<section>
-<h2>テーマの状態</h2>
-<p class="cap">急浮上・常勝・失速の3分類。数字の期間はテーマごとに異なります。</p>
-<div class="states">
-
-<div class="state hot">
-<h3>急浮上<small>確定3・候補2</small></h3>
-<div class="th" data-m="jp"><b>レアアース <i class="b mk">日本</i></b><span class="v num pos">↑+11.01%</span><small>12/28〜30</small></div>
-<div class="th" data-m="jp"><b>海運 <i class="b mk">日本</i></b><span class="v num pos">↑+9.17%</span><small>12/28〜30</small></div>
-<div class="th" data-m="us"><b>レアアース <i class="b mk">米国</i></b><span class="v num pos">↑+8.1%</span><small>1週間（1ヶ月は↑+6.7%）</small></div>
-<div class="th" data-m="jp"><b>防衛 <i class="b mk">日本</i></b><i class="b cand">候補</i>
-<div class="px"><span>三菱重工<b>¥3,541</b></span><span>IHI<b>¥2,856.5</b></span><span>川崎重工<b>¥2,047</b></span></div></div>
-<div class="th" data-m="jp"><b>電線・半導体 <i class="b mk">日本</i></b><i class="b cand">候補</i>
-<div class="px"><span>古河電工<b>¥2,083</b></span><span>フジクラ<b>¥2,553.5</b></span><span>ダイヘン<b>¥2,522</b></span></div></div>
 </div>
 
-<div class="state win">
-<h3>常勝<small>2件</small></h3>
-<div class="th" data-m="us"><b>セキュリティ <i class="b mk">米国</i></b><span class="v num pos">↑+27.3%</span><small>1ヶ月（1週間は↑+7.5%） <i class="b sig">合図</i></small></div>
-<div class="th" data-m="jp"><b>セキュリティ/PQC <i class="b mk">日本</i></b><i class="b hot">過熱</i><small>12月は35銘柄すべてが↑+15.9%以上。指数の75日線乖離は+58.6%で10年最大</small></div>
-</div>
-
-<div class="state slow">
-<h3>失速<small>4件</small></h3>
-<div class="th" data-m="us"><b>宇宙 <i class="b mk">米国</i></b><span class="v num neg">↓-10.4%</span><small>1週間</small></div>
-<div class="th" data-m="us"><b>PQC・量子 <i class="b mk">米国</i></b><span class="v num neg">↓-9.2%</span><small>1週間（1ヶ月は↑+16.5%）</small></div>
-<div class="th" data-m="us"><b>暗号資産 <i class="b mk">米国</i></b><span class="v num neg">↓-3.0%</span><small>1週間</small></div>
-<div class="th" data-m="us"><b>創薬・バイオ <i class="b mk">米国</i></b><span class="v num neg">↓-2.4%</span><small>1ヶ月</small></div>
-</div>
-
-</div>
-</section>
-
-<nav class="jump" aria-label="パネルへ移動">
-<a href="#p01"><small>01</small>サマリー</a><a href="#p02"><small>02</small>出来高急増</a><a href="#p03"><small>03</small>値動き</a><a href="#p04"><small>04</small>資金フロー</a>
-</nav>
-
-<section id="p01">
-<h2><span class="no">01</span>テーマ市場サマリー</h2>
-<p class="mood">地合い：日本はゲーム・自動車・通信が上昇し、半導体と防衛は小幅安。米国はエネルギー高・半導体安。</p>
-<div class="stack">
-<div class="box">
-<h3>テーマ温度 <span class="off">データ未接続</span></h3>
-<p class="score">— <small>/100</small></p>
-<div class="gauge" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="ends"><span>冷え込み</span><span>中立</span><span>過熱</span></div>
-<p class="why">参考：日本のセキュリティ指数は75日線乖離 <b class="num">+58.6%</b>（10年で最大）。1テーマの過熱を示す数字で、市場全体の温度ではありません。</p>
-</div>
-<div class="box">
-<h3>値上がりテーマ比率 <span class="off">データ未接続</span></h3>
-<p class="score">—</p>
-<div class="ratio" aria-hidden="true"></div>
-<div class="ends"><span>↑上昇 —</span><span>↓下落 —</span></div>
-</div>
-</div>
-<h3>市場概況 <span class="off">データ未接続</span></h3>
-<div class="cells">
-<div>売買代金 20日平均比<b>—</b></div>
-<div>プライム上場数<b>—</b></div>
-<div>プライム時価総額<b>—</b></div>
-<div>信用倍率<b>—</b></div>
-<div>25日騰落レシオ<b>—</b></div>
-<div>新高値 / 新安値<b>— / —</b></div>
-</div>
-</section>
-
-<section id="p02">
-<h2><span class="no">02</span>出来高急増</h2>
-<p class="cap">テーマ名・騰落率・出来高倍率のリスト</p>
-<div class="empty"><b>データ未接続</b>出来高データなし</div>
-</section>
-
-<section id="p03">
-<h2><span class="no">03</span>当日 値動きTOP5</h2>
-<p class="cap">テーマ別の当日データがないため、<b>セクターで代用</b>しています。日本は各セクターの代表3銘柄の平均、12/30の前日比です。</p>
-<div class="two">
-<div>
-<h3>↑ 上昇TOP5（日本セクター）</h3>
-<div class="row scale"><span></span><div><span>-5%</span><span>0</span><span>+5%</span></div><span></span></div>
-<div class="row"><span>ゲーム・エンタメ</span><div class="bar div"><i class="u" style="--v:1.91"></i></div><b class="num pos">↑+1.91%</b></div>
-<div class="row"><span>自動車</span><div class="bar div"><i class="u" style="--v:1.77"></i></div><b class="num pos">↑+1.77%</b></div>
-<div class="row"><span>通信</span><div class="bar div"><i class="u" style="--v:1.60"></i></div><b class="num pos">↑+1.60%</b></div>
-<div class="row"><span>商社</span><div class="bar div"><i class="u" style="--v:1.52"></i></div><b class="num pos">↑+1.52%</b></div>
-<div class="row"><span>鉄道</span><div class="bar div"><i class="u" style="--v:1.17"></i></div><b class="num pos">↑+1.17%</b></div>
-</div>
-<div>
-<h3>↓ 下位TOP5（日本セクター）</h3>
-<div class="row scale"><span></span><div><span>-5%</span><span>0</span><span>+5%</span></div><span></span></div>
-<div class="row"><span>重工業・防衛</span><div class="bar div"><i class="d" style="--v:0.45"></i></div><b class="num neg">↓-0.45%</b></div>
-<div class="row"><span>半導体・電機</span><div class="bar div"><i class="d" style="--v:0.37"></i></div><b class="num neg">↓-0.37%</b></div>
-<div class="row"><span>銀行・金融</span><div class="bar div"><i class="d" style="--v:0.10"></i></div><b class="num neg">↓-0.10%</b></div>
-<div class="row"><span>小売・消費</span><div class="bar div"><i class="u" style="--v:0.81"></i></div><b class="num pos">↑+0.81%</b></div>
-<div class="row"><span>医薬品</span><div class="bar div"><i class="u" style="--v:0.91"></i></div><b class="num pos">↑+0.91%</b></div>
-</div>
-</div>
-<p class="foot">全10セクターを表示しています。下落は3セクターだけなので、下位には上昇したセクターも入っています。</p>
-<div class="us">
-<h3>米国セクター（12/31 終値時点）</h3>
-<div class="two">
-<div>
-<div class="row"><span>エネルギー</span><div class="bar div"><i class="u" style="--v:2.0"></i></div><b class="num pos">↑+2.0%</b></div>
-<div class="row"><span>ヘルスケア</span><div class="bar div"><i class="u" style="--v:1.2"></i></div><b class="num pos">↑+1.2%</b></div>
-</div>
-<div>
-<div class="row"><span>半導体</span><div class="bar div"><i class="d" style="--v:1.5"></i></div><b class="num neg">↓-1.5%</b></div>
-<div class="row"><span>通信</span><div class="bar div"><i class="d" style="--v:1.5"></i></div><b class="num neg">↓-1.5%</b></div>
-</div>
-</div>
-<p class="foot">目盛りは日本と同じ-5%〜+5%。米国は元データに騰落の期間が書かれていないため、当日の値とは限りません。</p>
-</div>
-</section>
-
-<section id="p04">
-<h2><span class="no">04</span>テーマ資金フロー</h2>
-<div class="stack">
-<div><h3 style="margin-top:0">資金流入</h3><div class="empty"><b>データ未接続</b>売買代金データなし</div></div>
-<div><h3 style="margin-top:0">資金流出</h3><div class="empty"><b>データ未接続</b>売買代金データなし</div></div>
-</div>
-<h3>主導銘柄が分かるテーマ</h3>
-<div class="box">
-<b>セキュリティ/PQC</b> <i class="b mk">日本</i>
-<div class="cells four">
-<div>主導銘柄<b style="font-size:15px">サイバートラスト</b></div>
-<div>当日騰落率<b>—</b></div>
-<div>売買代金 前日比<b>—</b></div>
-<div>スコア<b>—</b></div>
-</div>
-</div>
-<p class="foot">資金が流入と流出のどちらかは判定していません。</p>
-</section>
-
-<section>
-<h2>テーマ深掘り：セキュリティ/PQC</h2>
-<p class="cap">サイバー攻撃への対策と、量子コンピューターでも破られにくい暗号（PQC）に関わる日本株のテーマ。</p>
-<div class="cells four">
-<div>構成銘柄<b>35銘柄</b></div>
-<div>時価総額<b>—</b></div>
-<div>週順位（全体）<b>—</b></div>
-<div>月順位（全体）<b>—</b></div>
-</div>
-<div class="seg sub-tabs" role="group" aria-label="深掘りの切替">
-<button type="button" data-k="deep" data-v="perf" aria-pressed="true">パフォーマンス</button>
-<button type="button" data-k="deep" data-v="stocks" aria-pressed="false">構成銘柄</button>
-<button type="button" data-k="deep" data-v="vol" aria-pressed="false">出来高変動</button>
-<button type="button" data-k="deep" data-v="link" aria-pressed="false">連動</button>
-</div>
-
-<div data-p="deep:perf">
-<div class="kpi">
-<div>指数の75日線乖離<b class="num">+58.6%</b>10年で最大</div>
-<div>12月の上昇率<b>↑+15.9%以上</b>35銘柄すべて</div>
-</div>
-<h3>12月の上昇率</h3>
-<p class="cap">数字のある9銘柄。名前の下は区分です。</p>
-<div class="row"><span>アクリート<small>区分なし</small></span><div class="bar one"><i style="--v:275.6"></i></div><b class="num pos">↑+275.6%</b></div>
-<div class="row"><span>ユビキタスAI<small>雰囲気・思惑</small></span><div class="bar one"><i style="--v:254.9"></i></div><b class="num pos">↑+254.9%</b></div>
-<div class="row"><span>アズジェント<small>雰囲気・思惑</small></span><div class="bar one"><i style="--v:214.0"></i></div><b class="num pos">↑+214.0%</b></div>
-<div class="row"><span>サイバートラスト<small>先導株</small></span><div class="bar one"><i style="--v:165.3"></i></div><b class="num pos">↑+165.3%</b></div>
-<div class="row"><span>セキュアヴェイル<small>区分なし</small></span><div class="bar one"><i style="--v:79.8"></i></div><b class="num pos">↑+79.8%</b></div>
-<div class="row"><span>CSC<small>3番手</small></span><div class="bar one"><i style="--v:66.0"></i></div><b class="num pos">↑+66.0%</b></div>
-<div class="row"><span>HENNGE<small>2番手</small></span><div class="bar one"><i style="--v:51.8"></i></div><b class="num pos">↑+51.8%</b></div>
-<div class="row"><span>セグエ<small>2番手</small></span><div class="bar one"><i style="--v:51.2"></i></div><b class="num pos">↑+51.2%</b></div>
-<div class="row"><span>野村総研<small>出遅れ</small></span><div class="bar one"><i style="--v:15.9"></i></div><b class="num pos">↑+15.9%</b></div>
-</div>
-
-<div data-p="deep:stocks">
-<h3>構成銘柄</h3>
-<p class="cap">35銘柄のうち、手元に数字がある11銘柄。株価は12/30終値。銘柄名の下は25日線からの乖離です。</p>
-<table class="st">
-<colgroup><col class="c1"><col><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup>
-<thead><tr><th class="c">#</th><th class="l">銘柄</th><th>株価</th><th>前日<br>比</th><th>5日<br>%</th><th>12月%</th><th>出来高<br>前日比</th></tr></thead>
-<tbody>
-<tr class="grp"><th colspan="7">先導株</th></tr>
-<tr><td class="c na">1</td><td class="l">サイバートラスト<span class="ref">25日線 +75.4%</span></td><td class="num">¥4,215</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+165.3%</td><td class="na">—</td></tr>
-<tr class="grp"><th colspan="7">2番手</th></tr>
-<tr><td class="c na">2</td><td class="l">HENNGE<span class="ref">25日線 —</span></td><td class="num">¥4,120</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+51.8%</td><td class="na">—</td></tr>
-<tr><td class="c na">3</td><td class="l">セグエ<span class="ref">25日線 +28.4%</span></td><td class="num">¥1,193</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+51.2%</td><td class="na">—</td></tr>
-<tr class="grp"><th colspan="7">3番手</th></tr>
-<tr><td class="c na">4</td><td class="l">CSC<span class="ref">25日線 —</span></td><td class="num">¥2,929</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+66.0%</td><td class="na">—</td></tr>
-<tr><td class="c na">5</td><td class="l">GMOグローバルサインHD<span class="ref">25日線 +31.7%</span></td><td class="num">¥3,460</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
-<tr class="grp"><th colspan="7">出遅れ<small>本命・冷静</small></th></tr>
-<tr><td class="c na">6</td><td class="l">野村総研<span class="ref">25日線 —</span></td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+15.9%</td><td class="na">—</td></tr>
-<tr class="grp"><th colspan="7">雰囲気・思惑層</th></tr>
-<tr><td class="c na">7</td><td class="l">アズジェント<span class="ref">25日線 +112.8%</span></td><td class="num">¥1,325</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+214.0%</td><td class="na">—</td></tr>
-<tr><td class="c na">8</td><td class="l">ユビキタスAI<span class="ref">25日線 +76.2%</span></td><td class="num">¥1,196</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+254.9%</td><td class="na">—</td></tr>
-<tr><td class="c na">9</td><td class="l">ワイハウ<span class="ref">25日線※ +38.4%</span></td><td class="num">¥59</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
-<tr class="grp"><th colspan="7">区分なし</th></tr>
-<tr><td class="c na">10</td><td class="l">アクリート<span class="ref">25日線 —</span></td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+275.6%</td><td class="na">—</td></tr>
-<tr><td class="c na">11</td><td class="l">セキュアヴェイル<span class="ref">25日線 —</span></td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="num pos">↑+79.8%</td><td class="na">—</td></tr>
-</tbody>
-</table>
-<p class="foot">#は表の並び順で、順位ではありません。先導株などの区分はこの試作独自のもので、KabuTrendの「連動しやすい銘柄」「関連銘柄」の区分にあたる位置づけです。</p>
-<p class="foot">※ ワイハウの+38.4%は元データに指標名がなく、他銘柄の並び順から25日線乖離とみなしています。</p>
-</div>
-
-<div data-p="deep:vol">
-<h3>出来高変動</h3>
-<div class="empty"><b>データ未接続</b>出来高データなし</div>
-</div>
-
-<div data-p="deep:link">
-<h3>連動する米国テーマ</h3>
-<div class="cells">
-<div>米国テーマ<b>セキュリティ</b></div>
-<div>1ヶ月の騰落率<b class="pos num">↑+27.3%</b></div>
-<div>連動率<b>—</b></div>
-</div>
-<p class="foot">連動率はデータ未接続です。同じ分野のテーマを並べたもので、連動を計算で確かめたものではありません。</p>
-</div>
-</section>
+<section id="now"></section>
+<section id="cond" data-m="jp"></section>
+<section id="themes"></section>
+<section id="exit" data-m="jp"></section>
+<section id="deep" data-m="jp"></section>
+<section id="move"></section>
+<section id="link"></section>
+<p class="soon" id="soon"></p>
 
 <footer>
-<p>KabuTrendの構成を参考にした試作です。データ未接続のパネルは「—」で表示しています。売買を推奨するものではありません。</p>
-<p>データ時点：日本 2026-12-30 終値、米国 2026-12-31 終値。</p>
+<p>「—」はデータなしです。赤 ↑ は上昇、青 ↓ は下落。売買を推奨するものではありません。</p>
+<p id="basis"></p>
 </footer>
-
 </main>
+
+<!--
+データはこのJSONだけに置き、画面はすべてここから描く。
+別ファイルに分けるときは、下のタグに data-src="./trend-data/latest.json" を付ける（読めない場合はこの中身を表示）。
+同じ形のJSONを ~/workspace/trend-dashboard/fetch-daily.py が書き出す。
+公開ページなので、保有株数・取得単価・損切り価格は入れない。
+-->
+<script type="application/json" id="dashboard-data">
+{
+ "asOf": {"jp": "2026-12-30", "us": "2026-12-30"},
+ "thresholds": {"strongM1": 20, "heatStop": 40, "heatWarn": 25, "buyRanks": 3, "exitDrawdown": -20, "exitDays": 20},
+ "mood": "日本は10セクター中7つが上昇し、ゲーム・自動車・通信が上位。半導体と防衛は小幅安。米国は半導体を含む全12セクターが下落。",
+ "themes": [
+  {"id":"us-security","market":"us","name":"セキュリティ","w1":7.52,"m1":27.29,"syms":["PANW","CRWD","ZS","NET","FTNT"]},
+  {"id":"us-pqc","market":"us","name":"PQC・量子","w1":-9.19,"m1":16.53,"syms":["IONQ","RGTI","QBTS","LAES"]},
+  {"id":"us-aiinfra","market":"us","name":"AIインフラ","w1":1.24,"m1":8.9,"syms":["NVDA","AVGO","ANET","VRT"]},
+  {"id":"us-rareearth","market":"us","name":"レアアース","w1":8.1,"m1":6.7,"undated":true,"syms":["MP","USAR","UUUU","REMX"]},
+  {"id":"us-defense","market":"us","name":"防衛","w1":1.84,"m1":5.08,"syms":["LMT","RTX","NOC","GD"]},
+  {"id":"us-aisoft","market":"us","name":"AIソフトウェア","w1":2.02,"m1":3.38,"syms":["PLTR","NOW","CRM","DDOG"]},
+  {"id":"us-power","market":"us","name":"電力・原発","w1":-0.41,"m1":1.53,"syms":["CEG","VST","GEV","SMR"]},
+  {"id":"us-bio","market":"us","name":"創薬・バイオ","w1":null,"m1":-2.4,"undated":true,"syms":["IAM","GENB","XBI"]},
+  {"id":"us-space","market":"us","name":"宇宙","w1":-10.44,"m1":-9.9,"syms":["RKLB","ASTS","LUNR"]},
+  {"id":"us-crypto","market":"us","name":"暗号資産","w1":-3.03,"m1":-10.11,"syms":["COIN","MSTR","HOOD"]},
+  {"id":"jp-security","market":"jp","name":"セキュリティ/PQC","w1":25.67,"m1":73.43,"hot":true,"note":"日足がある15銘柄の平均","syms":["4498.T","4475.T","3968.T","4493.T","3788.T","4307.T","4288.T","3858.T","3823.T","3042.T","3692.T","3040.T","5246.T","4704.T","9449.T"]},
+  {"id":"jp-shipping","market":"jp","name":"海運","w1":9.2,"m1":10.75,"note":"商船三井・日本郵船・川崎汽船の平均","syms":["9104.T","9101.T","9107.T"]},
+  {"id":"jp-wire","market":"jp","name":"電線・半導体","w1":5.23,"m1":6.8,"note":"古河電工・フジクラ・ダイヘンの平均","syms":["5801.T","5803.T","6622.T"]},
+  {"id":"jp-defense","market":"jp","name":"防衛","w1":3.23,"m1":17.54,"note":"三菱重工・川崎重工・IHIの平均","syms":["7011.T","7012.T","7013.T"]},
+  {"id":"jp-rareearth","market":"jp","name":"レアアース","w1":null,"m1":null,"note":"参考：12/28〜30の3日間は ↑+11.01%","syms":["6330.T","4082.T","5471.T"]}
+ ],
+ "stocks": [
+  {"sym":"4498.T","name":"サイバートラスト","role":"main","price":4215,"d1":11.66,"w1":62.12,"dev25":75.4,"dec":165.3,"prevHigh":4070,"ma5":3535,"zone":[2600,2750]},
+  {"sym":"4475.T","name":"HENNGE","role":"","price":4120,"d1":5.91,"w1":17.55,"dev25":25.7,"dec":51.8},
+  {"sym":"3968.T","name":"セグエ","role":"main","price":1193,"d1":5.3,"w1":20.72,"dev25":28.4,"dec":51.2,"prevHigh":1146,"ma5":1080.8,"zone":[900,940]},
+  {"sym":"4493.T","name":"CSC","role":"","price":2929,"d1":0.58,"w1":8.08,"dev25":27.5,"dec":66.0},
+  {"sym":"3788.T","name":"GMOグローバルサインHD","role":"main","price":3460,"d1":9.67,"w1":11.09,"dev25":31.7,"dec":null,"prevHigh":3240,"ma5":3243,"zone":[2650,2750]},
+  {"sym":"4307.T","name":"野村総研","role":"main","outsideRank":true,"price":7753,"d1":2.49,"w1":6.12,"dev25":7.5,"dec":15.9,"prevHigh":7568,"ma5":7563,"zone":[6900,7100]},
+  {"sym":"4288.T","name":"アズジェント","role":"mood","price":1325,"d1":23.6,"w1":110.32,"dev25":112.8,"dec":214.0},
+  {"sym":"3858.T","name":"ユビキタスAI","role":"mood","price":1196,"d1":9.72,"w1":42.38,"dev25":76.2,"dec":254.9},
+  {"sym":"3823.T","name":"ワイハウ","role":"mood","price":59,"d1":5.36,"w1":37.21,"dev25":38.4,"dec":null},
+  {"sym":"3042.T","name":"セキュアヴェイル","role":"","price":1025,"d1":-0.87,"w1":18.63,"dev25":35.5,"dec":79.8},
+  {"sym":"3692.T","name":"FFRI","role":"","price":9760,"d1":3.94,"w1":12.18,"dev25":27.5,"dec":null},
+  {"sym":"3040.T","name":"ソリトン","role":"","price":4215,"d1":4.59,"w1":9.42,"dev25":29.3,"dec":null},
+  {"sym":"5246.T","name":"ELEMENTS","role":"","price":1250,"d1":1.13,"w1":19.27,"dev25":29.1,"dec":null},
+  {"sym":"4704.T","name":"トレンドマイクロ","role":"","price":8404,"d1":2.1,"w1":4.81,"dev25":4.8,"dec":null},
+  {"sym":"9449.T","name":"GMOインターネット","role":"","price":3552,"d1":0.94,"w1":5.21,"dev25":5.8,"dec":null},
+  {"sym":"4395.T","name":"アクリート","role":"","price":null,"d1":null,"w1":null,"dev25":null,"dec":275.6}
+ ],
+ "index": {"name":"日本セキュリティ指数","dev75":58.6,"note":"10年で最大","level":113.1,"redLevel":90,"daysBelow75":0,"redApprox":true},
+ "sectors": {
+  "jp": [
+   {"name":"ゲーム・エンタメ","d1":1.91,"syms":["7974.T","7832.T","8136.T"]},
+   {"name":"自動車","d1":1.77,"syms":["7203.T","7267.T","6902.T"]},
+   {"name":"通信","d1":1.60,"syms":["9984.T","9432.T","9433.T"]},
+   {"name":"商社","d1":1.52,"syms":["8058.T","8001.T","8031.T"]},
+   {"name":"鉄道","d1":1.17,"syms":["9020.T","9022.T","9021.T"]},
+   {"name":"医薬品","d1":0.91,"syms":["4502.T","4568.T","4519.T"]},
+   {"name":"小売・消費","d1":0.81,"syms":["9983.T","3382.T","8267.T"]},
+   {"name":"銀行・金融","d1":-0.10,"syms":["8306.T","8316.T","8411.T"]},
+   {"name":"半導体・電機","d1":-0.37,"syms":["8035.T","6758.T","6981.T"]},
+   {"name":"重工業・防衛","d1":-0.45,"syms":["7011.T","7012.T","7013.T"]}
+  ],
+  "us": [
+   {"name":"ヘルスケア","d1":-0.56,"syms":["XLV"]},
+   {"name":"一般消費財","d1":-0.62,"syms":["XLY"]},
+   {"name":"テクノロジー","d1":-0.63,"syms":["XLK"]},
+   {"name":"エネルギー","d1":-0.70,"syms":["XLE"]},
+   {"name":"資本財","d1":-0.73,"syms":["XLI"]},
+   {"name":"金融","d1":-0.96,"syms":["XLF"]},
+   {"name":"生活必需品","d1":-1.28,"syms":["XLP"]},
+   {"name":"不動産","d1":-1.29,"syms":["XLRE"]},
+   {"name":"通信サービス","d1":-1.31,"syms":["XLC"]},
+   {"name":"公益","d1":-1.35,"syms":["XLU"]},
+   {"name":"半導体","d1":-1.55,"syms":["SMH"]},
+   {"name":"素材","d1":-1.70,"syms":["XLB"]}
+  ]
+ },
+ "link": {"us":"us-security","jp":"jp-security","corr60":null,"upRate":null,"upCount":null},
+ "pending": ["連続","変動","出来高","資金フロー","市場温度","値上がりテーマ比率","市場概況（売買代金・信用倍率・騰落レシオなど）","順位変動と推移"]
+}
+</script>
+
 <script>
 (function(){
-  var all=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
-  var state={tab:'rank',period:'m1',market:'all',dir:'up',deep:'perf'};
-  var names={now:'NOW',d1:'1日',w1:'1週',m1:'1ヶ月',m3:'3ヶ月'};
-  var body=document.getElementById('rk-body'),cap=document.getElementById('rk-cap');
-  var rows=all('tr',body);
+'use strict';
+var D,state={market:'all',period:'m1'};
+var $=function(id){return document.getElementById(id);};
+var has=function(v){return typeof v==='number'&&isFinite(v);};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});};
+var MK={jp:'日本',us:'米国'},PN={w1:'1週',m1:'1ヶ月'};
+var md=function(s){var a=String(s||'').split('-');return a.length===3?(+a[1])+'/'+(+a[2]):'—';};
+var sgn=function(v,d){var s=v.toFixed(d);if(+s===0)return (0).toFixed(d)+'%';return (v>0?'+':'')+s+'%';};
+// 騰落の数字だけが赤・青になる
+function chg(v,d,cls){
+  if(!has(v))return '<span class="num na '+(cls||'')+'">—</span>';
+  var z=+v.toFixed(d)===0;
+  return '<span class="num '+(z?'':v>0?'pos ':'neg ')+(cls||'')+'">'+(z?'':v>0?'↑':'↓')+sgn(v,d)+'</span>';
+}
+var dev=function(v){return has(v)?sgn(v,1):'—';};
+var yen=function(v){return has(v)?'¥'+v.toLocaleString('ja-JP'):'—';};
+var chip=function(t){return '<i class="chip">'+esc(t)+'</i>';};
+var old=function(o){return o.stale?' '+'<i class="st">古い値</i>':'';};
 
-  function shown(el){return state.market==='all'||el.getAttribute('data-m')===state.market;}
+/* ---- 判定 ---- */
+var GROUPS=[
+ {k:'win',ic:'●',n:'常勝',r:'強い × 上昇'},
+ {k:'rise',ic:'▲',n:'急浮上',r:'強くない × 上昇'},
+ {k:'dip',ic:'◆',n:'押し目候補',r:'強い × 下落'},
+ {k:'slow',ic:'▼',n:'失速',r:'強くない × 下落'},
+ {k:'wait',ic:'…',n:'判定待ち',r:'1週か1ヶ月の数字がない'}];
+function groupOf(t){
+  if(!has(t.w1)||!has(t.m1)||t.stale)return 'wait';
+  var strong=t.m1>=D.thresholds.strongM1,up=t.w1>0;
+  return strong?(up?'win':'dip'):(up?'rise':'slow');
+}
+var isSignal=function(t){return t.market==='us'&&has(t.m1)&&!t.stale&&t.m1>=D.thresholds.strongM1;};
+function heat(s){
+  if(s.role==='mood')return {c:'m',t:'対象外（雰囲気）'};
+  if(!has(s.dev25))return {c:'',t:'—'};
+  if(s.dev25>=D.thresholds.heatStop)return {c:'x',t:'× 買わない'};
+  if(s.dev25>=D.thresholds.heatWarn)return {c:'w',t:'△ 注意'};
+  return {c:'o',t:'○ 過熱なし'};
+}
+function prepare(){
+  D.themes.forEach(function(t){t.g=groupOf(t);});
+  ['jp','us'].forEach(function(m){['w1','m1'].forEach(function(p){
+    D.themes.filter(function(t){return t.market===m&&has(t[p])&&!t.stale;})
+      .sort(function(a,b){return b[p]-a[p];}).forEach(function(t,i){(t.rank=t.rank||{})[p]=i+1;});
+  });});
+  D.ranked=D.stocks.filter(function(s){return has(s.w1)&&!s.stale;}).sort(function(a,b){return b.w1-a.w1;});
+  D.ranked.forEach(function(s,i){s.rk=i+1;});
+  D.watch=D.stocks.filter(function(s){return s.zone;}).map(function(s){
+    var ok=has(s.price)&&!s.stale,T=D.thresholds,c={};
+    c.rank=s.outsideRank?'free':s.rk?(s.rk<=T.buyRanks&&s.role!=='mood'):null;
+    c.zone=ok?s.price<=s.zone[1]&&s.price>=s.zone[0]:null;
+    c.bounce=ok&&has(s.prevHigh)&&has(s.ma5)?s.price>s.prevHigh&&s.price>=s.ma5:null;
+    c.cool=ok&&has(s.dev25)?s.dev25<T.heatStop:null;
+    var gap=ok?(s.price>s.zone[1]?(s.zone[1]/s.price-1)*100:s.price<s.zone[0]?(s.zone[0]/s.price-1)*100:0):null;
+    return {s:s,c:c,gap:gap,buy:(c.rank===true||c.rank==='free')&&c.zone===true&&c.bounce===true&&c.cool===true};
+  }).sort(function(a,b){return (b.gap===null?-999:b.gap)-(a.gap===null?-999:a.gap);});
+  var x=D.index,peak=has(x.redLevel)?x.redLevel/(1+D.thresholds.exitDrawdown/100):null;
+  x.to75=has(x.dev75)?(1/(1+x.dev75/100)-1)*100:null;
+  x.toRed=has(x.level)&&has(x.redLevel)?(x.redLevel/x.level-1)*100:null;
+  x.dd=peak&&has(x.level)?Math.min(0,(x.level/peak-1)*100):null;
+  x.state=!has(x.daysBelow75)||!has(x.dd)?null:(x.dd<=D.thresholds.exitDrawdown||x.daysBelow75>=D.thresholds.exitDays)?'red':x.daysBelow75>0?'yellow':'green';
+}
 
-  function ranking(){
-    // 値は元の文字列のまま表示し、並び替えにだけ数値を使う
-    var list=rows.map(function(tr,i){
-      var s=tr.getAttribute('data-'+state.period);
-      return {tr:tr,i:i,s:s,n:s===null?null:parseFloat(s)};
-    });
-    list.sort(function(a,b){
-      if(a.n===null||b.n===null)return a.n===b.n?a.i-b.i:(a.n===null?1:-1);
-      return (state.dir==='up'?b.n-a.n:a.n-b.n)||a.i-b.i;
-    });
-    var count=0,ranked=0;
-    list.forEach(function(o){
-      var ok=shown(o.tr),has=o.n!==null;
-      o.tr.hidden=!ok;
-      if(ok){count++;if(has)ranked++;}
-      var r=o.tr.querySelector('.rank'),v=o.tr.querySelector('.val');
-      r.textContent=has?ranked:'—';
-      r.classList.toggle('na',!has);
-      v.textContent=has?(o.n<0?'↓':'↑')+o.s+'%':'—';
-      v.className='num val '+(has?(o.n<0?'neg':'pos'):'na');
-      body.appendChild(o.tr);
-    });
-    cap.textContent=count+'テーマ表示中（順位あり '+ranked+'）・'+(ranked
-      ?names[state.period]+'の騰落率が'+(state.dir==='up'?'高い順':'低い順')
-      :names[state.period]+'の騰落率はデータ未接続');
-  }
-
-  function states(){
-    all('.state').forEach(function(box){
-      var vis=all('.th',box).filter(function(t){t.hidden=!shown(t);return !t.hidden;});
-      var cand=vis.filter(function(t){return t.querySelector('.cand');}).length;
-      box.querySelector('h3 small').textContent=cand?'確定'+(vis.length-cand)+'・候補'+cand:vis.length+'件';
-    });
-  }
-
-  function render(){
-    all('button[data-k]').forEach(function(b){
-      b.setAttribute('aria-pressed',String(state[b.getAttribute('data-k')]===b.getAttribute('data-v')));
-    });
-    all('[data-p]').forEach(function(p){
-      var a=p.getAttribute('data-p').split(':');
-      p.hidden=state[a[0]]!==a[1];
-    });
-    ranking();
-    states();
-  }
-
-  document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('button[data-k]');
-    if(!b)return;
-    state[b.getAttribute('data-k')]=b.getAttribute('data-v');
-    render();
+/* ---- 表示 ---- */
+function answer(){
+  var b=D.watch.filter(function(w){return w.buy;}),un=D.watch.filter(function(w){return w.c.zone===null;}).length;
+  if(b.length)return ['条件がそろった銘柄：'+b.map(function(w){return w.s.name;}).join('・'),'4条件を満たしています。条件カードを確認してください'];
+  var z=D.watch.filter(function(w){return w.c.zone;}).length;
+  return ['買いなし',z?'ゾーン到達は'+z+'銘柄。残りの条件がそろっていません':un?'判定できない銘柄が'+un+'つあります':'本命'+D.watch.length+'銘柄とも買いゾーンに届いていません'];
+}
+function names(list,n){
+  var s=list.slice(0,n).map(function(t){return esc(t.name)+'（'+MK[t.market]+'）';}).join('・');
+  return (s||'なし')+(list.length>n?'<small>ほか'+(list.length-n)+'件</small>':'');
+}
+function drawNow(){
+  var a=answer(),by=function(k,d){return D.themes.filter(function(t){return t.g===k;}).sort(function(p,q){return d*(q.w1-p.w1);});};
+  var sig=D.themes.filter(isSignal).sort(function(p,q){return q.m1-p.m1;}),hot=D.themes.filter(function(t){return t.hot;});
+  $('now').innerHTML='<h2>今夜の結論</h2><p class="answer">'+esc(a[0])+'<small>'+esc(a[1])+'</small></p><div class="concl">'+
+    '<a href="#themes"'+(sig.length?' class="sig"':'')+'><span class="ic">🔔</span><div><b>合図：'+(sig.length?sig.map(function(t){return '米国'+esc(t.name);}).join('・'):'なし')+'</b>'+
+      sig.map(function(t){return '<small>1ヶ月 '+chg(t.m1,1)+'（+'+D.thresholds.strongM1+'%以上で点灯）</small>';}).join('')+'</div></a>'+
+    '<a href="#themes"><span class="ic">▲</span><div><b>急浮上：'+names(by('rise',1),2)+'</b></div></a>'+
+    '<a href="#themes"><span class="ic">▼</span><div><b>失速：'+names(by('slow',-1),2)+'</b></div></a>'+
+    '<a href="#exit"><span class="ic">⚠</span><div><b>過熱注意：'+(hot.length?hot.map(function(t){return MK[t.market]+esc(t.name);}).join('・'):'なし')+'</b>'+
+      (hot.length?'<small>指数の75日線からの乖離 '+dev(D.index.dev75)+(D.index.note?'（'+esc(D.index.note)+'）':'')+'</small>':'')+'</div></a></div>'+
+    '<p class="mood"><b>地合い</b> '+chip('1日')+' '+esc(D.mood)+'</p>';
+}
+function cell(label,v,sub){
+  var m=v===true?'○':v===false?'×':v==='free'?'別枠':'—';
+  return '<div'+(v===false?' class="ng"':'')+'>'+label+'<b'+(v==='free'?' style="font-size:15px;line-height:1.65"':'')+'>'+m+'</b>'+sub+'</div>';
+}
+function drawCond(){
+  var h='<h2>条件カードの照合</h2><p class="cap">本命'+D.watch.length+'銘柄を、ゾーンに近い順に表示。'+md(D.asOf.jp)+' 終値</p><div class="cards">';
+  D.watch.forEach(function(w){
+    var s=w.s,c=w.c,ng=[];
+    if(c.zone===false)ng.push('ゾーン未到達');
+    if(c.rank===false)ng.push('1〜3番手ではない');
+    if(c.cool===false)ng.push('過熱');
+    if(c.bounce===false)ng.push('反発の確認なし');
+    h+='<div class="cd"><div class="top"><b>'+esc(s.name)+'</b><b class="num">'+yen(s.price)+'</b></div>'+
+     '<div class="zl"><span class="num">ゾーン '+yen(s.zone[0])+'〜'+s.zone[1].toLocaleString('ja-JP')+'</span><span>'+(c.zone?'<b>ゾーン内</b>':'ゾーンまで <b class="num">'+dev(w.gap)+'</b>')+'</span></div>'+
+     '<div class="far" aria-hidden="true"><i style="width:'+(has(w.gap)?Math.min(100,Math.abs(w.gap)/40*100):0)+'%"></i></div>'+
+     '<div class="four">'+cell('番手',c.rank,s.rk?s.rk+'位':'—')+cell('ゾーン',c.zone,c.zone?'到達':c.zone===false?'未到達':'—')+
+      cell('反発',c.bounce,c.bounce?'確認':c.bounce===false?'未確認':'—')+cell('過熱なし',c.cool,dev(s.dev25))+'</div>'+
+     '<p class="why"><b>'+(w.buy?'条件がそろっている':ng.length?'買わない':'判定できない')+'</b>'+(ng.length?'：'+ng.join('・'):'')+old(s)+'</p></div>';
   });
-  render();
+  $('cond').innerHTML=h+'</div><p class="foot">棒が長いほどゾーンまで遠い（右端が-40%）。番手＝1週間の騰落率で1〜3位、反発＝終値が前日高値を超え、5日線以上、過熱なし＝25日線からの乖離が+'+D.thresholds.heatStop+'%未満。</p>'+
+   '<p class="foot">ゾーンの外で反発が○でも、買いの合図ではありません。野村総研は番手外の本命なので、番手以外の3条件で見ます。</p>';
+}
+function drawThemes(){
+  var p=state.period,list=D.themes.filter(function(t){return state.market==='all'||t.market===state.market;}),T=D.thresholds.strongM1;
+  var h='<h2>テーマ一覧</h2><p class="cap">1ヶ月と1週の組み合わせで分類。並びは'+PN[p]+'の騰落率順</p>'+
+   '<table class="rule"><colgroup><col><col><col></colgroup><tr><th></th><th>1週がプラス<br>＝上昇</th><th>1週がマイナス<br>＝下落</th></tr>'+
+   '<tr><th>1ヶ月+'+T+'%以上<br>＝強い</th><td>● 常勝</td><td>◆ 押し目候補</td></tr><tr><th>1ヶ月+'+T+'%未満</th><td>▲ 急浮上</td><td>▼ 失速</td></tr></table>';
+  GROUPS.forEach(function(g){
+    var rows=list.filter(function(t){return t.g===g.k;}).sort(function(a,b){return (has(b[p])?b[p]:-1e9)-(has(a[p])?a[p]:-1e9);});
+    if(g.k==='wait'&&!rows.length)return;
+    h+='<div class="gp"><h3><span>'+g.ic+' '+g.n+'</span><small>'+g.r+'・'+rows.length+'件</small></h3>';
+    if(!rows.length){h+='<p class="none">該当なし</p></div>';return;}
+    h+='<div class="tr hd"><i></i><span class="'+(p==='w1'?'on':'')+'">1週</span><span class="'+(p==='m1'?'on':'')+'">1ヶ月</span></div>';
+    rows.forEach(function(t){
+      var s=isSignal(t),n=[];
+      if(t.hot)n.push('<i class="st">⚠ 過熱</i>');
+      if(t.note)n.push(esc(t.note));
+      if(t.undated)n.push('※ 基準日が未確認');
+      h+='<div class="tr'+(s?' hit':'')+'"><div class="nm"><b>'+esc(t.name)+'</b> '+chip(MK[t.market]+(t.rank&&t.rank[p]?t.rank[p]+'位':''))+(s?' <i class="sg">🔔 合図</i>':'')+old(t)+'</div>'+
+       chg(t.w1,1,p==='w1'?'on':'')+chg(t.m1,1,p==='m1'?'on':'')+(n.length?'<div class="nt">'+n.join(' ')+'</div>':'')+'</div>';
+    });
+    h+='</div>';
+  });
+  $('themes').innerHTML=h+'<p class="foot">順位は'+PN[p]+'の騰落率で、日本と米国を別々に付けています。1週は5営業日、日本の1ヶ月は20営業日。合図は米国テーマだけが対象です。</p>'+
+   (list.some(function(t){return t.undated;})?'<p class="foot">※ は出典が別で、基準日が12/30とそろっているか未確認です。順位は暫定です。</p>':'');
+}
+function drawExit(){
+  var x=D.index,S=[['green','○ 緑','新規可','下の2つに当たらない'],['yellow','△ 黄','新規停止','75日線を割る'],['red','× 赤','撤退','高値から-20%、または75日線割れが20日連続']];
+  var W=40,pos=function(v){return Math.min(100,Math.abs(v)/W*100);},ap=x.redApprox?'約':'';
+  var h='<h2>テーマ撤退信号</h2><p class="cap">'+esc(x.name)+'（15銘柄の均等平均）・'+md(D.asOf.jp)+'</p><div class="sigs">'+S.map(function(s){
+    return '<div'+(x.state===s[0]?' class="now" aria-current="true"':'')+'><b>'+s[1]+'</b><b>'+s[2]+'</b>'+s[3]+(x.state===s[0]?'<b>▲ いま</b>':'')+'</div>';}).join('')+'</div>';
+  if(has(x.toRed)&&has(x.to75)&&x.to75<0&&x.toRed<0){
+    h+='<h3>信号までの下落幅</h3><div class="dist" role="img" aria-label="赤まで'+ap+x.toRed.toFixed(0)+'%、黄まで約'+x.to75.toFixed(0)+'%"><div class="ln"></div>'+
+     '<i class="k o" style="left:0"></i><span style="left:-8px;top:0">いま</span>'+
+     '<i class="k" style="left:'+pos(x.toRed)+'%"></i><span style="left:'+pos(x.toRed)+'%;top:0;transform:translateX(-50%)">× 赤 '+ap+x.toRed.toFixed(0)+'%</span>'+
+     '<i class="k" style="left:'+pos(x.to75)+'%"></i><span style="right:0;top:50px">△ 黄 約'+x.to75.toFixed(0)+'%</span></div>';
+  }
+  h+='<div class="kpi"><div>高値から<b>'+(has(x.dd)?(x.dd>-1?'ほぼ0%':sgn(x.dd,1)):'—')+'</b>-20%で赤</div><div>75日線から<b class="num">'+dev(x.dev75)+'</b>0%を割ると黄</div><div>75日線割れ<b>'+(has(x.daysBelow75)?x.daysBelow75+'日':'—')+'</b>20日連続で赤</div></div>';
+  $('exit').innerHTML=h+'<p class="foot">'+(has(x.toRed)&&has(x.to75)&&x.toRed>x.to75?'75日線より先に「高値から-20%」へ届くので、高値からの下落率を優先して見ます。':'')+'黄までの距離は、75日線が今の位置から動かない前提です。</p>'+
+   (x.redApprox?'<p class="foot">高値からの下落率は、調査メモの指数113.1と「高値-20%は約90」から逆算した概算です。</p>':'');
+}
+function drawDeep(){
+  var R=D.ranked,T=D.thresholds,tgt=R.filter(function(s){return s.rk<=T.buyRanks&&s.role!=='mood';});
+  var h='<h2>深掘り：セキュリティ/PQC</h2><p class="cap">サイバー対策と、量子コンピューターでも破られにくい暗号（PQC）に関わる日本株</p>'+
+   '<h3>番手（1週間の騰落率の順位）</h3><div class="rk">'+R.slice(0,T.buyRanks).map(function(s){
+     var m=s.role==='mood';
+     return '<div class="'+(m?'mute':'ok')+'"><span class="n">'+s.rk+'番手</span><b>'+esc(s.name)+'</b>'+chg(s.w1,1)+'<br>'+(m?'対象外（雰囲気）':'買い対象'+(heat(s).c==='x'?'<br>⚠ 過熱で見送り':''))+'</div>';}).join('')+'</div>';
+  D.stocks.filter(function(s){return s.outsideRank;}).forEach(function(s){
+    h+='<div class="extra"><span class="chip">番手外の本命</span> <b>'+esc(s.name)+'</b> '+(s.rk?s.rk+'位':'—')+'・1週 '+chg(s.w1,1)+'<br>順位に関係なく、ゾーン・反発・過熱の3条件で見る別枠</div>';});
+  h+='<p class="foot">買い対象は3番手までで、雰囲気株は順位が高くても外します（今は'+tgt.length+'銘柄）。順位は日足がある'+R.length+'銘柄の中での暫定で、テーマ全35銘柄の順位ではありません。</p>';
+
+  var MAX=120,w=function(v){return Math.max(0,Math.min(100,v/MAX*100));},g='<i class="g" style="left:'+w(T.heatWarn)+'%"></i><i class="g" style="left:'+w(T.heatStop)+'%"></i>';
+  var bars=D.stocks.filter(function(s){return has(s.dev25);}).sort(function(a,b){return ((a.role==='mood')-(b.role==='mood'))||b.dev25-a.dev25;});
+  h+='<h3>過熱：25日線からの乖離</h3><p class="cap">+'+T.heatStop+'%以上は買わない、+'+T.heatWarn+'〜'+T.heatStop+'%は注意</p>'+
+   '<div class="hr ax"><span></span><div class="hb"><span style="left:'+(w(T.heatWarn)-3)+'%">'+T.heatWarn+'</span><span style="left:'+(w(T.heatStop)+4)+'%">'+T.heatStop+'%</span></div><span></span></div>';
+  bars.forEach(function(s){var t=heat(s);
+    h+='<div class="hr'+(t.c==='m'?' dim':'')+'" title="'+esc(s.name)+' '+dev(s.dev25)+'"><span>'+esc(s.name)+'<small>'+t.t+'</small></span><div class="hb"><i class="f '+t.c+'" style="width:'+w(s.dev25)+'%"></i>'+g+'</div><b class="num">'+dev(s.dev25)+'</b></div>';});
+  h+='<p class="foot">「過熱なし」は買いの合図ではありません。買うかどうかは条件カードの4条件で見ます。</p>';
+
+  var rest=R.concat(D.stocks.filter(function(s){return !s.rk;}));
+  h+='<details><summary>銘柄の一覧（'+rest.length+'銘柄・'+md(D.asOf.jp)+' 終値）</summary><table class="tb"><colgroup><col class="c1"><col><col class="c3"><col class="c4"><col class="c5"></colgroup>'+
+   '<thead><tr><th class="l">順位</th><th class="l">銘柄</th><th>株価</th><th>前日比</th><th>1週</th></tr></thead><tbody>'+rest.map(function(s){
+    var role=s.outsideRank?'番手外の本命':s.role==='main'?'本命':s.role==='mood'?'雰囲気・思惑':'';
+    return '<tr'+(s.role==='mood'?' class="mute"':'')+'><td class="l num">'+(s.rk||'—')+'</td><td class="l"><b>'+esc(s.name)+'</b>'+old(s)+(role?'<small>'+role+'</small>':'')+(has(s.dec)?'<small>12月 '+chg(s.dec,1)+'</small>':'')+'</td><td class="num">'+yen(s.price)+'</td><td>'+chg(s.d1,1)+'</td><td>'+chg(s.w1,1)+'</td></tr>';}).join('')+
+   '</tbody></table><p class="foot">1週は配当調整後の終値で計算しています。本命は買いゾーンを決めてある銘柄です。</p></details>';
+  $('deep').innerHTML=h;
+}
+function bars(list){
+  return '<div class="row scale"><span></span><div><span>-2%</span><span>0</span><span>+2%</span></div><span></span></div>'+
+   list.slice().sort(function(a,b){return (has(b.d1)?b.d1:-1e9)-(has(a.d1)?a.d1:-1e9);}).map(function(s){
+    return '<div class="row"><span>'+esc(s.name)+'</span><div class="dv">'+(has(s.d1)?'<i class="'+(s.d1>=0?'u':'d')+'" style="width:'+Math.min(50,Math.abs(s.d1)/4*100)+'%"></i>':'')+'</div><b>'+chg(s.d1,2)+'</b></div>';}).join('');
+}
+function drawMove(){
+  var show=function(m){return state.market==='all'||state.market===m;};
+  $('move').innerHTML='<h2>セクターの値動き</h2><div class="'+(state.market==='all'?'two':'')+'">'+['jp','us'].filter(show).map(function(m){
+    return '<div><h3>'+MK[m]+'セクター '+chip('1日')+' '+chip(md(D.asOf[m])+' 終値')+'</h3>'+bars(D.sectors[m])+'</div>';}).join('')+'</div>'+
+   '<p class="foot">'+[show('jp')?'日本は各セクターの代表3銘柄の平均。':'',show('us')?'米国はセクターETFの前日比。':''].join('')+'</p>';
+}
+function drawLink(){
+  var L=D.link,f=function(id){return D.themes.filter(function(t){return t.id===id;})[0]||{};},u=f(L.us),j=f(L.jp);
+  var bx=function(t,m){return '<div class="bx">'+m+'<b>'+esc(t.name)+'</b>1ヶ月<b class="'+(has(t.m1)?t.m1>0?'pos':'neg':'')+'">'+(has(t.m1)?(t.m1>0?'↑':'↓')+sgn(t.m1,1):'—')+'</b></div>';};
+  $('link').innerHTML='<h2>連動：米国 → 日本</h2><div class="flow">'+bx(u,'米国')+'<div class="mid">→<br>連動率<b>'+(has(L.corr60)?L.corr60.toFixed(2):'—')+'</b></div>'+bx(j,'日本')+'</div>'+
+   '<div class="kpi" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div>60日相関<b>'+(has(L.corr60)?L.corr60.toFixed(2):'—')+'</b></div><div>米国が上がった翌営業日に、日本も上がった割合<b>'+(has(L.upRate)?L.upRate.toFixed(0)+'%（'+L.upCount+'件）':'—%（—件）')+'</b></div></div>'+
+   (has(L.corr60)?'':'<p class="foot">連動率は未計算です。同じ分野のテーマを並べただけで、連動を確かめたものではありません。</p>')+
+   '<h3>計算方法</h3><ol><li>米国テーマの1日の騰落率（代表銘柄の平均）を出す</li><li>日本は<b>翌営業日</b>の騰落率を使う（時差があるため）</li><li>直近60組で相関係数を計算する</li><li>米国が上がった日だけを取り出し、翌営業日に日本も上がった割合と件数を出す</li></ol>';
+}
+function render(){
+  document.querySelectorAll('button[data-k]').forEach(function(b){b.setAttribute('aria-pressed',String(state[b.dataset.k]===b.dataset.v));});
+  document.querySelectorAll('section[data-m]').forEach(function(s){s.hidden=state.market!=='all'&&s.dataset.m!==state.market;});
+  drawThemes();drawMove();
+}
+function start(data){
+  D=data;prepare();
+  $('asof').innerHTML='<span>日本 '+esc(D.asOf.jp)+' 終値</span><span>米国 '+esc(D.asOf.us)+' 終値</span><span>試作版</span>';
+  $('soon').innerHTML='<b>準備中：</b>'+D.pending.map(esc).join('・');
+  $('basis').textContent='数字の基準日：日本 '+D.asOf.jp+' 終値、米国 '+D.asOf.us+' 終値（※を除く）。';
+  drawNow();drawCond();drawExit();drawDeep();drawLink();render();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button[data-k]');
+  if(b){state[b.dataset.k]=b.dataset.v;render();}
+});
+var tag=$('dashboard-data'),inline=function(){start(JSON.parse(tag.textContent));};
+if(tag.dataset.src)fetch(tag.dataset.src,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(start).catch(function(){
+  $('err').textContent='最新データを読めなかったため、ページ内の保存データを表示しています。';$('err').hidden=false;inline();});
+else inline();
 })();
 </script>
 </body>
