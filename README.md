@@ -9,6 +9,7 @@
 
 | ファイル | 内容 | 共有日 |
 |---|---|---|
+| [honmei-research-2027-01-01.html](https://kobayashi-kei.github.io/html-repo/honmei-research-2027-01-01.html) | 2027年 本命銘柄 調査と総合判定 ― 6セクター25銘柄、入れ替え提案付き | 2027-01-01 |
 | [global-banks-2027-outlook-2027-01-01.html](https://kobayashi-kei.github.io/html-repo/global-banks-2027-outlook-2027-01-01.html) | 大手外銀9社の2027年マーケット見通し ― 1タブ1レポート、S&P500目標・EPS・金利・選好セクター比較 | 2027-01-01 |
 | [goals-2027.html](https://kobayashi-kei.github.io/html-repo/goals-2027.html) | 2027年の目標 ― お金・暮らし・成長の3本柱、週2時間の配分バー、年間タイムライン | 2027-01-01 |
 | [trend-dashboard-improvements-2027-01-01.html](https://kobayashi-kei.github.io/html-repo/trend-dashboard-improvements-2027-01-01.html) | トレンドダッシュボード改善提案14件 ― diff風、採用チェック付き | 2027-01-01 |
