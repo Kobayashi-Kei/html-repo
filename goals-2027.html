@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027年の目標</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f6f7fb; --surface: #ffffff; --soft: #f3f4f6;
+    --ink: #191919; --ink2: #5f6470; --line: #e3e5ea; --axis: #c2c2c2;
+    --money: #257de0; --money-wash: #e9f2fd;
+    --life: #f47230; --life-light: #fac3a5; --life-wash: #fef0e8;
+    --grow: #00b894; --grow-wash: #e3f7f2;
+    --c-eng: #f2a600; --c-health: #ee7fac; --c-pro: #008a17; --c-hobby: #6a4ce2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface: #191919; --soft: #242424;
+      --ink: #efefef; --ink2: #a6a6a6; --line: #303030; --axis: #474747;
+      --money: #338ced; --money-wash: #17273a;
+      --life: #e76624; --life-light: #7a3d1e; --life-wash: #34211a;
+      --grow: #00a888; --grow-wash: #142d28;
+      --c-eng: #d28e05; --c-health: #e24d8b; --c-pro: #0aac23; --c-hobby: #9887ef;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  h1 { font-size: 28px; line-height: 1.3; }
+  .lead { margin-top: 6px; font-size: 15px; color: var(--ink2); }
+
+  /* 3本柱の早見 */
+  .overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 20px 0 16px; word-break: keep-all; }
+  .overview a { display: block; padding: 10px; border-radius: 10px; border-top: 5px solid var(--c); background: var(--surface); color: inherit; text-decoration: none; }
+  .overview a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .overview span { display: block; font-size: 12px; line-height: 1.4; color: var(--ink2); }
+  .overview b { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; }
+
+  .card { background: var(--surface); border-radius: 14px; border-top: 6px solid var(--c, var(--axis)); padding: 18px 16px 20px; margin-bottom: 16px; scroll-margin-top: 12px; }
+  .card h2 { font-size: 20px; line-height: 1.4; }
+  .core { margin-top: 10px; padding: 12px; border-radius: 10px; background: var(--wash); font-weight: 700; font-size: 16px; line-height: 1.5; }
+  .core small { display: block; font-size: 12px; font-weight: 400; color: var(--ink2); }
+  h3 { margin: 22px 0 8px; font-size: 15px; }
+  .note { margin-top: 8px; font-size: 12.5px; color: var(--ink2); }
+
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .facts div { padding: 10px 12px; border-radius: 10px; background: var(--soft); }
+  .facts dt { font-size: 12px; line-height: 1.4; color: var(--ink2); }
+  .facts dd { font-size: 20px; font-weight: 700; line-height: 1.4; }
+
+  /* 条件6つ */
+  .conds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; word-break: keep-all; }
+  .conds li { display: flex; gap: 8px; align-items: center; min-height: 54px; padding: 8px 10px; border-radius: 10px; background: var(--money-wash); font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+  .conds i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); font-style: normal; font-size: 12px; line-height: 22px; text-align: center; }
+  .result { margin-top: 8px; padding: 9px; border-radius: 10px; background: #1b64be; color: #fff; text-align: center; font-weight: 700; font-size: 14px; }
+  .limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .limits li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; line-height: 1.4; color: var(--ink2); }
+  .limits li:last-child { grid-column: 1 / -1; }
+  .limits b { display: block; font-size: 15px; color: var(--ink); }
+
+  /* 旅行 */
+  .trip { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
+  .trip:last-child { padding-bottom: 0; }
+  .when { align-self: start; padding: 8px 4px; border-radius: 10px; background: var(--life-wash); text-align: center; font-weight: 700; font-size: 16px; line-height: 1.3; }
+  .when small { display: block; font-size: 11px; font-weight: 400; color: var(--ink2); }
+  .trip strong { font-size: 16px; }
+  .trip p { font-size: 13.5px; }
+  .pay { display: inline-block; margin: 5px 4px 0 0; padding: 2px 9px; border: 1px solid var(--axis); border-radius: 99px; font-size: 12px; }
+  .route { display: flex; margin: 10px 0 4px; }
+  .route li { position: relative; flex: 1; padding-top: 18px; font-size: 13px; font-weight: 700; text-align: center; }
+  .route li::before { content: ""; position: absolute; top: 0; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--life); z-index: 1; }
+  .route li + li::after { content: ""; position: absolute; top: 5px; left: -50%; width: 100%; height: 2px; background: var(--life); }
+
+  /* 配分バー */
+  .bar { display: flex; gap: 2px; height: 28px; }
+  .bar > span { display: flex; align-items: center; min-width: 0; padding-left: 7px; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .on-dark { color: #fff; } .on-light { color: #0b0b0b; }
+  .legend { margin-top: 10px; font-size: 13.5px; }
+  .legend li { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; }
+  .legend b { margin-left: auto; white-space: nowrap; }
+  .key { flex: none; width: 11px; height: 11px; border-radius: 3px; }
+
+  /* 年間タイムライン */
+  .months, .track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .months { position: sticky; top: 0; z-index: 2; margin-top: 12px; padding: 6px 0; background: var(--surface); border-bottom: 1px solid var(--axis); font-size: 12px; color: var(--ink2); text-align: center; font-variant-numeric: tabular-nums; }
+  .lane { padding: 10px 0 0; }
+  .lane p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; font-size: 13px; line-height: 1.5; }
+  .lane p span { color: var(--ink2); font-size: 12.5px; }
+  .track { align-items: center; height: 24px; margin-top: 4px; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
+  .track > span { height: 14px; margin: 0 2px; border-radius: 4px; background: var(--c); }
+  .dots > span { width: 12px; height: 12px; margin: 0 auto; border-radius: 50%; }
+
+  /* 振り返り */
+  .checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .checks i { width: 20px; height: 20px; margin-top: 2px; border: 3px solid var(--c); border-radius: 5px; }
+  .checks b { display: block; font-size: 15px; }
+  .checks span { color: var(--ink2); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>2027年の目標</h1>
+    <p class="lead">数字を追う年じゃなく、過程と時間を守る年。</p>
+  </header>
+
+  <nav class="overview" aria-label="3本柱">
+    <a href="#money" style="--c:var(--money)"><span>お金・投資</span><b>過程を守る</b></a>
+    <a href="#life" style="--c:var(--life)"><span>暮らし・<wbr>旅行</span><b>夫婦の<wbr>時間を<wbr>増やす</b></a>
+    <a href="#growth" style="--c:var(--grow)"><span>成長・健康・<wbr>仕事</span><b>週2時間で<wbr>回す</b></a>
+  </nav>
+
+  <section class="card" id="money" style="--c:var(--money);--wash:var(--money-wash)">
+    <h2>1. お金・投資</h2>
+    <p class="core"><small>本命は過程</small>条件が揃った買いだけ</p>
+    <dl class="facts">
+      <div><dt>入金</dt><dd>月10万円</dd></div>
+      <div><dt>2027年末の挑戦目標</dt><dd>500万円</dd></div>
+    </dl>
+
+    <h3>買う前にそろえる条件6つ</h3>
+    <ol class="conds">
+      <li><i>1</i><span>条件カード<wbr>事前作成</span></li>
+      <li><i>2</i><span>テーマ<wbr>1〜3番手</span></li>
+      <li><i>3</i><span>ゾーン到達+<wbr>反発確認</span></li>
+      <li><i>4</i><span>損切りと<wbr>株数</span></li>
+      <li><i>5</i><span>資金源</span></li>
+      <li><i>6</i><span>反証確認</span></li>
+    </ol>
+    <p class="result">6つ揃ったら買い</p>
+
+    <h3>例外のルール</h3>
+    <ul class="limits">
+      <li>回数<b>月1回まで</b></li>
+      <li>サイズ<b>半分まで</b></li>
+      <li>破ったら<b>小林ファンドに記録</b></li>
+    </ul>
+  </section>
+
+  <section class="card" id="life" style="--c:var(--life);--wash:var(--life-wash)">
+    <h2>2. 暮らし・旅行</h2>
+    <p class="core"><small>本命</small>夫婦の時間を増やす</p>
+
+    <h3>旅行は3回：近場・沖縄・欧州</h3>
+    <div>
+      <div class="trip">
+        <div class="when">1月</div>
+        <div><strong>近場</strong><p>みなとみらい</p></div>
+      </div>
+      <div class="trip">
+        <div class="when"><small>発券期限</small>4月頃</div>
+        <div><strong>沖縄</strong><p>JALマイルの期限が2027年4月頃。それまでに発券する</p><span class="pay">JALマイル</span></div>
+      </div>
+      <div class="trip">
+        <div class="when">11月</div>
+        <div><strong>欧州</strong>
+          <ol class="route" aria-label="ルート"><li>ロンドン</li><li>パリ</li><li>ドイツ</li></ol>
+          <span class="pay">現金</span><span class="pay">ANAマイル</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="growth" style="--c:var(--grow);--wash:var(--grow-wash)">
+    <h2>3. 成長・健康・仕事</h2>
+    <p class="core"><small>英語・専門性・健康・趣味</small>全部を週2時間で回す</p>
+
+    <h3>週2時間（120分）の配分</h3>
+    <div class="bar" role="img" aria-label="週120分の配分。英語30分、健康40分、専門性30分、趣味20分">
+      <span class="on-light" style="flex:30 1 0;background:var(--c-eng)">30分</span>
+      <span class="on-light" style="flex:40 1 0;background:var(--c-health)">40分</span>
+      <span class="on-dark" style="flex:30 1 0;background:var(--c-pro)">30分</span>
+      <span class="on-dark" style="flex:20 1 0;background:var(--c-hobby)">20分</span>
+    </div>
+    <ul class="legend">
+      <li><span class="key" style="background:var(--c-eng)"></span>英語<b>30分</b></li>
+      <li><span class="key" style="background:var(--c-health)"></span>健康<b>40分</b></li>
+      <li><span class="key" style="background:var(--c-pro)"></span>専門性<b>30分</b></li>
+      <li><span class="key" style="background:var(--c-hobby)"></span>趣味<b>20分</b></li>
+    </ul>
+    <p class="note">1週間あたりに換算した目安。</p>
+  </section>
+
+  <section class="card" id="timeline">
+    <h2>年間タイムライン</h2>
+    <div class="months" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+
+    <div class="lane" style="--c:var(--money)">
+      <p><b>入金</b><span>毎月10万円（年末500万円は挑戦目標）</span></p>
+      <div class="track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="lane" style="--c:var(--life)">
+      <p><b>近場</b><span>1月 みなとみらい</span></p>
+      <div class="track" aria-hidden="true"><span style="grid-column:1"></span></div>
+    </div>
+    <div class="lane" style="--c:var(--life)">
+      <p><b>沖縄</b><span>4月頃までにJALマイルで発券</span></p>
+      <div class="track" aria-hidden="true"><span style="grid-column:1/5;background:linear-gradient(to right,var(--life-light) 75%,var(--life) 75%)"></span></div>
+    </div>
+    <div class="lane" style="--c:var(--life)">
+      <p><b>欧州</b><span>11月 ロンドン→パリ→ドイツ</span></p>
+      <div class="track" aria-hidden="true"><span style="grid-column:11"></span></div>
+    </div>
+    <div class="lane" style="--c:var(--grow)">
+      <p><b>週2時間</b><span>英語・専門性・健康・趣味を通年で</span></p>
+      <div class="track" aria-hidden="true"><span style="grid-column:1/13"></span></div>
+    </div>
+    <div class="lane" style="--c:var(--ink2)">
+      <p><b>振り返り</b><span>毎月1日ごろ</span></p>
+      <div class="track dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="card" id="review">
+    <h2>月1回の振り返り</h2>
+    <p class="note" style="margin:2px 0 12px">毎月1日ごろに、3つだけ確認する。</p>
+    <ul class="checks">
+      <li style="--c:var(--money)"><i></i><div><b>過程KPI</b><span>条件が揃った買いだけだったか。例外は月1回・半分サイズまでだったか</span></div></li>
+      <li style="--c:var(--life)"><i></i><div><b>旅行進捗</b><span>近場・沖縄・欧州の準備は進んでいるか</span></div></li>
+      <li style="--c:var(--grow)"><i></i><div><b>週2時間</b><span>英語・専門性・健康・趣味を回せたか</span></div></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
