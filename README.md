@@ -9,6 +9,7 @@
 
 | ファイル | 内容 | 共有日 |
 |---|---|---|
+| [trend-dashboard-trial-2027-01-01.html](https://kobayashi-kei.github.io/html-repo/trend-dashboard-trial-2027-01-01.html) | テーマトレンド ダッシュボード試作 ― 急浮上／常勝／失速、強さランキング、セキュリティ深掘り | 2027-01-01 |
 | [security-honmei-2027-01-01.html](https://kobayashi-kei.github.io/html-repo/security-honmei-2027-01-01.html) | セキュリティ本命銘柄13選 ― PQCの裏付け＋需要確実、押し目ゾーン距離付き | 2027-01-01 |
 | [dashboard-trial-2026-12-31.html](https://kobayashi-kei.github.io/html-repo/dashboard-trial-2026-12-31.html) | 小林ファンド ダッシュボード試作 ― 今日やること・保有1行表・本命ゾーン距離・憲法5ルール | 2026-12-31 |
 | [furukawa-electric-5801-2026-12-28.html](https://kobayashi-kei.github.io/html-repo/furukawa-electric-5801-2026-12-28.html) | 古河電工（5801）分析 ― テクニカル・ファンダ・反証3チーム統合、エントリー4案 | 2026-12-28 |
